@@ -16,4 +16,6 @@ test('link round-trips umlauts and rejects garbage', () => {
   expect(decodeWichtel(encodeWichtel(w))).toEqual(w)
   expect(decodeWichtel('kaputt')).toBeNull()
   expect(decodeWichtel(encodeWichtel({ ...w, targets: [0, 1, 2] }))).toBeNull()
+  const push = { endpoint: 'https://fcm.googleapis.com/x', keys: { p256dh: 'p', auth: 'a' } }
+  expect(decodeWichtel(encodeWichtel({ ...w, push }))).toEqual({ ...w, push })
 })

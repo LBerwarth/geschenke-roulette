@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
-import { decodeWichtel, derangement, encodeWichtel, type Wichtel } from '../game/wichteln'
+import { decodeWichtel, derangement, encodeWichtel, type Push, type Wichtel } from '../game/wichteln'
 import { Button } from '../ui/Button'
 
 const LAST_LINK = 'wichteln-link'
+const VAPID_PUBLIC = 'BPGPonUResQ3Ridrjoku6NuVa4v-iKnY0uY7X1fLpLCVSAnZ8gKhoPihBw_QgHzaikPOO32XEj7TxD6obAXpI_E'
 const MIN = 3
 
 function load(key: string) {
@@ -19,6 +20,17 @@ function save(key: string, value: string) {
     localStorage.setItem(key, value)
   } catch {
     // ohne Speicher muss man beim nächsten Öffnen neu auswählen
+  }
+}
+
+async function subscribe(): Promise<Push | undefined> {
+  try {
+    const reg = await navigator.serviceWorker?.getRegistration()
+    if (!reg?.pushManager || (await Notification.requestPermission()) !== 'granted') return undefined
+    const { endpoint, keys } = (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: VAPID_PUBLIC })).toJSON()
+    return endpoint && keys?.p256dh && keys.auth ? { endpoint, keys: { p256dh: keys.p256dh, auth: keys.auth } } : undefined
+  } catch {
+    return undefined
   }
 }
 
@@ -51,14 +63,16 @@ function Erstellen() {
   const duplicate = new Set(list.map((n) => n.toLowerCase())).size !== list.length
   const ready = list.length >= MIN && !duplicate
 
-  const create = () => {
-    const url = `${location.origin}/wichteln?d=${encodeWichtel({ names: list, targets: derangement(list.length), budget: budget.trim() })}`
+  const create = async () => {
+    const push = await subscribe()
+    const url = `${location.origin}/wichteln?d=${encodeWichtel({ names: list, targets: derangement(list.length), budget: budget.trim(), push })}`
     save(LAST_LINK, url)
     setLink(url)
     setCopied(false)
   }
 
   if (link) {
+    const notified = !!decodeWichtel(new URL(link).searchParams.get('d') ?? '')?.push
     const copy = async () => {
       await navigator.clipboard.writeText(link)
       setCopied(true)
@@ -70,6 +84,11 @@ function Erstellen() {
         <p className="text-xl leading-snug">
           Schick den Link an alle. Jede Person wählt ihren Namen und zieht, wen sie beschenkt. Du siehst die Zuteilung
           nicht – auch du ziehst einfach selbst über den Link.
+        </p>
+        <p className="text-lg leading-snug text-muted">
+          {notified
+            ? 'Du bekommst eine Benachrichtigung, sobald jemand gezogen hat.'
+            : 'Benachrichtigungen sind aus. Auf dem iPhone gehen sie nur, wenn das Roulette auf dem Home-Bildschirm liegt – öffne es dort und erstelle die Ziehung neu.'}
         </p>
         <p className="rounded-[14px] bg-surface p-4 text-base break-all text-muted">{link}</p>
         <div className="flex flex-wrap gap-3">
@@ -169,6 +188,8 @@ function Ziehen({ code, wichtel }: { code: string; wichtel: Wichtel }) {
   const draw = () => {
     save(key, String(me))
     setDrawn(true)
+    if (wichtel.push)
+      fetch('/api/wichteln', { method: 'POST', body: JSON.stringify({ push: wichtel.push, name: wichtel.names[me] }) }).catch(() => {})
   }
 
   return (
