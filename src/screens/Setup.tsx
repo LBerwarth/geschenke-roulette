@@ -1,4 +1,5 @@
 import { useState, type Dispatch } from 'react'
+import { Link } from 'react-router'
 import { CATEGORY_LABEL, TASKS, TASK_IDS, type Category, type TaskId } from '../content/tasks'
 import { MATERIAL } from '../content/vorbereitung'
 import { duelCount } from '../game/draw'
@@ -61,9 +62,17 @@ export function Setup({ game, dispatch, onAbout }: Props) {
       <header className="flex flex-col gap-1.5">
         <span className="flex flex-wrap items-center justify-between gap-4 text-base font-semibold tracking-[0.12em] text-muted uppercase">
           Spiel einrichten
-          <Button onClick={onAbout} className="min-h-11 rounded-full px-4.5 text-[15px] tracking-normal normal-case">
-            Worum geht es?
-          </Button>
+          <span className="flex gap-3">
+            <Link
+              to="/wichteln"
+              className="flex min-h-11 items-center rounded-full border-2 border-line px-4.5 text-[15px] tracking-normal normal-case"
+            >
+              Wichteln
+            </Link>
+            <Button onClick={onAbout} className="min-h-11 rounded-full px-4.5 text-[15px] tracking-normal normal-case">
+              Worum geht es?
+            </Button>
+          </span>
         </span>
         <h1 className="font-display text-[clamp(2.25rem,8vw,3.5rem)] leading-none font-extrabold">Geschenke-Roulette</h1>
       </header>

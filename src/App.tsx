@@ -11,6 +11,7 @@ import { Geheim } from './screens/Geheim'
 import { Intro } from './screens/Intro'
 import { Karten } from './screens/Karten'
 import { Setup } from './screens/Setup'
+import { Wichteln } from './screens/Wichteln'
 import { Wunsch } from './screens/Wunsch'
 import { Button } from './ui/Button'
 
@@ -93,6 +94,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Organizer />} />
         <Route path="/geheim" element={<Geheim />} />
+        <Route path="/wichteln" element={<Wichteln />} />
       </Routes>
       <Analytics />
     </BrowserRouter>
