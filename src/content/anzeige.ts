@@ -512,12 +512,6 @@ export const SCHAETZFRAGEN: Text[] = [
     'Combien de livres y a-t-il sur l’étagère la plus proche ?',
     '¿Cuántos libros hay en la estantería más cercana?',
   ],
-  [
-    'Wie viele Geschenke in der Runde haben schon mindestens einen Strich?',
-    'How many gifts in the group already have at least one line?',
-    'Combien de cadeaux du groupe ont déjà au moins un trait ?',
-    '¿Cuántos regalos del grupo tienen ya al menos una raya?',
-  ],
 ]
 
 // {a} und {b} werden durch die Namen der beiden Duellanten ersetzt

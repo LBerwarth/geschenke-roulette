@@ -7,7 +7,7 @@ export const BONUS_EVERY = 4
 export const initialGame: Game = {
   players: [],
   phase: 'setup',
-  settings: { durationMin: 60, stealLimit: 3, finaleMin: 2, enabledTasks: TASK_IDS },
+  settings: { durationMin: 60, finaleMin: 2, enabledTasks: TASK_IDS },
   duels: [],
   cardIndex: 0,
   bonusSeen: 0,

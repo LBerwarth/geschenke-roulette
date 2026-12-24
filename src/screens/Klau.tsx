@@ -1,5 +1,4 @@
 import { t } from '../i18n'
-import { regelGesperrt } from '../content/regeln'
 import { stealOrder } from '../game/score'
 import { Button } from '../ui/Button'
 import type { DuellProps } from '../ui/DuellShell'
@@ -28,12 +27,11 @@ export function Klau({ game, dispatch }: DuellProps) {
         </h1>
         {!single && <p className="text-2xl font-semibold md:text-3xl">{t('Unentschieden, also nacheinander: ', 'A tie, so one after the other: ', 'Égalité, donc l’un après l’autre : ', 'Empate, así que por turnos: ')}{names.join(t(', dann ', ', then ', ', puis ', ', luego '))}</p>}
         <ol className="flex list-decimal flex-col gap-2 pl-8 text-xl leading-snug md:text-[28px]">
-          <li>{t('Nimm dir ein Geschenk von irgendwem, das noch nicht gesperrt ist.', 'Take anyone’s gift that isn’t locked yet.', 'Prends à quelqu’un un cadeau qui n’est pas encore bloqué.', 'Coge de cualquier persona un regalo que aún no esté bloqueado.')}</li>
+          <li>{t('Nimm dir ein Geschenk von irgendwem.', 'Take anyone’s gift.', 'Prends le cadeau de la personne de ton choix.', 'Coge el regalo de quien quieras.')}</li>
           <li>{t('Gib der Person dafür deins.', 'Give that person yours in return.', 'Donne-lui le tien en échange.', 'Dale el tuyo a cambio.')}</li>
-          <li>{t('Mach mit dem dicken Stift einen Strich direkt aufs Papier des Geschenks, das du geklaut hast.', 'Use the thick pen to draw a line right on the paper of the gift you stole.', 'Avec le gros feutre, fais un trait directement sur le papier du cadeau que tu as volé.', 'Con el rotulador grueso, haz una raya directamente en el papel del regalo que has robado.')}</li>
         </ol>
         <p className="text-lg leading-snug md:text-xl">
-          {t('Du magst deins? Dann behalte es einfach, ohne Strich.', 'Like yours? Then just keep it, no line.', 'Le tien te plaît ? Alors garde-le, sans trait.', '¿Te gusta el tuyo? Pues quédatelo, sin raya.')} {regelGesperrt(game.settings.stealLimit)}
+          {t('Du magst deins? Dann behalte es einfach.', 'Like yours? Then just keep it.', 'Le tien te plaît ? Alors garde-le.', '¿Te gusta el tuyo? Pues quédatelo.')}
         </p>
         <Button variant="white" onClick={done} className="self-start font-display text-[22px] font-extrabold">
           {t('Erledigt – weiter', 'Done – continue', 'C’est fait – continuer', 'Hecho: continuar')}

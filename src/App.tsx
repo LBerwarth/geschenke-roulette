@@ -45,7 +45,7 @@ function Organizer() {
     writeFlag(INTRO_SEEN)
     setIntro(false)
   }
-  if (intro) return <Intro stealLimit={game.settings.stealLimit} onLang={onLang} onDone={closeIntro} />
+  if (intro) return <Intro onLang={onLang} onDone={closeIntro} />
   if (game.phase === 'setup') return <Setup {...props} onLang={onLang} onAbout={() => setIntro(true)} />
   if (game.phase === 'end') return <Ende {...props} />
   return (

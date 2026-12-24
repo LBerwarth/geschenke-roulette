@@ -51,7 +51,7 @@ export function Wunsch({ game, dispatch }: DuellProps) {
           </span>
           <h2 className="font-display text-4xl leading-[1.05] md:text-[48px] font-extrabold">{t(`${current.player.name} wählt!`, `${current.player.name} chooses!`, `${current.player.name} choisit !`, `¡Elige ${current.player.name}!`)}</h2>
           <p className="text-xl leading-snug">
-            {t('Such dir das Geschenk aus, das du am liebsten willst, und tausche es gegen deins. Auch gesperrte Geschenke sind erlaubt.', 'Pick the gift you want most and swap it for yours. Locked gifts are allowed too.', 'Choisis le cadeau que tu préfères et échange-le contre le tien. Les cadeaux bloqués sont permis aussi.', 'Elige el regalo que más te guste y cámbialo por el tuyo. También valen los regalos bloqueados.')}
+            {t('Such dir das Geschenk aus, das du am liebsten willst, und tausche es gegen deins.', 'Pick the gift you want most and swap it for yours.', 'Choisis le cadeau que tu préfères et échange-le contre le tien.', 'Elige el regalo que más te guste y cámbialo por el tuyo.')}
           </p>
           <p className="text-lg leading-snug">
             {step + 1 < wishers.length

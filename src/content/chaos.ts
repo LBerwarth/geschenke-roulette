@@ -3,10 +3,10 @@ import type { Text } from '../i18n'
 // ENTWURF – von Lena prüfen
 
 export const CHAOS_HINWEIS: Text = [
-  'Danach hat wieder jede Person genau ein Geschenk. Auch gesperrte Geschenke wandern mit, nur klauen darf man sie nicht.',
-  'Afterwards everyone has exactly one gift again. Locked gifts move too, they just can’t be stolen.',
-  'Ensuite, chaque personne a de nouveau exactement un cadeau. Les cadeaux bloqués circulent aussi, on ne peut simplement pas les voler.',
-  'Después, cada persona vuelve a tener exactamente un regalo. Los regalos bloqueados también se mueven, solo que no se pueden robar.',
+  'Danach hat wieder jede Person genau ein Geschenk.',
+  'Afterwards everyone has exactly one gift again.',
+  'Ensuite, chaque personne a de nouveau exactement un cadeau.',
+  'Después, cada persona vuelve a tener exactamente un regalo.',
 ]
 
 export const CHAOS: Text[] = [

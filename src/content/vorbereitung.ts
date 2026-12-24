@@ -8,15 +8,6 @@ export const MATERIAL: { text: Text; tasks: TaskId[] }[] = [
     text: ['Ein verpacktes Geschenk pro Person', 'One wrapped gift per person', 'Un cadeau emballé par personne', 'Un regalo envuelto por persona'],
     tasks: [],
   },
-  {
-    text: [
-      'Dicker Stift: ein Strich aufs Geschenkpapier pro Klau',
-      'Thick pen: one line on the wrapping paper per steal',
-      'Gros feutre : un trait sur le papier cadeau par vol',
-      'Rotulador grueso: una raya en el papel por cada robo',
-    ],
-    tasks: [],
-  },
   { text: ['Küchenwaage', 'Kitchen scales', 'Balance de cuisine', 'Báscula de cocina'], tasks: ['gewicht'] },
   {
     text: ['Ca. 30 Plätzchen oder Nüsse', 'About 30 cookies or nuts', 'Environ 30 biscuits ou noix', 'Unas 30 galletas o nueces'],

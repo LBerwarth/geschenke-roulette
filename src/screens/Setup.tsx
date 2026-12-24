@@ -11,11 +11,10 @@ import { Sprache } from '../ui/Sprache'
 
 const MIN_PLAYERS = 3
 
-type Rule = { key: 'durationMin' | 'stealLimit' | 'finaleMin'; label: Text; hint: Text; options: number[]; unit: string }
+type Rule = { key: 'durationMin' | 'finaleMin'; label: Text; hint: Text; options: number[]; unit: string }
 
 const RULES: Rule[] = [
   { key: 'durationMin', label: ['Spieldauer', 'Length of game', 'Durée de la partie', 'Duración'], hint: ['Ungefähr, ohne Auspacken', 'Roughly, not counting unwrapping', 'Environ, sans le déballage', 'Aproximada, sin contar abrir los regalos'], options: [30, 45, 60, 90], unit: ' min' },
-  { key: 'stealLimit', label: ['Klau-Limit pro Geschenk', 'Steal limit per gift', 'Limite de vols par cadeau', 'Límite de robos por regalo'], hint: ['So oft darf ein Geschenk geklaut werden', 'How often a gift can be stolen', 'Combien de fois un cadeau peut être volé', 'Cuántas veces se puede robar un regalo'], options: [2, 3, 4, 5], unit: '×' },
   { key: 'finaleMin', label: ['Chaos-Runde zur Halbzeit', 'Chaos round at half-time', 'Tour de chaos à la mi-temps', 'Ronda de caos a mitad de partida'], hint: ['Alle 20 s ein Ereignis für alle', 'An event for everyone every 20 s', 'Un événement pour tous toutes les 20 s', 'Un evento para todos cada 20 s'], options: [1, 2, 3], unit: ' min' },
 ]
 

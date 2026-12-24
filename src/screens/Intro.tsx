@@ -1,5 +1,5 @@
 import { t } from '../i18n'
-import { regelEins, regelGesperrt, regelKlauen, regelTauschen } from '../content/regeln'
+import { regelEins, regelKlauen, regelTauschen } from '../content/regeln'
 import { Button } from '../ui/Button'
 import { Sprache } from '../ui/Sprache'
 import { useHotkeys } from '../ui/useHotkeys'
@@ -13,9 +13,9 @@ const steps = () => [
   { title: t('Wunschrunde', 'Wish round', 'Tour des vœux', 'Ronda de deseos'), text: t('Die Besten wählen zum Schluss ihr Wunschgeschenk. Erst danach wird ausgepackt.', 'At the end, the best players choose the gift they want. Only then do you unwrap.', 'À la fin, les meilleurs choisissent le cadeau de leurs rêves. On ne déballe qu’après.', 'Al final, los mejores eligen el regalo que quieren. Solo después se abren.') },
 ]
 
-type Props = { stealLimit: number; onLang: () => void; onDone: () => void }
+type Props = { onLang: () => void; onDone: () => void }
 
-export function Intro({ stealLimit, onLang, onDone }: Props) {
+export function Intro({ onLang, onDone }: Props) {
   useHotkeys({ ' ': onDone, enter: onDone })
   return (
     <main className="flex min-h-dvh flex-col justify-center gap-8 px-5 py-6 md:px-14 md:py-12">
@@ -44,7 +44,7 @@ export function Intro({ stealLimit, onLang, onDone }: Props) {
       <section className="flex max-w-225 flex-col gap-2">
         <h2 className="font-display text-3xl font-extrabold">{t('Die Regeln', 'The rules', 'Les règles', 'Las reglas')}</h2>
         <ul className="flex list-disc flex-col gap-1.5 pl-6 text-xl leading-snug">
-          {[regelEins(), regelKlauen(), regelTauschen(), regelGesperrt(stealLimit)].map((rule) => (
+          {[regelEins(), regelKlauen(), regelTauschen()].map((rule) => (
             <li key={rule}>{rule}</li>
           ))}
         </ul>
