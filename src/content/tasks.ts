@@ -16,17 +16,18 @@ export type Baustein =
   | { kind: 'handy'; seconds: number; players: number }
   | { kind: 'hoehertiefer' }
 
-type TaskDef = { category: Category; title: Text; rules: Text; baustein: Baustein }
+// once = höchstens einmal pro Spiel
+export type TaskDef = { category: Category; once?: boolean; title: Text; rules: Text; baustein: Baustein }
 
 export const TASKS = {
   pingpong: {
     category: 'wort',
     title: ['Kategorie-Pingpong', 'Category ping-pong', 'Ping-pong des catégories', 'Ping-pong de categorías'],
     rules: [
-      'Nennt abwechselnd etwas aus der Kategorie. Der Bildschirm zeigt, wer dran ist, und zählt 5 Sekunden herunter. Wer bis 0 nichts sagt, etwas wiederholt oder danebenliegt, verliert sofort. Die andere Person gewinnt. Im Streitfall entscheiden die Zuschauer.',
-      'Take turns naming something from the category. The screen shows whose turn it is and counts down 5 seconds. Say nothing by 0, repeat something or get it wrong and you lose at once. The other person wins. The audience settles any dispute.',
-      'Citez à tour de rôle quelque chose de la catégorie. L’écran indique à qui c’est le tour et décompte 5 secondes. Qui ne dit rien avant 0, répète un mot ou se trompe perd aussitôt. L’autre personne gagne. En cas de litige, le public tranche.',
-      'Decid por turnos algo de la categoría. La pantalla muestra a quién le toca y hace una cuenta atrás de 5 segundos. Quien no diga nada antes de 0, repita algo o se equivoque pierde al instante. Gana la otra persona. En caso de duda, decide el público.',
+      'Nennt abwechselnd etwas aus der Kategorie. Wer nicht weiterweiß, etwas wiederholt oder danebenliegt, verliert sofort. Die andere Person gewinnt. Im Streitfall entscheiden die Zuschauer.',
+      'Take turns naming something from the category. Get stuck, repeat something or get it wrong and you lose at once. The other person wins. The audience settles any dispute.',
+      'Citez à tour de rôle quelque chose de la catégorie. Qui ne trouve plus rien, répète un mot ou se trompe perd aussitôt. L’autre personne gagne. En cas de litige, le public tranche.',
+      'Decid por turnos algo de la categoría. Quien se quede en blanco, repita algo o se equivoque pierde al instante. Gana la otra persona. En caso de duda, decide el público.',
     ],
     baustein: { kind: 'anzeige' },
   },
@@ -34,10 +35,10 @@ export const TASKS = {
     category: 'wort',
     title: ['Wortkette', 'Word chain', 'Chaîne de mots', 'Palabras encadenadas'],
     rules: [
-      'Sagt abwechselnd ein Wort, das mit dem letzten Buchstaben des vorigen beginnt. Der Bildschirm zeigt, wer dran ist, und zählt 5 Sekunden herunter. Wer bis 0 nichts sagt, ein Wort wiederholt oder den falschen Anfangsbuchstaben nimmt, verliert sofort. Die andere Person gewinnt. Im Streitfall entscheiden die Zuschauer.',
-      'Take turns saying a word that starts with the last letter of the previous one. The screen shows whose turn it is and counts down 5 seconds. Say nothing by 0, repeat a word or use the wrong first letter and you lose at once. The other person wins. The audience settles any dispute.',
-      'Dites à tour de rôle un mot qui commence par la dernière lettre écrite du mot précédent. L’écran indique à qui c’est le tour et décompte 5 secondes. Qui ne dit rien avant 0, répète un mot ou se trompe de première lettre perd aussitôt. L’autre personne gagne. En cas de litige, le public tranche.',
-      'Decid por turnos una palabra que empiece por la última letra de la anterior. La pantalla muestra a quién le toca y hace una cuenta atrás de 5 segundos. Quien no diga nada antes de 0, repita una palabra o se equivoque de letra inicial pierde al instante. Gana la otra persona. En caso de duda, decide el público.',
+      'Sagt abwechselnd ein Wort, das mit dem letzten Buchstaben des vorigen beginnt. Wer nicht weiterweiß, ein Wort wiederholt oder den falschen Anfangsbuchstaben nimmt, verliert sofort. Die andere Person gewinnt. Im Streitfall entscheiden die Zuschauer.',
+      'Take turns saying a word that starts with the last letter of the previous one. Get stuck, repeat a word or use the wrong first letter and you lose at once. The other person wins. The audience settles any dispute.',
+      'Dites à tour de rôle un mot qui commence par la dernière lettre écrite du mot précédent. Qui ne trouve plus rien, répète un mot ou se trompe de première lettre perd aussitôt. L’autre personne gagne. En cas de litige, le public tranche.',
+      'Decid por turnos una palabra que empiece por la última letra de la anterior. Quien se quede en blanco, repita una palabra o se equivoque de letra inicial pierde al instante. Gana la otra persona. En caso de duda, decide el público.',
     ],
     baustein: { kind: 'anzeige' },
   },
@@ -111,10 +112,10 @@ export const TASKS = {
     category: 'schaetzen',
     title: ['Höher oder tiefer', 'Higher or lower', 'Plus ou moins', 'Más alto o más bajo'],
     rules: [
-      'Der Wert links ist bekannt. Ist der Wert rechts höher oder tiefer? Dann wird rechts zum neuen bekannten Wert. Ihr ratet abwechselnd. Die erste falsche Antwort beendet das Duell, die andere Person gewinnt.',
-      'The value on the left is known. Is the one on the right higher or lower? Then the right one becomes the new known value. You take turns. The first wrong answer ends the duel and the other person wins.',
-      'La valeur de gauche est connue. Celle de droite est-elle plus grande ou plus petite ? Elle devient ensuite la nouvelle valeur connue. Vous répondez à tour de rôle. La première mauvaise réponse met fin au duel et l’autre personne gagne.',
-      'El valor de la izquierda es conocido. ¿El de la derecha es más alto o más bajo? Después pasa a ser el nuevo valor conocido. Respondéis por turnos. El primer fallo termina el duelo y gana la otra persona.',
+      'Der Wert links ist bekannt. Ist der Wert rechts höher oder tiefer? Dann wird rechts zum neuen bekannten Wert. Ihr ratet abwechselnd. Jede Person bekommt 5 Fragen. Wer mehr richtig hat, gewinnt.',
+      'The value on the left is known. Is the one on the right higher or lower? Then the right one becomes the new known value. You take turns and get 5 questions each. Whoever gets more right wins.',
+      'La valeur de gauche est connue. Celle de droite est-elle plus grande ou plus petite ? Elle devient ensuite la nouvelle valeur connue. Vous répondez à tour de rôle, 5 questions chacun. Qui a le plus de bonnes réponses gagne.',
+      'El valor de la izquierda es conocido. ¿El de la derecha es más alto o más bajo? Después pasa a ser el nuevo valor conocido. Respondéis por turnos, 5 preguntas cada persona. Gana quien acierte más.',
     ],
     baustein: { kind: 'hoehertiefer' },
   },
@@ -142,6 +143,7 @@ export const TASKS = {
   },
   einpacken: {
     category: 'geschick',
+    once: true,
     title: ['Einpack-Sprint', 'Wrapping sprint', 'Sprint emballage', 'Carrera de envolver'],
     rules: [
       'Packt in 90 Sekunden ein Buch mit Zeitungspapier ein. Danach stimmen alle per Handzeichen ab. Geschmackssache, eher als Spaßrunde.',

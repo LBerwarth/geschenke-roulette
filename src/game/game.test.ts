@@ -221,3 +221,27 @@ test('Nach jedem Duell wird geklaut, Rückgängig nimmt den Klau zurück', () =>
   expect(stealDue(game)).toBe(true)
   expect(stealOrder(game).map((p) => p.id)).toEqual([b])
 })
+
+test('Einpacken kommt höchstens einmal pro Spiel vor, auch bei wenigen Aufgaben', () => {
+  for (const enabledTasks of [initialGame.settings.enabledTasks, ['einpacken', 'pingpong'] as const]) {
+    for (let seed = 0; seed < 50; seed++) {
+      const settings = { ...initialGame.settings, durationMin: 90, enabledTasks: [...enabledTasks] }
+      let game = reducer(initialGame, { type: 'start', players: makePlayers(5), settings, seed })
+      while (game.phase !== 'wish') {
+        if (game.phase === 'cards') game = reducer(game, { type: 'nextCard' })
+        else if (game.phase === 'finale') game = reducer(game, { type: 'chaosDone' })
+        else game = win(reducer(game, { type: 'reroll' }), 0)
+      }
+      expect(game.duels).toHaveLength(duelCount(90))
+      expect(game.duels.filter((d) => d.taskId === 'einpacken').length).toBeLessThanOrEqual(1)
+    }
+  }
+})
+
+test('Ohne Chaos-Runde laufen die Duelle bis zur Wunschrunde durch', () => {
+  let game = start(6, 1, 30)
+  game = { ...game, settings: { ...game.settings, finaleMin: 0 } }
+  while (game.phase === 'duels') game = win(game, 0)
+  expect(game.phase).toBe('wish')
+  expect(game.duels).toHaveLength(duelCount(30))
+})

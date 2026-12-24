@@ -1,4 +1,4 @@
-import { TASKS, type Baustein, type TaskId } from '../content/tasks'
+import { TASKS, type Baustein, type TaskDef, type TaskId } from '../content/tasks'
 import { mulberry32, pick, shuffle, subSeed, type Rng } from './rng'
 import type { Duel, Game } from './types'
 
@@ -32,9 +32,9 @@ function drawGroup(rng: Rng, game: Game, size: number): string[] {
 }
 
 function drawTask(rng: Rng, game: Game, exclude?: TaskId): TaskId {
-  const all = game.settings.enabledTasks
-  const enabled = all.length > 1 ? all.filter((t) => t !== exclude) : all
   const used = (t: TaskId) => game.duels.filter((d) => d.taskId === t).length
+  const all = game.settings.enabledTasks.filter((t) => !(TASKS[t] as TaskDef).once || !used(t))
+  const enabled = all.length > 1 ? all.filter((t) => t !== exclude) : all
   const fresh = minBy(enabled, used)
   const last = game.duels.at(-1)
   const mixed = fresh.filter((t) => !last || TASKS[t].category !== TASKS[last.taskId].category)

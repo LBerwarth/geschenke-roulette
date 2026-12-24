@@ -8,6 +8,8 @@ import { useHotkeys } from '../ui/useHotkeys'
 
 type Guess = 'higher' | 'lower'
 
+const QUESTIONS = 10
+
 export function HoeherTiefer(props: DuellProps) {
   const { game, dispatch } = props
   const { duel, a, b } = duelNames(game)
@@ -18,6 +20,7 @@ export function HoeherTiefer(props: DuellProps) {
     [game.seed, duel.contentIndex, deck],
   )
   const [pos, setPos] = useState(0)
+  const [score, setScore] = useState([0, 0])
   const [guess, setGuess] = useState<Guess | null>(null)
 
   const known = order[pos % order.length]
@@ -27,11 +30,16 @@ export function HoeherTiefer(props: DuellProps) {
   const other = names[(pos + 1) % 2]
   const right = guess !== null && (next.value === known.value || next.value > known.value === (guess === 'higher'))
 
-  const answered = pos + (right ? 1 : 0)
-  const correct = [Math.ceil(answered / 2), Math.floor(answered / 2)]
+  const correct = score.map((n, i) => n + (right && i === pos % 2 ? 1 : 0))
+  const finished = guess !== null && pos + 1 >= QUESTIONS
+  const best = Math.max(...correct)
+  const winners = duel.players.filter((_, i) => correct[i] === best)
+  const winner = names[correct.indexOf(best)]
+  const tie = winners.length > 1
 
   const advance = () => {
-    if (!right) return dispatch({ type: 'result', winners: [duel.players[(pos + 1) % 2]] })
+    if (finished) return dispatch({ type: 'result', winners })
+    setScore(correct)
     setPos(pos + 1)
     setGuess(null)
   }
@@ -53,6 +61,9 @@ export function HoeherTiefer(props: DuellProps) {
       action={<Button onClick={() => dispatch({ type: 'newContent' })}>{t('Anderes Fragenset', 'Another question set', 'Autre série', 'Otra serie')}</Button>}
       resultBar={
         <div className="flex min-h-15 flex-1 flex-wrap items-center justify-center gap-x-6 gap-y-1 rounded-2xl bg-surface px-6 py-2 text-[19px] font-semibold">
+          <span className="text-muted">
+            {t('Frage', 'Question', 'Question', 'Pregunta')} {pos + 1}/{QUESTIONS}
+          </span>
           <span className="text-muted">{t('Richtige Antworten', 'Correct answers', 'Bonnes réponses', 'Aciertos')}</span>
           {names.map((name, i) => (
             <span key={i}>
@@ -78,12 +89,18 @@ export function HoeherTiefer(props: DuellProps) {
               <>
                 <span className={`${value} text-eyebrow`}>{t(...next.display)}</span>
                 <span role="status" className="text-xl font-semibold">
-                  {right ? t('Richtig!', 'Correct!', 'Correct !', '¡Correcto!') : t(`Falsch – das Duell ist vorbei, ${other} gewinnt.`, `Wrong – the duel is over, ${other} wins.`, `Faux – le duel est fini, ${other} gagne.`, `Fallo: se acaba el duelo, gana ${other}.`)}
+                  {right ? t('Richtig!', 'Correct!', 'Correct !', '¡Correcto!') : t('Falsch!', 'Wrong!', 'Faux !', '¡Fallo!')}{' '}
+                  {finished &&
+                    (tie
+                      ? t('Unentschieden, beide gewinnen.', 'It’s a tie, both win.', 'Égalité, les deux gagnent.', 'Empate, ganan los dos.')
+                      : t(`${winner} gewinnt das Duell.`, `${winner} wins the duel.`, `${winner} gagne le duel.`, `${winner} gana el duelo.`))}
                 </span>
                 <button type="button" onClick={advance} className="h-14 cursor-pointer rounded-2xl bg-ink px-6 text-[19px] font-semibold text-text">
-                  {right
+                  {!finished
                     ? t(`Weiter – ${other} ist dran`, `Next – ${other}’s turn`, `Suite – au tour de ${other}`, `Seguir: turno de ${other}`)
-                    : t(`Weiter – ${other} darf klauen`, `Next – ${other} may steal`, `Suite – ${other} peut voler`, `Seguir: ${other} puede robar`)}
+                    : tie
+                      ? t('Weiter – beide dürfen klauen', 'Next – both may steal', 'Suite – les deux peuvent voler', 'Seguir: los dos pueden robar')
+                      : t(`Weiter – ${winner} darf klauen`, `Next – ${winner} may steal`, `Suite – ${winner} peut voler`, `Seguir: ${winner} puede robar`)}
                 </button>
               </>
             ) : (

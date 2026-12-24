@@ -15,7 +15,7 @@ type Rule = { key: 'durationMin' | 'finaleMin'; label: Text; hint: Text; options
 
 const RULES: Rule[] = [
   { key: 'durationMin', label: ['Spieldauer', 'Length of game', 'Durée de la partie', 'Duración'], hint: ['Ungefähr, ohne Auspacken', 'Roughly, not counting unwrapping', 'Environ, sans le déballage', 'Aproximada, sin contar abrir los regalos'], options: [30, 45, 60, 90], unit: ' min' },
-  { key: 'finaleMin', label: ['Chaos-Runde zur Halbzeit', 'Chaos round at half-time', 'Tour de chaos à la mi-temps', 'Ronda de caos a mitad de partida'], hint: ['Alle 20 s ein Ereignis für alle', 'An event for everyone every 20 s', 'Un événement pour tous toutes les 20 s', 'Un evento para todos cada 20 s'], options: [1, 2, 3], unit: ' min' },
+  { key: 'finaleMin', label: ['Chaos-Runde zur Halbzeit', 'Chaos round at half-time', 'Tour de chaos à la mi-temps', 'Ronda de caos a mitad de partida'], hint: ['Alle 20 s ein Ereignis für alle', 'An event for everyone every 20 s', 'Un événement pour tous toutes les 20 s', 'Un evento para todos cada 20 s'], options: [0, 1, 2, 3], unit: ' min' },
 ]
 
 type Props = { game: Game; dispatch: Dispatch<Action>; onLang: () => void; onAbout: () => void }
@@ -45,8 +45,7 @@ export function Setup({ game, dispatch, onLang, onAbout }: Props) {
       >
         {rule.options.map((o) => (
           <option key={o} value={o}>
-            {o}
-            {rule.unit}
+            {o ? `${o}${rule.unit}` : t('ohne', 'off', 'sans', 'sin')}
           </option>
         ))}
       </select>
@@ -159,10 +158,9 @@ export function Setup({ game, dispatch, onLang, onAbout }: Props) {
 
           <details className="mt-4 rounded-2xl border-2 border-line px-5 py-3">
             <summary className="min-h-11 cursor-pointer py-2 text-lg font-semibold">
-              {t('Für Kenner: Regeln und Spiele einzeln einstellen (verrät die Überraschung)', 'For experts: adjust rules and games one by one (spoils the surprise)', 'Pour les connaisseurs : régler les règles et les jeux un par un (dévoile la surprise)', 'Para expertos: ajustar reglas y juegos uno a uno (desvela la sorpresa)')}
+              {t('Für Kenner: Spiele einzeln auswählen (verrät die Überraschung)', 'For experts: choose the games one by one (spoils the surprise)', 'Pour les connaisseurs : choisir les jeux un par un (dévoile la surprise)', 'Para expertos: elegir los juegos uno a uno (desvela la sorpresa)')}
             </summary>
             <div className="flex flex-col gap-4 pt-3 pb-2">
-              {RULES.slice(1).map(ruleSelect)}
               {(Object.keys(CATEGORY_LABEL) as Category[]).map((category) => (
                 <div key={category} className="flex flex-wrap items-center gap-2">
                   <span className="w-full text-base text-muted md:w-40">{t(...CATEGORY_LABEL[category])}</span>
@@ -185,7 +183,7 @@ export function Setup({ game, dispatch, onLang, onAbout }: Props) {
 
         <section className="flex w-full flex-col gap-5 self-start rounded-[20px] bg-surface p-5 md:w-100 md:shrink-0 md:p-7">
           <h2 className="text-[22px] font-semibold">{t('Wie lange wollt ihr spielen?', 'How long do you want to play?', 'Combien de temps voulez-vous jouer ?', '¿Cuánto tiempo queréis jugar?')}</h2>
-          {ruleSelect(RULES[0])}
+          {RULES.map(ruleSelect)}
           <p className="text-base leading-normal text-muted">
             {t(`Das ergibt etwa ${rounds} Spielrunden. Die App führt euch Schritt für Schritt durch den Abend, du musst vorher nichts wissen.`, `That makes about ${rounds} rounds. The app guides you through the evening step by step, you don’t need to know anything beforehand.`, `Cela fait environ ${rounds} manches. L’appli vous guide pas à pas toute la soirée, pas besoin de connaître le jeu.`, `Salen unas ${rounds} rondas. La app os guía paso a paso durante la noche, no hace falta saber nada antes.`)}
           </p>

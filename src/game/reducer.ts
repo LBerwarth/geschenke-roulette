@@ -54,7 +54,7 @@ export function reducer(game: Game, action: Action): Game {
       if (done === game) return game
       const total = duelCount(game.settings.durationMin)
       if (done.duels.length >= total) return { ...done, phase: 'wish' }
-      const halftime = !game.chaosDone && done.duels.length === Math.floor(total / 2)
+      const halftime = game.settings.finaleMin > 0 && !game.chaosDone && done.duels.length === Math.floor(total / 2)
       return { ...done, phase: halftime ? 'finale' : 'duels', duels: [...done.duels, drawDuel(done)] }
     }
     case 'undo': {
