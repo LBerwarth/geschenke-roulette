@@ -4,11 +4,12 @@ import { BONUS } from '../content/bonus'
 import { CHAOS } from '../content/chaos'
 import { secretSequence } from '../content/geheim'
 import { HT_DECKS } from '../content/hoeherTiefer'
-import { TASKS } from '../content/tasks'
+import { TASKS, type TaskId } from '../content/tasks'
 import { duelCount, groupSize } from './draw'
+import { FAKTEN, NAEHER, ZUERST } from '../content/quiz'
 import { cardFor, KARTEN } from '../content/karten'
 import { LANGS, type Lang, type Text } from '../i18n'
-import { bonusDue, initialGame, reducer, stealDue } from './reducer'
+import { bonusDue, initialGame, reducer, restore, stealDue } from './reducer'
 import { mulberry32, shuffle } from './rng'
 import { playersAtPlace, ranking, stealOrder } from './score'
 import type { Duel, Game, Player } from './types'
@@ -50,7 +51,7 @@ const CODES = Object.keys(LANGS) as Lang[]
 
 test.each(CODES)('Handy und Organisator erzeugen aus dem Startwert dieselbe Begriffsfolge (%s)', (lang) => {
   expect(secretSequence('tabu', 1, lang).every((t) => t.forbidden?.length === 3 && t.forbidden.every(Boolean))).toBe(true)
-  for (const [deck, size] of [['tabu', 100], ['silbe', 40]] as const) {
+  for (const [deck, size] of [['tabu', 136], ['silbe', 48]] as const) {
     const terms = secretSequence(deck, 2024, lang)
     expect(terms).toEqual(secretSequence(deck, 2024, lang))
     expect(terms).not.toEqual(secretSequence(deck, 2025, lang))
@@ -59,7 +60,8 @@ test.each(CODES)('Handy und Organisator erzeugen aus dem Startwert dieselbe Begr
 })
 
 test.each(CODES)('Wortlisten sind vollständig und spielbar (%s)', (lang) => {
-  for (const list of [PINGPONG_KATEGORIEN, WORTKETTE_STARTWOERTER, RUECKWAERTS_WOERTER]) expect(new Set(list[lang]).size).toBe(30)
+  const lists = [PINGPONG_KATEGORIEN, WORTKETTE_STARTWOERTER, RUECKWAERTS_WOERTER]
+  expect(lists.map((list) => new Set(list[lang]).size)).toEqual([42, 40, 40])
   for (const word of RUECKWAERTS_WOERTER[lang]) expect(word).toMatch(/^[A-Za-z]+$/)
   for (const word of WORTKETTE_STARTWOERTER[lang]) expect(word).toMatch(/[a-z]$/)
 })
@@ -71,9 +73,11 @@ test('Übersetzungen sind gefüllt und haben dieselben Platzhalter', () => {
     ...CHAOS,
     ...SCHAETZFRAGEN,
     ...GEWICHT_GESCHENKE,
+    ...[...FAKTEN, ...ZUERST, ...NAEHER].flatMap((q) => [q.question, q.answer]),
     ...HT_DECKS.flatMap((d) => [d.name, ...d.items.flatMap((i) => [i.label, i.display])]),
     ...Object.values(TASKS).flatMap((t): Text[] => [t.title, t.rules]),
   ]
+  for (const quiz of [FAKTEN, ZUERST, NAEHER]) expect(new Set(quiz.map((q) => q.question[0])).size).toBe(quiz.length)
   const slots = (s: string) => [...new Set(s.match(/\{\w+\}/g))].sort()
   for (const text of texts) {
     expect(text.every((s) => s.trim())).toBe(true)
@@ -244,4 +248,12 @@ test('Ohne Chaos-Runde laufen die Duelle bis zur Wunschrunde durch', () => {
   while (game.phase === 'duels') game = win(game, 0)
   expect(game.phase).toBe('wish')
   expect(game.duels).toHaveLength(duelCount(30))
+})
+
+test('Neue Aufgaben sind auch bei alten Spielständen an, abgewählte bleiben aus', () => {
+  const old = { settings: { ...initialGame.settings, enabledTasks: ['pingpong', 'wortkette'] as TaskId[] } }
+  const game = restore(old)
+  expect(game.settings.enabledTasks).toEqual(['pingpong', 'wortkette', 'fakten', 'zuerst', 'naeher'])
+  const off = { ...game, settings: { ...game.settings, enabledTasks: ['pingpong', 'wortkette'] as TaskId[] } }
+  expect(restore(off).settings.enabledTasks).toEqual(['pingpong', 'wortkette'])
 })

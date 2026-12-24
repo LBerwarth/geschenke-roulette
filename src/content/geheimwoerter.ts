@@ -103,7 +103,43 @@ Tradition: jedes Jahr, Brauch, Familie
 Eifersucht: Liebe, Beziehung, neidisch
 Geduld: warten, ruhig, Zeit
 Pubertät: Teenager, Pickel, Stimme
-Fata Morgana: Wüste, Wasser, sehen`,
+Fata Morgana: Wüste, Wasser, sehen
+Traktor: fahren, Bauer, Feld
+Melken: Kuh, Euter, Milch
+Vogelscheuche: Feld, Vögel, Stroh
+Misthaufen: stinken, Kuh, Hof
+Mähdrescher: Getreide, Ernte, Maschine
+Hühnerstall: Eier, Hahn, Federn
+Gewächshaus: Glas, Tomaten, warm
+Heuballen: Gras, rund, trocken
+Schäfer: Herde, Hund, Wolle
+Kompost: Abfall, Garten, Erde
+Dünger: Pflanzen, wachsen, streuen
+Fruchtfolge: Acker, Jahr, abwechseln
+Hofladen: kaufen, Bauer, frisch
+Imker: Honig, Biene, Schutzanzug
+Bodenverdichtung: schwer, Traktor, Erde
+Spätzle: Nudeln, Käse, Schwaben
+Maultasche: Schwaben, Füllung, Brühe
+Kehrwoche: putzen, Treppe, Schwaben
+Häuslebauer: Schwaben, Haus, sparen
+Bächle: Freiburg, Wasser, heiraten
+Schwarzwald: Freiburg, Kuckucksuhr, Kirschtorte
+Kölner Dom: Kirche, Rhein, Türme
+Karneval: Köln, Kostüm, Rosenmontag
+Kölsch: Bier, Köln, Glas
+Krampfader: Bein, Vene, blau
+Kompressionsstrumpf: Bein, eng, anziehen
+Venenklappe: Blut, Bein, zurück
+Beatmungsgerät: Luft, Lunge, Schlauch
+Intensivstation: Krankenhaus, schwer, Pflege
+Infusion: Nadel, Tropf, Arm
+Nachtdienst: schlafen, Arbeit, dunkel
+Kloster: Nonne, Mönch, beten
+Zürich: Schweiz, See, Banken
+Toulouse: Frankreich, Airbus, rosa
+Hebamme: Geburt, Baby, schwanger
+Luftkissenboot: Wasser, schweben, Gebläse`,
   en: `
 Snowman: snow, carrot, winter
 Christmas tree: fir, baubles, decorate
@@ -204,7 +240,43 @@ Tradition: every year, custom, family
 Jealousy: love, relationship, envy
 Patience: wait, calm, time
 Puberty: teenager, spots, voice
-Mirage: desert, water, see`,
+Mirage: desert, water, see
+Tractor: drive, farmer, field
+Milking: cow, udder, bucket
+Scarecrow: field, birds, straw
+Manure: smell, cow, field
+Combine harvester: grain, machine, crop
+Henhouse: eggs, chicken, feathers
+Greenhouse: glass, tomatoes, warm
+Hay bale: grass, round, dry
+Shepherd: flock, dog, sheep
+Compost: waste, garden, soil
+Fertiliser: plants, grow, spread
+Crop rotation: field, year, change
+Farm shop: buy, farmer, fresh
+Beekeeper: honey, hive, suit
+Irrigation: water, field, dry
+Spätzle: noodles, cheese, German
+Ravioli: pasta, filling, Italy
+Housework: clean, chores, tidy
+Dialect: language, accent, region
+Stream: water, river, small
+Black Forest: Germany, cake, cuckoo clock
+Cathedral: church, tower, big
+Carnival: costume, parade, party
+Brewery: beer, make, hops
+Varicose veins: leg, blood, blue
+Compression stocking: leg, tight, put on
+Artery: blood, heart, vein
+Ventilator: air, lungs, tube
+Intensive care: hospital, serious, nurse
+Drip: needle, arm, bag
+Night shift: sleep, work, dark
+Monastery: nun, monk, pray
+Zurich: Switzerland, lake, banks
+Toulouse: France, Airbus, pink
+Midwife: birth, baby, pregnant
+Hovercraft: water, float, fan`,
   fr: `
 Bonhomme de neige: carotte, hiver, froid
 Sapin de Noël: arbre, boules, décorer
@@ -305,7 +377,43 @@ Tradition: chaque année, coutume, famille
 Jalousie: amour, couple, envie
 Patience: attendre, calme, temps
 Puberté: adolescent, boutons, voix
-Mirage: désert, eau, voir`,
+Mirage: désert, eau, voir
+Tracteur: conduire, agriculteur, champ
+Traite: vache, pis, lait
+Épouvantail: champ, oiseaux, paille
+Fumier: sentir, vache, tas
+Moissonneuse-batteuse: blé, récolte, machine
+Poulailler: œufs, poule, plumes
+Serre: verre, tomates, chaud
+Botte de foin: herbe, ronde, sec
+Berger: troupeau, chien, mouton
+Compost: déchets, jardin, terre
+Engrais: plantes, pousser, épandre
+Rotation des cultures: champ, année, changer
+Vente à la ferme: acheter, agriculteur, frais
+Apiculture: miel, abeille, ruche
+Irrigation: eau, champ, sec
+Spätzle: pâtes, fromage, Allemagne
+Ravioli: pâtes, farce, Italie
+Ménage: nettoyer, balai, maison
+Dialecte: langue, accent, région
+Ruisseau: eau, rivière, petit
+Forêt-Noire: Allemagne, gâteau, cerises
+Cathédrale: église, tour, grande
+Carnaval: costume, défilé, fête
+Brasserie: bière, boire, restaurant
+Varice: jambe, veine, bleu
+Bas de contention: jambe, serré, mettre
+Artère: sang, cœur, veine
+Respirateur: air, poumons, tuyau
+Soins intensifs: hôpital, grave, infirmière
+Perfusion: aiguille, bras, poche
+Garde de nuit: dormir, travail, hôpital
+Monastère: moine, prier, religieux
+Zurich: Suisse, lac, banques
+Toulouse: Airbus, rose, rugby
+Sage-femme: naissance, bébé, enceinte
+Aéroglisseur: eau, flotter, bateau`,
   es: `
 Muñeco de nieve: zanahoria, invierno, frío
 Árbol de Navidad: abeto, bolas, decorar
@@ -406,7 +514,43 @@ Tradición: cada año, costumbre, familia
 Celos: amor, pareja, envidia
 Paciencia: esperar, calma, tiempo
 Pubertad: adolescente, granos, voz
-Espejismo: desierto, agua, ver`,
+Espejismo: desierto, agua, ver
+Tractor: conducir, agricultor, campo
+Ordeñar: vaca, ubre, leche
+Espantapájaros: campo, aves, paja
+Estiércol: oler, vaca, montón
+Cosechadora: trigo, máquina, grano
+Gallinero: huevos, gallina, plumas
+Invernadero: plástico, tomates, calor
+Bala de heno: hierba, redonda, seco
+Pastor: rebaño, perro, oveja
+Compost: residuos, jardín, tierra
+Fertilizante: plantas, crecer, echar
+Rotación de cultivos: campo, año, cambiar
+Huevo de corral: gallina, libre, tortilla
+Apicultura: miel, abeja, colmena
+Regadío: agua, campo, seco
+Spätzle: pasta, queso, Alemania
+Raviolis: pasta, relleno, Italia
+Limpieza: fregar, casa, polvo
+Dialecto: lengua, acento, región
+Arroyo: agua, río, pequeño
+Selva Negra: Alemania, tarta, cerezas
+Catedral: iglesia, torre, grande
+Carnaval: disfraz, desfile, Cádiz
+Cervecería: cerveza, beber, bar
+Variz: pierna, vena, azul
+Media de compresión: pierna, apretar, ponerse
+Arteria: sangre, corazón, vena
+Respirador: aire, pulmones, tubo
+Cuidados intensivos: hospital, grave, enfermera
+Suero: aguja, brazo, bolsa
+Turno de noche: dormir, trabajo, oscuro
+Monasterio: monje, rezar, monja
+Zúrich: Suiza, lago, bancos
+Toulouse: Francia, Airbus, rosa
+Matrona: parto, bebé, embarazada
+Aerodeslizador: agua, flotar, barco`,
 }
 
 export const SILBE: Record<Lang, string> = {
@@ -450,7 +594,15 @@ Banane
 Dusche
 Telefon
 Zeitung
-Brot`,
+Brot
+Bauernhof
+Mähdrescher
+Kartoffel
+Melkmaschine
+Regenwurm
+Apfelbaum
+Schweinestall
+Gummistiefel`,
   en: `
 Snowman
 Bicycle
@@ -491,7 +643,15 @@ Banana
 Shower
 Computer
 Newspaper
-Bread`,
+Bread
+Farmhouse
+Tractor
+Potato
+Milking machine
+Earthworm
+Apple tree
+Pigsty
+Wellington boots`,
   fr: `
 Bonhomme de neige
 Vélo
@@ -532,7 +692,15 @@ Banane
 Douche
 Ordinateur
 Journal
-Pain`,
+Pain
+Agriculteur
+Tracteur
+Pomme de terre
+Machine à traire
+Ver de terre
+Pommier
+Porcherie
+Bottes en caoutchouc`,
   es: `
 Muñeco de nieve
 Bicicleta
@@ -573,5 +741,13 @@ Plátano
 Ducha
 Ordenador
 Periódico
-Pan`,
+Pan
+Agricultor
+Cosechadora
+Patata
+Ordeñadora
+Lombriz de tierra
+Manzano
+Pocilga
+Botas de agua`,
 }

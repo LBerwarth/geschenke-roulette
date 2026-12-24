@@ -7,12 +7,30 @@ import {
   SCHAETZFRAGEN,
   WORTKETTE_STARTWOERTER,
 } from '../content/anzeige'
+import { FAKTEN, NAEHER, ZUERST, type Quiz } from '../content/quiz'
 import type { TaskId } from '../content/tasks'
 import { Button } from '../ui/Button'
 import { DuellShell, duelNames, type DuellProps } from '../ui/DuellShell'
 import { useHotkeys } from '../ui/useHotkeys'
 
-type Config = { eyebrow: Text; items: () => readonly string[]; note: (item: string, starter: string) => string; next?: Text; solution?: boolean }
+type Config = { eyebrow: Text; items: () => readonly string[]; note: (item: string, starter: string) => string; next?: Text; solution?: (index: number) => string }
+
+const HIDDEN: Text = [
+  'Die Lösung erscheint erst auf Knopfdruck.',
+  'The solution only appears at the press of a button.',
+  'La solution n’apparaît que sur demande.',
+  'La solución solo aparece al pulsar el botón.',
+]
+
+const quiz = (eyebrow: Text, questions: Quiz[], next: Text): Config => ({
+  eyebrow,
+  items: () => questions.map((q) => t(...q.question)),
+  note: () => t(...HIDDEN),
+  solution: (i) => t(...questions[i].answer),
+  next,
+})
+
+const NEXT_QUESTION: Text = ['Andere Frage', 'Another question', 'Autre question', 'Otra pregunta']
 
 const CONFIG: Partial<Record<TaskId, Config>> = {
   pingpong: {
@@ -38,15 +56,18 @@ const CONFIG: Partial<Record<TaskId, Config>> = {
   rueckwaerts: {
     eyebrow: ['Das Wort', 'The word', 'Le mot', 'La palabra'],
     items: () => RUECKWAERTS_WOERTER[getLang()],
-    note: () => t('Die Lösung erscheint erst auf Knopfdruck.', 'The solution only appears at the press of a button.', 'La solution n’apparaît que sur demande.', 'La solución solo aparece al pulsar el botón.'),
-    solution: true,
+    note: () => t(...HIDDEN),
+    solution: (i) => [...RUECKWAERTS_WOERTER[getLang()][i].toUpperCase()].reverse().join(' '),
   },
   zahlen: {
     eyebrow: ['Frage', 'Question', 'Question', 'Pregunta'],
     items: () => SCHAETZFRAGEN.map((q) => t(...q)),
     note: () => t('Die App speichert keine Tipps, die merkt sich der Raum.', 'The app doesn’t store guesses, so remember them.', 'L’appli n’enregistre pas les estimations : retenez-les.', 'La app no guarda los cálculos, recordadlos vosotros.'),
-    next: ['Andere Frage', 'Another question', 'Autre question', 'Otra pregunta'],
+    next: NEXT_QUESTION,
   },
+  fakten: quiz(['Stimmt das?', 'Is this true?', 'C’est vrai ?', '¿Es verdad?'], FAKTEN, ['Nächste Aussage', 'Next statement', 'Affirmation suivante', 'Siguiente frase']),
+  zuerst: quiz(['Was ist älter?', 'Which is older?', 'Lequel est le plus ancien ?', '¿Qué es más antiguo?'], ZUERST, ['Nächstes Paar', 'Next pair', 'Paire suivante', 'Siguiente pareja']),
+  naeher: quiz(['Frage', 'Question', 'Question', 'Pregunta'], NAEHER, NEXT_QUESTION),
   gewicht: {
     eyebrow: ['Gewogen wird', 'On the scales', 'À peser', 'Se pesa'],
     items: () => GEWICHT_GESCHENKE.map((g) => t(...g)),
@@ -60,23 +81,37 @@ export function Anzeige({ game, dispatch }: DuellProps) {
   const config = CONFIG[duel.taskId]!
   const [solved, setSolved] = useState(false)
   const items = config.items()
-  const item = items[duel.contentIndex % items.length].replace('{a}', a).replace('{b}', b)
-  const act = config.solution ? () => setSolved(!solved) : () => dispatch({ type: 'newContent' })
-  useHotkeys({ ' ': act })
+  const index = duel.contentIndex % items.length
+  const item = items[index].replace('{a}', a).replace('{b}', b)
+  const toggle = () => setSolved(!solved)
+  const renew = () => {
+    setSolved(false)
+    dispatch({ type: 'newContent' })
+  }
+  useHotkeys({ ' ': config.solution ? toggle : renew })
 
   return (
     <DuellShell
       game={game}
       dispatch={dispatch}
       tag={t('Nur Anzeige', 'Display only', 'Affichage seul', 'Solo pantalla')}
-      action={<Button onClick={act}>{config.solution ? (solved ? t('Lösung verbergen', 'Hide solution', 'Cacher la solution', 'Ocultar solución') : t('Lösung zeigen', 'Show solution', 'Voir la solution', 'Ver solución')) : t(...config.next!)}</Button>}
+      action={
+        <>
+          {config.solution && (
+            <Button variant="white" onClick={toggle}>
+              {solved ? t('Lösung verbergen', 'Hide solution', 'Cacher la solution', 'Ocultar solución') : t('Lösung zeigen', 'Show solution', 'Voir la solution', 'Ver solución')}
+            </Button>
+          )}
+          {config.next && <Button onClick={renew}>{t(...config.next)}</Button>}
+        </>
+      }
     >
       <div className="flex min-w-0 flex-1 flex-col justify-center gap-3 rounded-[28px] bg-cream px-6 py-6 md:px-10 md:py-8 text-ink">
         <span className="text-base font-semibold tracking-[0.12em] text-eyebrow uppercase">{t(...config.eyebrow)}</span>
         <span className="font-display text-[clamp(2.5rem,6vw,4.5rem)] leading-[1.05] font-extrabold">{item}</span>
-        {solved ? (
-          <span className="font-display text-[clamp(1.75rem,4vw,3rem)] leading-tight font-extrabold tracking-[0.2em] text-eyebrow">
-            {[...item.toUpperCase()].reverse().join(' ')}
+        {solved && config.solution ? (
+          <span className="font-display text-[clamp(1.75rem,4vw,3rem)] leading-tight font-extrabold text-eyebrow">
+            {config.solution(index)}
           </span>
         ) : (
           <p className="text-xl leading-snug text-ink-soft">{config.note(item, a)}</p>

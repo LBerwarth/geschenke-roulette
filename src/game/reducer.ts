@@ -1,10 +1,11 @@
-import { TASK_IDS } from '../content/tasks'
+import { TASK_IDS, type TaskId } from '../content/tasks'
 import { drawDuel, duelCount, groupSize } from './draw'
 import type { Duel, Game, Player, Settings } from './types'
 
 export const BONUS_EVERY = 4
 
 export const initialGame: Game = {
+  knownTasks: TASK_IDS,
   players: [],
   phase: 'setup',
   settings: { durationMin: 60, finaleMin: 2, enabledTasks: TASK_IDS },
@@ -14,6 +15,16 @@ export const initialGame: Game = {
   stealsSeen: 0,
   chaosDone: false,
   seed: 0,
+}
+
+const ADDED_BEFORE_TRACKING: TaskId[] = ['fakten', 'zuerst', 'naeher']
+
+// neue Aufgaben auch bei gespeicherten Einstellungen einschalten
+export function restore(saved: Partial<Game>): Game {
+  const known = saved.knownTasks ?? TASK_IDS.filter((t) => !ADDED_BEFORE_TRACKING.includes(t))
+  const settings = { ...initialGame.settings, ...saved.settings }
+  const enabledTasks = TASK_IDS.filter((t) => settings.enabledTasks.includes(t) || !known.includes(t))
+  return { ...initialGame, ...saved, settings: { ...settings, enabledTasks }, knownTasks: TASK_IDS }
 }
 
 export type Action =

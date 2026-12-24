@@ -6,6 +6,7 @@ export type Duel = { id: string; taskId: TaskId; players: string[]; winners: str
 export type Phase = 'setup' | 'cards' | 'duels' | 'finale' | 'wish' | 'end'
 export type Settings = { durationMin: number; finaleMin: number; enabledTasks: TaskId[] }
 export type Game = {
+  knownTasks: TaskId[]
   players: Player[]
   phase: Phase
   settings: Settings

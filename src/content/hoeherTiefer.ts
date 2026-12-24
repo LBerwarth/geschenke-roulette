@@ -79,26 +79,26 @@ const BERGE: Row[] = [
 
 // Höhe bis zur Spitze in Metern
 const BAUWERKE: Row[] = [
-  [['Burj Khalifa', 'Burj Khalifa', 'Burj Khalifa', 'Burj Khalifa'], 828],
-  [['Tokyo Skytree', 'Tokyo Skytree', 'Tokyo Skytree', 'Tokyo Skytree'], 634],
-  [['CN Tower', 'CN Tower', 'Tour CN', 'Torre CN'], 553],
-  [['Taipei 101', 'Taipei 101', 'Taipei 101', 'Taipei 101'], 508],
-  [['Petronas Towers', 'Petronas Towers', 'Tours Petronas', 'Torres Petronas'], 452],
-  [['Empire State Building', 'Empire State Building', 'Empire State Building', 'Empire State Building'], 443],
-  [['Berliner Fernsehturm', 'Berlin TV Tower', 'Tour de télévision de Berlin', 'Torre de televisión de Berlín'], 368],
-  [['Eiffelturm', 'Eiffel Tower', 'Tour Eiffel', 'Torre Eiffel'], 330],
-  [['Chrysler Building', 'Chrysler Building', 'Chrysler Building', 'Edificio Chrysler'], 319],
-  [['The Shard', 'The Shard', 'The Shard', 'The Shard'], 310],
-  [['Sagrada Família', 'Sagrada Família', 'Sagrada Família', 'Sagrada Família'], 172],
-  [['Ulmer Münster', 'Ulm Minster', 'Cathédrale d’Ulm', 'Catedral de Ulm'], 162],
-  [['Kölner Dom', 'Cologne Cathedral', 'Cathédrale de Cologne', 'Catedral de Colonia'], 157],
-  [['Cheops-Pyramide', 'Great Pyramid of Giza', 'Pyramide de Khéops', 'Gran Pirámide de Guiza'], 139],
-  [['London Eye', 'London Eye', 'London Eye', 'London Eye'], 135],
-  [['Atomium', 'Atomium', 'Atomium', 'Atomium'], 102],
-  [['Big Ben', 'Big Ben', 'Big Ben', 'Big Ben'], 96],
-  [['Schiefer Turm von Pisa', 'Leaning Tower of Pisa', 'Tour de Pise', 'Torre de Pisa'], 57],
-  [['Kolosseum', 'Colosseum', 'Colisée', 'Coliseo'], 48],
-  [['Brandenburger Tor', 'Brandenburg Gate', 'Porte de Brandebourg', 'Puerta de Brandeburgo'], 26],
+  [['Burj Khalifa (Vereinigte Arabische Emirate)', 'Burj Khalifa (United Arab Emirates)', 'Burj Khalifa (Émirats arabes unis)', 'Burj Khalifa (Emiratos Árabes Unidos)'], 828],
+  [['Tokyo Skytree (Japan)', 'Tokyo Skytree (Japan)', 'Tokyo Skytree (Japon)', 'Tokyo Skytree (Japón)'], 634],
+  [['CN Tower (Kanada)', 'CN Tower (Canada)', 'Tour CN (Canada)', 'Torre CN (Canadá)'], 553],
+  [['Taipei 101 (Taiwan)', 'Taipei 101 (Taiwan)', 'Taipei 101 (Taïwan)', 'Taipei 101 (Taiwán)'], 508],
+  [['Petronas Towers (Malaysia)', 'Petronas Towers (Malaysia)', 'Tours Petronas (Malaisie)', 'Torres Petronas (Malasia)'], 452],
+  [['Empire State Building (USA)', 'Empire State Building (USA)', 'Empire State Building (États-Unis)', 'Empire State Building (EE. UU.)'], 443],
+  [['Berliner Fernsehturm (Deutschland)', 'Berlin TV Tower (Germany)', 'Tour de télévision de Berlin (Allemagne)', 'Torre de televisión de Berlín (Alemania)'], 368],
+  [['Eiffelturm (Frankreich)', 'Eiffel Tower (France)', 'Tour Eiffel (France)', 'Torre Eiffel (Francia)'], 330],
+  [['Chrysler Building (USA)', 'Chrysler Building (USA)', 'Chrysler Building (États-Unis)', 'Edificio Chrysler (EE. UU.)'], 319],
+  [['The Shard (Großbritannien)', 'The Shard (United Kingdom)', 'The Shard (Royaume-Uni)', 'The Shard (Reino Unido)'], 310],
+  [['Sagrada Família (Spanien)', 'Sagrada Família (Spain)', 'Sagrada Família (Espagne)', 'Sagrada Família (España)'], 172],
+  [['Ulmer Münster (Deutschland)', 'Ulm Minster (Germany)', 'Cathédrale d’Ulm (Allemagne)', 'Catedral de Ulm (Alemania)'], 162],
+  [['Kölner Dom (Deutschland)', 'Cologne Cathedral (Germany)', 'Cathédrale de Cologne (Allemagne)', 'Catedral de Colonia (Alemania)'], 157],
+  [['Cheops-Pyramide (Ägypten)', 'Great Pyramid of Giza (Egypt)', 'Pyramide de Khéops (Égypte)', 'Gran Pirámide de Guiza (Egipto)'], 139],
+  [['London Eye (Großbritannien)', 'London Eye (United Kingdom)', 'London Eye (Royaume-Uni)', 'London Eye (Reino Unido)'], 135],
+  [['Atomium (Belgien)', 'Atomium (Belgium)', 'Atomium (Belgique)', 'Atomium (Bélgica)'], 102],
+  [['Big Ben (Großbritannien)', 'Big Ben (United Kingdom)', 'Big Ben (Royaume-Uni)', 'Big Ben (Reino Unido)'], 96],
+  [['Schiefer Turm von Pisa (Italien)', 'Leaning Tower of Pisa (Italy)', 'Tour de Pise (Italie)', 'Torre de Pisa (Italia)'], 57],
+  [['Kolosseum (Italien)', 'Colosseum (Italy)', 'Colisée (Italie)', 'Coliseo (Italia)'], 48],
+  [['Brandenburger Tor (Deutschland)', 'Brandenburg Gate (Germany)', 'Porte de Brandebourg (Allemagne)', 'Puerta de Brandeburgo (Alemania)'], 26],
 ]
 
 const LAENDER: Row[] = [
@@ -150,6 +150,45 @@ const LIEDER: Row[] = [
   [['Santa Tell Me', 'Santa Tell Me', 'Santa Tell Me', 'Santa Tell Me'], 2014],
 ]
 
+// Mio. Tonnen 2024, Quelle: FAO über ourworldindata.org, abgerufen 24.12.2026
+const ERNTE: Row[] = [
+  [['Zuckerrohr', 'Sugar cane', 'Canne à sucre', 'Caña de azúcar'], 1940],
+  [['Mais', 'Maize', 'Maïs', 'Maíz'], 1218],
+  [['Reis', 'Rice', 'Riz', 'Arroz'], 820],
+  [['Weizen', 'Wheat', 'Blé', 'Trigo'], 798],
+  [['Sojabohnen', 'Soybeans', 'Soja', 'Soja'], 398],
+  [['Kartoffeln', 'Potatoes', 'Pommes de terre', 'Patatas'], 390],
+  [['Maniok', 'Cassava', 'Manioc', 'Yuca'], 342],
+  [['Zuckerrüben', 'Sugar beet', 'Betteraves à sucre', 'Remolacha azucarera'], 294],
+  [['Tomaten', 'Tomatoes', 'Tomates', 'Tomates'], 188],
+  [['Gerste', 'Barley', 'Orge', 'Cebada'], 142],
+  [['Bananen', 'Bananas', 'Bananes', 'Plátanos'], 139],
+  [['Äpfel', 'Apples', 'Pommes', 'Manzanas'], 98],
+  [['Orangen', 'Oranges', 'Oranges', 'Naranjas'], 67],
+  [['Roggen', 'Rye', 'Seigle', 'Centeno'], 12],
+  [['Kaffeebohnen', 'Coffee beans', 'Grains de café', 'Café en grano'], 11],
+  [['Kakaobohnen', 'Cocoa beans', 'Fèves de cacao', 'Cacao en grano'], 5],
+]
+
+// Durchschnitt in Tagen, Quelle: en.wikipedia.org, abgerufen 24.12.2026
+const TRAGZEIT: Row[] = [
+  [['Kaninchen', 'Rabbit', 'Lapin', 'Conejo'], 31],
+  [['Frettchen', 'Ferret', 'Furet', 'Hurón'], 41],
+  [['Hund', 'Dog', 'Chien', 'Perro'], 61],
+  [['Katze', 'Cat', 'Chat', 'Gato'], 64],
+  [['Meerschweinchen', 'Guinea pig', 'Cochon d’Inde', 'Cobaya'], 65],
+  [['Hausschwein', 'Pig', 'Cochon', 'Cerdo'], 113],
+  [['Wildschwein', 'Wild boar', 'Sanglier', 'Jabalí'], 120],
+  [['Schaf', 'Sheep', 'Mouton', 'Oveja'], 150],
+  [['Ziege', 'Goat', 'Chèvre', 'Cabra'], 150],
+  [['Kuh', 'Cow', 'Vache', 'Vaca'], 283],
+  [['Lama', 'Llama', 'Lama', 'Llama'], 330],
+  [['Pferd', 'Horse', 'Cheval', 'Caballo'], 336],
+  [['Alpaka', 'Alpaca', 'Alpaga', 'Alpaca'], 345],
+  [['Esel', 'Donkey', 'Âne', 'Burro'], 365],
+  [['Afrikanischer Elefant', 'African elephant', 'Éléphant d’Afrique', 'Elefante africano'], 670],
+]
+
 const all = (s: string): Text => [s, s, s, s]
 const number = (n: number): Text => [
   n.toLocaleString('de-DE'),
@@ -157,17 +196,17 @@ const number = (n: number): Text => [
   n.toLocaleString('fr-FR'),
   n.toLocaleString('es-ES'),
 ]
-const withUnit = (rows: Row[], unit: string): HtItem[] =>
+const withUnit = (rows: Row[], u: Text): HtItem[] =>
   rows.map(([label, value]) => {
     const [de, en, fr, es] = number(value)
-    return { label, value, display: [`${de} ${unit}`, `${en} ${unit}`, `${fr} ${unit}`, `${es} ${unit}`] }
+    return { label, value, display: [`${de} ${u[0]}`, `${en} ${u[1]}`, `${fr} ${u[2]}`, `${es} ${u[3]}`] }
   })
 
 export const HT_SOURCE: Text = [
-  'Quelle: Wikipedia und Wikidata',
-  'Source: Wikipedia and Wikidata',
-  'Source : Wikipédia et Wikidata',
-  'Fuente: Wikipedia y Wikidata',
+  'Quelle: Wikipedia, Wikidata, FAO',
+  'Source: Wikipedia, Wikidata, FAO',
+  'Source : Wikipédia, Wikidata, FAO',
+  'Fuente: Wikipedia, Wikidata, FAO',
 ]
 
 export const HT_DECKS: HtDeck[] = [
@@ -204,18 +243,26 @@ export const HT_DECKS: HtDeck[] = [
   },
   {
     name: ['Berge: Höhe', 'Mountains: height', 'Montagnes : altitude', 'Montañas: altura'],
-    items: withUnit(BERGE, 'm'),
+    items: withUnit(BERGE, all('m')),
   },
   {
     name: ['Bauwerke: Höhe', 'Landmarks: height', 'Monuments : hauteur', 'Monumentos: altura'],
-    items: withUnit(BAUWERKE, 'm'),
+    items: withUnit(BAUWERKE, all('m')),
   },
   {
     name: ['Länder: Fläche', 'Countries: area', 'Pays : superficie', 'Países: superficie'],
-    items: withUnit(LAENDER, 'km²'),
+    items: withUnit(LAENDER, all('km²')),
   },
   {
     name: ['Weihnachtslieder: Jahr', 'Christmas songs: year', 'Chansons de Noël : année', 'Canciones navideñas: año'],
     items: LIEDER.map(([label, year]) => ({ label, value: year, display: all(String(year)) })),
+  },
+  {
+    name: ['Welternte 2024', 'World harvest 2024', 'Récolte mondiale 2024', 'Cosecha mundial 2024'],
+    items: withUnit(ERNTE, ['Mio. t', 'million t', 'millions de t', 'millones de t']),
+  },
+  {
+    name: ['Tiere: Tragzeit', 'Animals: pregnancy', 'Animaux : gestation', 'Animales: gestación'],
+    items: withUnit(TRAGZEIT, ['Tage', 'days', 'jours', 'días']),
   },
 ]

@@ -1,5 +1,5 @@
 import { useEffect, useReducer } from 'react'
-import { initialGame, reducer } from './reducer'
+import { initialGame, reducer, restore } from './reducer'
 import type { Game } from './types'
 
 const KEY = 'geschenke-roulette-v2'
@@ -7,7 +7,7 @@ const KEY = 'geschenke-roulette-v2'
 function load(): Game {
   try {
     const raw = localStorage.getItem(KEY)
-    return raw ? { ...initialGame, ...JSON.parse(raw) } : initialGame
+    return raw ? restore(JSON.parse(raw)) : initialGame
   } catch {
     return initialGame
   }

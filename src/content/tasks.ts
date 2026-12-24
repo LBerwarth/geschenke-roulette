@@ -119,6 +119,39 @@ export const TASKS = {
     ],
     baustein: { kind: 'hoehertiefer' },
   },
+  fakten: {
+    category: 'schaetzen',
+    title: ['Wahr oder erfunden?', 'True or made up?', 'Vrai ou inventé ?', '¿Verdadero o inventado?'],
+    rules: [
+      'Alle zählen bis drei, dann sagt ihr gleichzeitig „wahr“ oder „erfunden“. Danach wird die Lösung gezeigt. Liegt nur eine Person richtig, gewinnt sie. Sonst kommt die nächste Aussage.',
+      'Everyone counts to three, then you both say “true” or “made up” at the same time. Then the solution is shown. If only one of you is right, that person wins. Otherwise, on to the next statement.',
+      'Tout le monde compte jusqu’à trois, puis vous dites en même temps « vrai » ou « inventé ». Ensuite, on montre la solution. Si une seule personne a raison, elle gagne. Sinon, on passe à l’affirmation suivante.',
+      'Se cuenta hasta tres y decís a la vez «verdadero» o «inventado». Después se muestra la solución. Si solo acierta una persona, gana. Si no, se pasa a la siguiente frase.',
+    ],
+    baustein: { kind: 'anzeige' },
+  },
+  zuerst: {
+    category: 'schaetzen',
+    title: ['Was war zuerst da?', 'Which came first?', 'Lequel est arrivé en premier ?', '¿Qué fue primero?'],
+    rules: [
+      'Alle zählen bis drei, dann sagt ihr gleichzeitig, was älter ist. Danach wird die Lösung gezeigt. Liegt nur eine Person richtig, gewinnt sie. Sonst kommt das nächste Paar.',
+      'Everyone counts to three, then you both say which one is older at the same time. Then the solution is shown. If only one of you is right, that person wins. Otherwise, on to the next pair.',
+      'Tout le monde compte jusqu’à trois, puis vous dites en même temps lequel est le plus ancien. Ensuite, on montre la solution. Si une seule personne a raison, elle gagne. Sinon, on passe à la paire suivante.',
+      'Se cuenta hasta tres y decís a la vez qué es más antiguo. Después se muestra la solución. Si solo acierta una persona, gana. Si no, se pasa a la siguiente pareja.',
+    ],
+    baustein: { kind: 'anzeige' },
+  },
+  naeher: {
+    category: 'schaetzen',
+    title: ['Wer kommt näher?', 'Who gets closer?', 'Qui est le plus proche ?', '¿Quién se acerca más?'],
+    rules: [
+      'Beide sagen ihre Zahl laut. Danach wird die Lösung gezeigt. Wer näher dran ist, gewinnt.',
+      'Both say their number out loud. Then the solution is shown. Whoever is closer wins.',
+      'Chacun annonce son nombre à voix haute. Ensuite, on montre la solution. La réponse la plus proche gagne.',
+      'Cada persona dice su número en voz alta. Después se muestra la solución. Gana quien más se acerque.',
+    ],
+    baustein: { kind: 'anzeige' },
+  },
   stapeln: {
     category: 'geschick',
     title: ['Stapeln', 'Stacking', 'La tour', 'La torre'],
