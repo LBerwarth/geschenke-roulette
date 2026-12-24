@@ -11,6 +11,7 @@ export const initialGame: Game = {
   duels: [],
   cardIndex: 0,
   bonusSeen: 0,
+  stealsSeen: 0,
   chaosDone: false,
   seed: 0,
 }
@@ -18,17 +19,18 @@ export const initialGame: Game = {
 export type Action =
   | { type: 'start'; players: Player[]; settings: Settings; seed: number }
   | { type: 'nextCard' }
-  | { type: 'toDuels' }
   | { type: 'result'; winners: string[] }
   | { type: 'undo' }
   | { type: 'reroll' }
   | { type: 'newContent' }
+  | { type: 'stealDone' }
   | { type: 'bonusDone' }
   | { type: 'chaosDone' }
   | { type: 'toEnd' }
   | { type: 'reset' }
 
 export const decided = (game: Game) => game.duels.filter((d) => d.winners).length
+export const stealDue = (game: Game) => decided(game) > game.stealsSeen
 export const bonusDue = (game: Game) => Math.floor(decided(game) / BONUS_EVERY) > game.bonusSeen
 
 function withPending(game: Game, change: (duel: Duel) => Duel): Game {
@@ -41,9 +43,8 @@ export function reducer(game: Game, action: Action): Game {
   switch (action.type) {
     case 'start':
       return { ...initialGame, players: action.players, settings: action.settings, seed: action.seed, phase: 'cards' }
-    case 'nextCard':
-      return { ...game, cardIndex: game.cardIndex + 1 }
-    case 'toDuels': {
+    case 'nextCard': {
+      if (game.cardIndex + 1 < game.players.length) return { ...game, cardIndex: game.cardIndex + 1 }
       const next = { ...game, phase: 'duels' as const }
       return { ...next, duels: [drawDuel(next)] }
     }
@@ -65,6 +66,7 @@ export function reducer(game: Game, action: Action): Game {
         phase: 'duels',
         duels: [...duels.slice(0, -1), { ...last, winners: null }],
         bonusSeen: Math.min(game.bonusSeen, Math.floor((duels.length - 1) / BONUS_EVERY)),
+        stealsSeen: Math.min(game.stealsSeen, duels.length - 1),
       }
     }
     case 'reroll':
@@ -75,6 +77,8 @@ export function reducer(game: Game, action: Action): Game {
       })
     case 'newContent':
       return withPending(game, (d) => ({ ...d, contentIndex: d.contentIndex + 1 }))
+    case 'stealDone':
+      return { ...game, stealsSeen: decided(game) }
     case 'bonusDone':
       return { ...game, bonusSeen: game.bonusSeen + 1 }
     case 'chaosDone':

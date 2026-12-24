@@ -1,73 +1,68 @@
-// ENTWURF – von Lena prüfen
-export type Card = { title: string; text: string }
+import { mulberry32, shuffle } from '../game/rng'
 
-// {limit} wird durch das Klau-Limit aus dem Setup ersetzt
+// ENTWURF – von Lena prüfen
+// others = so viele andere müssen schon ein Geschenk haben, damit die Karte geht
+// Jede Karte nimmt genau ein Geschenk vom Tisch, danach hat jeder bisherige Spieler genau eins
+export type Card = { title: string; text: string; others: number }
+
 export const KARTEN: Card[] = [
-  { title: 'Greif zu!', text: 'Nimm dir ein Geschenk vom Tisch.' },
-  { title: 'Das Größte', text: 'Nimm das größte Geschenk, das noch auf dem Tisch liegt.' },
-  { title: 'Das Kleinste', text: 'Nimm das kleinste Geschenk, das noch auf dem Tisch liegt.' },
-  { title: 'Blind gegriffen', text: 'Augen zu, einmal um dich selbst drehen, dann greif ein Geschenk vom Tisch.' },
-  { title: 'Dein Nachbar wählt', text: 'Die Person links von dir sucht ein Geschenk vom Tisch für dich aus.' },
-  { title: 'Schütteltest', text: 'Schüttle zwei Geschenke vom Tisch und behalte eins davon.' },
+  { title: 'Greif zu!', text: 'Nimm dir ein Geschenk vom Tisch.', others: 0 },
+  { title: 'Das Größte', text: 'Nimm das größte Geschenk, das noch auf dem Tisch liegt.', others: 0 },
+  { title: 'Das Kleinste', text: 'Nimm das kleinste Geschenk, das noch auf dem Tisch liegt.', others: 0 },
+  { title: 'Blind gegriffen', text: 'Augen zu, einmal um dich selbst drehen, dann greif ein Geschenk vom Tisch.', others: 0 },
+  { title: 'Dein Nachbar wählt', text: 'Die Person links von dir sucht ein Geschenk vom Tisch für dich aus.', others: 0 },
+  { title: 'Schütteltest', text: 'Schüttle zwei Geschenke vom Tisch und behalte eins davon.', others: 0 },
   {
     title: 'Die Runde entscheidet',
     text: 'Alle zeigen auf ein Geschenk auf dem Tisch. Du bekommst das mit den meisten Fingern.',
+    others: 0,
   },
-  { title: 'Schönstes Papier', text: 'Nimm das Geschenk mit dem schönsten Papier vom Tisch.' },
-  { title: 'Das Schwerste', text: 'Heb zwei Geschenke vom Tisch an und nimm das schwerere.' },
-  {
-    title: 'Freie Wahl',
-    text: 'Nimm ein Geschenk vom Tisch oder klau eins. Beim Klauen kommt ein Strich aufs Papier.',
-  },
+  { title: 'Schönstes Papier', text: 'Nimm das Geschenk mit dem schönsten Papier vom Tisch.', others: 0 },
+  { title: 'Das Schwerste', text: 'Heb zwei Geschenke vom Tisch an und nimm das schwerere.', others: 0 },
   {
     title: 'Klau-Zeit!',
-    text: 'Nimm dir ein Geschenk von jemandem. Mach einen Strich aufs Papier – bei {limit} Strichen ist es gesperrt.',
+    text: 'Klau jemandem das Geschenk und mach einen Strich auf sein Papier. Die Person nimmt sich dafür ein neues vom Tisch.',
+    others: 1,
   },
   {
-    title: 'Klau von gegenüber',
-    text: 'Klau das Geschenk der Person, die dir gegenübersitzt. Ein Strich aufs Papier.',
-  },
-  { title: 'Klau rechts', text: 'Klau das Geschenk der Person rechts von dir. Ein Strich aufs Papier.' },
-  {
-    title: 'Doppelter Zug',
-    text: 'Nimm ein Geschenk vom Tisch. Danach darf die Person rechts von dir einmal klauen, mit Strich.',
-  },
-  {
-    title: 'Robin Hood',
-    text: 'Klau ein Geschenk und gib es jemandem, der noch keins hat. Ein Strich aufs Papier. Du selbst nimmst eins vom Tisch.',
+    title: 'Freie Wahl',
+    text: 'Nimm ein Geschenk vom Tisch. Oder klau eins und mach einen Strich auf sein Papier, dann nimmt sich die bestohlene Person ein neues vom Tisch.',
+    others: 1,
   },
   {
     title: 'Klau oder Tisch?',
-    text: 'Die Runde stimmt per Handzeichen ab: Musst du klauen oder vom Tisch nehmen?',
+    text: 'Die Runde stimmt ab: Nimmst du eins vom Tisch oder klaust du? Beim Klauen kommt ein Strich auf das Papier und die bestohlene Person nimmt sich ein neues vom Tisch.',
+    others: 1,
   },
   {
-    title: 'Tausch mit links',
-    text: 'Tausche dein Geschenk mit der Person links von dir. Tauschen zählt nicht als Klau.',
-  },
-  {
-    title: 'Tausch mit rechts',
-    text: 'Tausche dein Geschenk mit der Person rechts von dir. Tauschen zählt nicht als Klau.',
-  },
-  { title: 'Tauschhandel', text: 'Tausche mit einer Person deiner Wahl. Sie darf nicht ablehnen.' },
-  {
-    title: 'Karussell',
-    text: 'Alle, die schon ein Geschenk haben, geben es eine Position nach links weiter. Danach nimmst du eins vom Tisch.',
-  },
-  {
-    title: 'Fremdtausch',
-    text: 'Bestimme zwei andere, die ihre Geschenke tauschen. Danach nimmst du dir eins vom Tisch.',
-  },
-  { title: 'Zurück auf den Tisch', text: 'Leg dein Geschenk zurück und nimm ein anderes vom Tisch.' },
-  {
-    title: 'Schutzengel',
-    text: 'Nimm ein Geschenk vom Tisch. Bis du wieder dran bist, darf es dir niemand klauen.',
-  },
-  {
-    title: 'Geschenk für nebenan',
-    text: 'Such ein Geschenk vom Tisch für die Person rechts von dir aus, falls sie noch keins hat. Dann nimm dir selbst eins.',
+    title: 'Tauschhandel',
+    text: 'Nimm ein Geschenk vom Tisch. Danach darfst du es mit einer Person deiner Wahl tauschen. Sie darf nicht ablehnen.',
+    others: 1,
   },
   {
     title: 'Tauschangebot',
-    text: 'Nimm ein Geschenk vom Tisch und biete es zum Tausch an. Wer zuerst „Ich“ ruft, tauscht mit dir.',
+    text: 'Nimm ein Geschenk vom Tisch und biete es zum Tausch an. Wer schon ein Geschenk hat und zuerst „Ich“ ruft, tauscht mit dir.',
+    others: 1,
+  },
+  {
+    title: 'Fremdtausch',
+    text: 'Nimm ein Geschenk vom Tisch. Danach bestimmst du zwei andere, die ihre Geschenke tauschen.',
+    others: 2,
+  },
+  {
+    title: 'Karussell',
+    text: 'Nimm ein Geschenk vom Tisch. Danach geben alle mit Geschenk ihres nach links weiter, an die nächste Person, die auch eins hat.',
+    others: 2,
   },
 ]
+
+export function cardFor(seed: number, turn: number): Card {
+  const fresh = () => shuffle(mulberry32(seed), KARTEN)
+  let deck = fresh()
+  for (let i = 0; ; i++) {
+    if (!deck.some((c) => c.others <= i)) deck = fresh()
+    const card = deck.find((c) => c.others <= i)!
+    if (i === turn) return card
+    deck = deck.filter((c) => c !== card)
+  }
+}

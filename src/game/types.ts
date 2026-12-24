@@ -12,6 +12,7 @@ export type Game = {
   duels: Duel[]
   cardIndex: number
   bonusSeen: number
+  stealsSeen: number
   chaosDone: boolean
   seed: number
 }

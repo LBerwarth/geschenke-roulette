@@ -1,4 +1,5 @@
-import type { Duel, Player } from './types'
+import { mulberry32, shuffle, subSeed } from './rng'
+import type { Duel, Game, Player } from './types'
 
 export type Row = { player: Player; points: number; rank: number }
 
@@ -15,4 +16,14 @@ export function ranking(players: Player[], duels: Duel[]): Row[] {
 export function playersAtPlace(rows: Row[], place: number): Player[] {
   const at = rows[Math.min(place, rows.length) - 1]
   return at ? rows.filter((r) => r.rank === at.rank).map((r) => r.player) : []
+}
+
+// wer in der Bestenliste weiter hinten liegt, klaut zuerst; bei Gleichstand lost die App
+export function stealOrder(game: Game): Player[] {
+  const index = game.duels.findLastIndex((d) => d.winners)
+  const winners = game.duels[index]?.winners ?? []
+  const rows = ranking(game.players, game.duels).filter((r) => winners.includes(r.player.id))
+  return shuffle(mulberry32(subSeed(game.seed, 1000 + index)), rows)
+    .sort((x, y) => x.points - y.points)
+    .map((r) => r.player)
 }

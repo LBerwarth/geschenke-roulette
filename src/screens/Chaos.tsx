@@ -76,7 +76,7 @@ export function Chaos({ game, dispatch }: DuellProps) {
             {started ? events[index % events.length] : 'Alle halten ihr Geschenk fest!'}
           </h2>
           <p className="text-lg text-ink-soft md:text-2xl">
-            {started ? CHAOS_HINWEIS : 'Alle 20 Sekunden kommt ein neues Ereignis für die ganze Runde.'}
+            {started ? CHAOS_HINWEIS : 'Jetzt wandern die Geschenke: Alle 20 Sekunden sagt die App, wer tauscht, klaut oder weitergibt. Niemand gibt sein Geschenk her, ohne ein anderes zu bekommen.'}
           </p>
         </div>
       </div>

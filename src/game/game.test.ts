@@ -2,21 +2,23 @@ import { expect, test } from 'vitest'
 import { SECRET_DECKS, secretSequence } from '../content/geheim'
 import { TASKS } from '../content/tasks'
 import { duelCount, groupSize } from './draw'
-import { bonusDue, initialGame, reducer } from './reducer'
+import { cardFor } from '../content/karten'
+import { bonusDue, initialGame, reducer, stealDue } from './reducer'
 import { mulberry32, shuffle } from './rng'
-import { playersAtPlace, ranking } from './score'
+import { playersAtPlace, ranking, stealOrder } from './score'
 import type { Duel, Game, Player } from './types'
 
 const makePlayers = (n: number): Player[] => Array.from({ length: n }, (_, i) => ({ id: `p${i}`, name: `S${i}` }))
 
 function start(n: number, seed: number, durationMin = 60): Game {
-  const game = reducer(initialGame, {
+  let game = reducer(initialGame, {
     type: 'start',
     players: makePlayers(n),
     settings: { ...initialGame.settings, durationMin },
     seed,
   })
-  return reducer(game, { type: 'toDuels' })
+  while (game.phase === 'cards') game = reducer(game, { type: 'nextCard' })
+  return game
 }
 
 const win = (game: Game, ...indexes: number[]) =>
@@ -164,4 +166,29 @@ test('Bonus-Ereignis nach jedem 4. Duell, andere Aufgabe wechselt die Aufgabe', 
   expect(bonusDue(game)).toBe(true)
   game = reducer(game, { type: 'bonusDone' })
   expect(bonusDue(game)).toBe(false)
+})
+
+test('Jede Person zieht genau eine Karte, und jede Karte ist spielbar', () => {
+  expect(start(6, 1).cardIndex).toBe(5)
+  for (const seed of [1, 2, 3, 99]) {
+    const cards = Array.from({ length: 40 }, (_, turn) => cardFor(seed, turn))
+    cards.forEach((card, turn) => expect(card.others).toBeLessThanOrEqual(turn))
+    expect(new Set(cards.slice(0, 16)).size).toBe(16)
+  }
+})
+
+test('Nach jedem Duell wird geklaut, Rückgängig nimmt den Klau zurück', () => {
+  let game = start(6, 3)
+  expect(stealDue(game)).toBe(false)
+  const [a, b] = game.duels[0].players
+  game = win(game, 0, 1)
+  expect(stealDue(game)).toBe(true)
+  expect(stealOrder(game).map((p) => p.id).sort()).toEqual([a, b].sort())
+  game = reducer(game, { type: 'stealDone' })
+  expect(stealDue(game)).toBe(false)
+  game = reducer(game, { type: 'undo' })
+  expect(stealDue(game)).toBe(false)
+  game = win(game, 1)
+  expect(stealDue(game)).toBe(true)
+  expect(stealOrder(game).map((p) => p.id)).toEqual([b])
 })

@@ -21,14 +21,14 @@ export const TASKS = {
     category: 'wort',
     title: 'Kategorie-Pingpong',
     rules:
-      'Abwechselnd etwas aus der Kategorie nennen. Wer stockt oder etwas wiederholt, verliert. Die Zuschauer zählen laut bis 5.',
+      'Nennt abwechselnd etwas aus der Kategorie. Der Bildschirm zeigt, wer dran ist, und zählt 5 Sekunden herunter. Wer bis 0 nichts sagt, etwas wiederholt oder danebenliegt, verliert sofort. Die andere Person gewinnt. Im Streitfall entscheiden die Zuschauer.',
     baustein: { kind: 'anzeige' },
   },
   wortkette: {
     category: 'wort',
     title: 'Wortkette',
     rules:
-      'Der letzte Buchstabe ist der Anfang des nächsten Worts. Wer stockt oder ein Wort wiederholt, verliert. Die Zuschauer zählen laut bis 5.',
+      'Sagt abwechselnd ein Wort, das mit dem letzten Buchstaben des vorigen beginnt. Der Bildschirm zeigt, wer dran ist, und zählt 5 Sekunden herunter. Wer bis 0 nichts sagt, ein Wort wiederholt oder den falschen Anfangsbuchstaben nimmt, verliert sofort. Die andere Person gewinnt. Im Streitfall entscheiden die Zuschauer.',
     baustein: { kind: 'anzeige' },
   },
   tabu: {
@@ -76,7 +76,7 @@ export const TASKS = {
     category: 'schaetzen',
     title: 'Höher oder tiefer',
     rules:
-      'Der Wert links ist bekannt. Ist der Wert rechts höher oder tiefer? Dann wird rechts zum neuen bekannten Wert. Abwechselnd raten, wer zuerst falsch liegt, verliert.',
+      'Der Wert links ist bekannt. Ist der Wert rechts höher oder tiefer? Dann wird rechts zum neuen bekannten Wert. Ihr ratet abwechselnd. Die erste falsche Antwort beendet das Duell, die andere Person gewinnt.',
     baustein: { kind: 'hoehertiefer' },
   },
   stapeln: {

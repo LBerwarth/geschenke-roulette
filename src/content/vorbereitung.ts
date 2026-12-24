@@ -4,7 +4,7 @@ import type { TaskId } from './tasks'
 // tasks leer = wird immer gebraucht
 export const MATERIAL: { text: string; tasks: TaskId[] }[] = [
   { text: 'Ein verpacktes Geschenk pro Person', tasks: [] },
-  { text: 'Dicker Stift für die Klau-Striche', tasks: [] },
+  { text: 'Dicker Stift: ein Strich aufs Geschenkpapier pro Klau', tasks: [] },
   { text: 'Küchenwaage', tasks: ['gewicht'] },
   { text: 'Ca. 30 Plätzchen oder Nüsse', tasks: ['stapeln'] },
   { text: 'Geschenkband, 2 Stücke à ca. 1 m', tasks: ['schleife'] },

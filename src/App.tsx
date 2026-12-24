@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Analytics } from '@vercel/analytics/react'
 import { BrowserRouter, Route, Routes } from 'react-router'
-import { bonusDue } from './game/reducer'
+import { bonusDue, stealDue } from './game/reducer'
 import { useGame } from './game/useGame'
 import { Bestenliste } from './screens/Bestenliste'
 import { Chaos } from './screens/Chaos'
@@ -10,6 +10,7 @@ import { Ende } from './screens/Ende'
 import { Geheim } from './screens/Geheim'
 import { Intro } from './screens/Intro'
 import { Karten } from './screens/Karten'
+import { Klau } from './screens/Klau'
 import { Setup } from './screens/Setup'
 import { Wichteln } from './screens/Wichteln'
 import { Wunsch } from './screens/Wunsch'
@@ -41,13 +42,15 @@ function Organizer() {
     writeFlag(INTRO_SEEN)
     setIntro(false)
   }
-  if (intro) return <Intro onDone={closeIntro} />
+  if (intro) return <Intro stealLimit={game.settings.stealLimit} onDone={closeIntro} />
   if (game.phase === 'setup') return <Setup {...props} onAbout={() => setIntro(true)} />
   if (game.phase === 'end') return <Ende {...props} />
   return (
     <div className="flex min-h-dvh flex-col [&>main]:min-h-0 [&>main]:grow">
       {game.phase === 'cards' ? (
         <Karten {...props} />
+      ) : stealDue(game) ? (
+        <Klau {...props} />
       ) : bonusDue(game) ? (
         <Bestenliste {...props} />
       ) : game.phase === 'duels' ? (

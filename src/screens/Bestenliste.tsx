@@ -1,4 +1,5 @@
 import { BONUS } from '../content/bonus'
+import { REGEL_KLAUEN, REGEL_TAUSCHEN } from '../content/regeln'
 import { decided } from '../game/reducer'
 import { mulberry32, pick, shuffle, subSeed } from '../game/rng'
 import { playersAtPlace, ranking } from '../game/score'
@@ -61,6 +62,7 @@ export function Bestenliste({ game, dispatch }: DuellProps) {
           <span className="text-base font-semibold tracking-[0.12em] uppercase">Bonus-Ereignis</span>
           <h2 className="font-display text-4xl leading-[1.05] md:text-[48px] font-extrabold">{bonus.title}</h2>
           <p className="text-xl leading-snug">{text}</p>
+          <p className="text-base leading-snug">{/klau/i.test(bonus.title + bonus.text) ? REGEL_KLAUEN : REGEL_TAUSCHEN}</p>
           <div className="grow" />
           <Button variant="white" onClick={done} className="font-display text-[22px] font-extrabold">
             Erledigt – weiter

@@ -19,7 +19,8 @@ export function HandyRunde({ seconds, ...props }: DuellProps & { seconds: number
   const url = `${location.origin}/geheim?deck=${duel.taskId}&seed=${seed}&n=${names.length}`
   const best = Math.max(...hits)
   const winners = duel.players.filter((_, i) => hits[i] === best)
-  const change = (i: number, by: number) => setHits(hits.map((h, j) => (j === i ? Math.max(0, h + by) : h)))
+  const setHit = (i: number, value: number) =>
+    setHits(hits.map((h, j) => (j === i ? Math.min(99, Math.max(0, value)) : h)))
   const stepper = 'flex size-12 cursor-pointer items-center justify-center rounded-full border-2 border-line text-2xl font-semibold'
 
   return (
@@ -47,13 +48,19 @@ export function HandyRunde({ seconds, ...props }: DuellProps & { seconds: number
             <li key={i} className="flex items-center gap-2 rounded-2xl bg-bg px-3 py-1.5 md:gap-4 md:px-5">
               <span className="w-8 font-display text-2xl font-extrabold text-gold">{i + 1}.</span>
               <span className="grow text-2xl font-semibold">{name}</span>
-              <button type="button" aria-label={`Treffer ${name} verringern`} onClick={() => change(i, -1)} className={stepper}>
+              <button type="button" aria-label={`Treffer ${name} verringern`} onClick={() => setHit(i, hits[i] - 1)} className={stepper}>
                 −
               </button>
-              <span aria-label={`Treffer ${name}`} className="w-12 text-center font-display text-4xl font-extrabold tabular-nums">
-                {hits[i]}
-              </span>
-              <button type="button" aria-label={`Treffer ${name} erhöhen`} onClick={() => change(i, 1)} className={stepper}>
+              <input
+                inputMode="numeric"
+                aria-label={`Treffer ${name}`}
+                placeholder="0"
+                value={hits[i] || ''}
+                onFocus={(e) => e.target.select()}
+                onChange={(e) => setHit(i, Number(e.target.value.replace(/\D/g, '').slice(0, 2)))}
+                className="h-12 w-16 rounded-xl border-2 border-line bg-surface text-center font-display text-3xl font-extrabold tabular-nums placeholder:text-muted"
+              />
+              <button type="button" aria-label={`Treffer ${name} erhöhen`} onClick={() => setHit(i, hits[i] + 1)} className={stepper}>
                 +
               </button>
             </li>

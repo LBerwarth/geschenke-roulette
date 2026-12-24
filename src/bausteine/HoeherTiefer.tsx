@@ -26,7 +26,11 @@ export function HoeherTiefer(props: DuellProps) {
   const other = names[(pos + 1) % 2]
   const right = guess !== null && (next.value === known.value || next.value > known.value === (guess === 'higher'))
 
+  const answered = pos + (right ? 1 : 0)
+  const correct = [Math.ceil(answered / 2), Math.floor(answered / 2)]
+
   const advance = () => {
+    if (!right) return dispatch({ type: 'result', winners: [duel.players[(pos + 1) % 2]] })
     setPos(pos + 1)
     setGuess(null)
   }
@@ -46,6 +50,16 @@ export function HoeherTiefer(props: DuellProps) {
       {...props}
       tag="Höher oder tiefer"
       action={<Button onClick={() => dispatch({ type: 'newContent' })}>Anderes Fragenset</Button>}
+      resultBar={
+        <div className="flex min-h-15 flex-1 flex-wrap items-center justify-center gap-x-6 gap-y-1 rounded-2xl bg-surface px-6 py-2 text-[19px] font-semibold">
+          <span className="text-muted">Richtige Antworten</span>
+          {names.map((name, i) => (
+            <span key={i}>
+              {name}: <span className="font-display text-2xl font-extrabold text-gold tabular-nums">{correct[i]}</span>
+            </span>
+          ))}
+        </div>
+      }
     >
       <div className="flex min-w-0 flex-1 flex-col gap-4">
         <div className="flex min-h-0 grow flex-wrap gap-5">
@@ -61,13 +75,11 @@ export function HoeherTiefer(props: DuellProps) {
               <>
                 <span className={`${value} text-eyebrow`}>{next.display}</span>
                 <span role="status" className="text-xl font-semibold">
-                  {right ? 'Richtig!' : `Falsch – ${other} gewinnt.`}
+                  {right ? 'Richtig!' : `Falsch – das Duell ist vorbei, ${other} gewinnt.`}
                 </span>
-                {right && (
-                  <button type="button" onClick={advance} className="h-14 cursor-pointer rounded-2xl bg-ink px-6 text-[19px] font-semibold text-text">
-                    Weiter – {other} ist dran
-                  </button>
-                )}
+                <button type="button" onClick={advance} className="h-14 cursor-pointer rounded-2xl bg-ink px-6 text-[19px] font-semibold text-text">
+                  Weiter – {other} {right ? 'ist dran' : 'darf klauen'}
+                </button>
               </>
             ) : (
               <>
