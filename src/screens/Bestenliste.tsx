@@ -1,5 +1,6 @@
+import { t } from '../i18n'
 import { BONUS } from '../content/bonus'
-import { REGEL_KLAUEN, REGEL_TAUSCHEN } from '../content/regeln'
+import { regelKlauen, regelTauschen } from '../content/regeln'
 import { decided } from '../game/reducer'
 import { mulberry32, pick, shuffle, subSeed } from '../game/rng'
 import { playersAtPlace, ranking } from '../game/score'
@@ -17,8 +18,9 @@ export function Bestenliste({ game, dispatch }: DuellProps) {
   const chosen = pick(rng, playersAtPlace(rows, place))
   const others = rows.filter((r) => r.player.id !== chosen.id)
   const last = pick(rng, others.filter((r) => r.rank === others.at(-1)!.rank)).player
-  const text = bonus.text.replaceAll('{name}', chosen.name).replaceAll('{place}', String(place)).replaceAll('{last}', last.name)
+  const text = t(...bonus.text).replaceAll('{name}', chosen.name).replaceAll('{place}', String(place)).replaceAll('{last}', last.name)
 
+  const played = decided(game)
   const done = () => dispatch({ type: 'bonusDone' })
   const undo = () => dispatch({ type: 'undo' })
   useHotkeys({ ' ': done, enter: done, z: undo })
@@ -28,14 +30,14 @@ export function Bestenliste({ game, dispatch }: DuellProps) {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1.5">
           <span className="text-base font-semibold tracking-[0.12em] text-muted uppercase">
-            Nach Duell {decided(game)} · 1 Punkt pro Sieg
+            {t(`Nach Duell ${played} · 1 Punkt pro Sieg`, `After duel ${played} · 1 point per win`, `Après le duel ${played} · 1 point par victoire`, `Tras el duelo ${played} · 1 punto por victoria`)}
           </span>
-          <h1 className="font-display text-[44px] leading-none font-extrabold">Bestenliste</h1>
+          <h1 className="font-display text-[44px] leading-none font-extrabold">{t('Bestenliste', 'Leaderboard', 'Classement', 'Clasificación')}</h1>
         </div>
         <div className="flex flex-col gap-2 md:items-end">
-          <span className="text-base text-muted">Gleichstand: gleicher Platz, die App lost unter ihnen aus</span>
+          <span className="text-base text-muted">{t('Gleichstand: gleicher Platz, die App lost unter ihnen aus', 'Tie: same place, the app draws among them', 'Égalité : même place, l’appli tire au sort', 'Empate: mismo puesto, la app sortea')}</span>
           <Button onClick={undo} className="min-h-11 rounded-full px-4.5 text-[15px]">
-            Letzten Eintrag rückgängig
+            {t('Letzten Eintrag rückgängig', 'Undo last entry', 'Annuler la dernière saisie', 'Deshacer lo último')}
           </Button>
         </div>
       </div>
@@ -59,13 +61,13 @@ export function Bestenliste({ game, dispatch }: DuellProps) {
           })}
         </ol>
         <section className="flex w-full flex-col gap-4 rounded-[28px] bg-red p-6 md:w-100 md:shrink-0 md:p-8 text-white">
-          <span className="text-base font-semibold tracking-[0.12em] uppercase">Bonus-Ereignis</span>
-          <h2 className="font-display text-4xl leading-[1.05] md:text-[48px] font-extrabold">{bonus.title}</h2>
+          <span className="text-base font-semibold tracking-[0.12em] uppercase">{t('Bonus-Ereignis', 'Bonus event', 'Événement bonus', 'Evento extra')}</span>
+          <h2 className="font-display text-4xl leading-[1.05] md:text-[48px] font-extrabold">{t(...bonus.title)}</h2>
           <p className="text-xl leading-snug">{text}</p>
-          <p className="text-base leading-snug">{/klau/i.test(bonus.title + bonus.text) ? REGEL_KLAUEN : REGEL_TAUSCHEN}</p>
+          <p className="text-base leading-snug">{bonus.steal ? regelKlauen() : regelTauschen()}</p>
           <div className="grow" />
           <Button variant="white" onClick={done} className="font-display text-[22px] font-extrabold">
-            Erledigt – weiter
+            {t('Erledigt – weiter', 'Done – continue', 'C’est fait – continuer', 'Hecho: continuar')}
           </Button>
         </section>
       </div>

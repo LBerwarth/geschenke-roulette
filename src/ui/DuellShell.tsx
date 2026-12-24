@@ -1,3 +1,4 @@
+import { t } from '../i18n'
 import type { Dispatch, ReactNode } from 'react'
 import { CATEGORY_LABEL, TASKS } from '../content/tasks'
 import { duelCount } from '../game/draw'
@@ -23,6 +24,8 @@ type Props = DuellProps & { tag: string; action?: ReactNode; resultBar?: ReactNo
 export function DuellShell({ game, dispatch, tag, action, resultBar, children }: Props) {
   const { duel, names, a, b } = duelNames(game)
   const task = TASKS[duel.taskId]
+  const current = game.duels.length
+  const total = duelCount(game.settings.durationMin)
   const reroll = () => dispatch({ type: 'reroll' })
   const result = (...winners: string[]) => dispatch({ type: 'result', winners })
   const [idA, idB] = duel.players
@@ -38,7 +41,8 @@ export function DuellShell({ game, dispatch, tag, action, resultBar, children }:
     <main className="flex min-h-dvh flex-col gap-5 px-5 py-6 md:px-14 md:py-10">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <span className="text-base font-semibold tracking-[0.12em] text-muted uppercase">
-          {CATEGORY_LABEL[task.category]} · {tag} · Duell {game.duels.length} von {duelCount(game.settings.durationMin)}
+          {t(...CATEGORY_LABEL[task.category])} · {tag} ·{' '}
+          {t(`Duell ${current} von ${total}`, `Duel ${current} of ${total}`, `Duel ${current} sur ${total}`, `Duelo ${current} de ${total}`)}
         </span>
         <div className="flex flex-wrap items-center gap-2.5 text-lg font-semibold">
           {names.map((name, i) => (
@@ -48,13 +52,13 @@ export function DuellShell({ game, dispatch, tag, action, resultBar, children }:
             </span>
           ))}
           <Button onClick={reroll} className="min-h-11 md:ml-4 rounded-full px-4.5 text-[15px]">
-            Andere Aufgabe
+            {t('Andere Aufgabe', 'Another challenge', 'Autre défi', 'Otro reto')}
           </Button>
         </div>
       </div>
       <div className="flex flex-col gap-1.5">
-        <h1 className="font-display text-4xl leading-none md:text-[44px] font-extrabold">{task.title}</h1>
-        <p className="max-w-250 text-[19px] leading-snug text-muted">{task.rules}</p>
+        <h1 className="font-display text-4xl leading-none md:text-[44px] font-extrabold">{t(...task.title)}</h1>
+        <p className="max-w-250 text-[19px] leading-snug text-muted">{t(...task.rules)}</p>
       </div>
       <div className="flex min-h-0 grow flex-wrap gap-5">{children}</div>
       <div className="flex flex-wrap gap-3">
@@ -62,20 +66,26 @@ export function DuellShell({ game, dispatch, tag, action, resultBar, children }:
         {resultBar ?? (
           <>
             <Button variant="gold" className="min-w-40 flex-1" onClick={() => result(idA)}>
-              {a} gewinnt
+              {t(`${a} gewinnt`, `${a} wins`, `${a} gagne`, `Gana ${a}`)}
             </Button>
             <Button variant="blue" className="min-w-40 flex-1" onClick={() => result(idB)}>
-              {b} gewinnt
+              {t(`${b} gewinnt`, `${b} wins`, `${b} gagne`, `Gana ${b}`)}
             </Button>
             <Button className="text-lg" onClick={() => result(idA, idB)}>
-              Unentschieden – beide gewinnen
+              {t('Unentschieden – beide gewinnen', 'Tie – both win', 'Égalité – les deux gagnent', 'Empate: ganan los dos')}
             </Button>
           </>
         )}
       </div>
       <span className="hidden text-sm text-muted md:block">
-        Tasten: {resultBar ? '' : `1 ${a} · 2 ${b} · U Unentschieden · `}Z Rückgängig · N andere Aufgabe · Leertaste
-        Aktion
+        {t('Tasten', 'Keys', 'Touches', 'Teclas')}:{' '}
+        {!resultBar && `1 ${a} · 2 ${b} · U ${t('Unentschieden', 'Tie', 'Égalité', 'Empate')} · `}
+        {t(
+          'Z Rückgängig · N andere Aufgabe · Leertaste Aktion',
+          'Z Undo · N another challenge · Space action',
+          'Z Annuler · N autre défi · Espace action',
+          'Z Deshacer · N otro reto · Espacio acción',
+        )}
       </span>
     </main>
   )

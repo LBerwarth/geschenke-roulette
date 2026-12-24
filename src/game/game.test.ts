@@ -1,8 +1,13 @@
 import { expect, test } from 'vitest'
-import { SECRET_DECKS, secretSequence } from '../content/geheim'
+import { GEWICHT_GESCHENKE, PINGPONG_KATEGORIEN, RUECKWAERTS_WOERTER, SCHAETZFRAGEN, WORTKETTE_STARTWOERTER } from '../content/anzeige'
+import { BONUS } from '../content/bonus'
+import { CHAOS } from '../content/chaos'
+import { secretSequence } from '../content/geheim'
+import { HT_DECKS } from '../content/hoeherTiefer'
 import { TASKS } from '../content/tasks'
 import { duelCount, groupSize } from './draw'
-import { cardFor } from '../content/karten'
+import { cardFor, KARTEN } from '../content/karten'
+import { LANGS, type Lang, type Text } from '../i18n'
 import { bonusDue, initialGame, reducer, stealDue } from './reducer'
 import { mulberry32, shuffle } from './rng'
 import { playersAtPlace, ranking, stealOrder } from './score'
@@ -41,14 +46,38 @@ test('mulberry32 liefert für denselben Startwert dieselbe Folge', () => {
   expect(shuffle(mulberry32(7), items).sort((x, y) => x - y)).toEqual(items)
 })
 
-test('Handy und Organisator erzeugen aus dem Startwert dieselbe Begriffsfolge', () => {
-  expect(SECRET_DECKS.tabu).toHaveLength(100)
-  expect(SECRET_DECKS.silbe).toHaveLength(40)
-  expect(SECRET_DECKS.tabu.every((t) => t.forbidden?.length === 3)).toBe(true)
-  for (const deck of ['tabu', 'silbe'] as const) {
-    expect(secretSequence(deck, 2024)).toEqual(secretSequence(deck, 2024))
-    expect(secretSequence(deck, 2024)).not.toEqual(secretSequence(deck, 2025))
-    expect(new Set(secretSequence(deck, 2024)).size).toBe(SECRET_DECKS[deck].length)
+const CODES = Object.keys(LANGS) as Lang[]
+
+test.each(CODES)('Handy und Organisator erzeugen aus dem Startwert dieselbe Begriffsfolge (%s)', (lang) => {
+  expect(secretSequence('tabu', 1, lang).every((t) => t.forbidden?.length === 3 && t.forbidden.every(Boolean))).toBe(true)
+  for (const [deck, size] of [['tabu', 100], ['silbe', 40]] as const) {
+    const terms = secretSequence(deck, 2024, lang)
+    expect(terms).toEqual(secretSequence(deck, 2024, lang))
+    expect(terms).not.toEqual(secretSequence(deck, 2025, lang))
+    expect(new Set(terms.map((t) => t.term)).size).toBe(size)
+  }
+})
+
+test.each(CODES)('Wortlisten sind vollständig und spielbar (%s)', (lang) => {
+  for (const list of [PINGPONG_KATEGORIEN, WORTKETTE_STARTWOERTER, RUECKWAERTS_WOERTER]) expect(new Set(list[lang]).size).toBe(30)
+  for (const word of RUECKWAERTS_WOERTER[lang]) expect(word).toMatch(/^[A-Za-z]+$/)
+  for (const word of WORTKETTE_STARTWOERTER[lang]) expect(word).toMatch(/[a-z]$/)
+})
+
+test('Übersetzungen sind gefüllt und haben dieselben Platzhalter', () => {
+  const texts: Text[] = [
+    ...KARTEN.flatMap((c) => [c.title, c.text]),
+    ...BONUS.flatMap((b) => [b.title, b.text]),
+    ...CHAOS,
+    ...SCHAETZFRAGEN,
+    ...GEWICHT_GESCHENKE,
+    ...HT_DECKS.flatMap((d) => [d.name, ...d.items.flatMap((i) => [i.label, i.display])]),
+    ...Object.values(TASKS).flatMap((t): Text[] => [t.title, t.rules]),
+  ]
+  const slots = (s: string) => [...new Set(s.match(/\{\w+\}/g))].sort()
+  for (const text of texts) {
+    expect(text.every((s) => s.trim())).toBe(true)
+    for (const s of text) expect(slots(s)).toEqual(slots(text[0]))
   }
 })
 

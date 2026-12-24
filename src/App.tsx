@@ -1,3 +1,4 @@
+import { getLang, t } from './i18n'
 import { useState } from 'react'
 import { Analytics } from '@vercel/analytics/react'
 import { BrowserRouter, Route, Routes } from 'react-router'
@@ -36,14 +37,16 @@ function writeFlag(key: string) {
 
 function Organizer() {
   const [game, dispatch] = useGame()
+  const [, setLang] = useState(getLang)
   const [intro, setIntro] = useState(() => game.phase === 'setup' && !readFlag(INTRO_SEEN))
   const props = { game, dispatch }
+  const onLang = () => setLang(getLang())
   const closeIntro = () => {
     writeFlag(INTRO_SEEN)
     setIntro(false)
   }
-  if (intro) return <Intro stealLimit={game.settings.stealLimit} onDone={closeIntro} />
-  if (game.phase === 'setup') return <Setup {...props} onAbout={() => setIntro(true)} />
+  if (intro) return <Intro stealLimit={game.settings.stealLimit} onLang={onLang} onDone={closeIntro} />
+  if (game.phase === 'setup') return <Setup {...props} onLang={onLang} onAbout={() => setIntro(true)} />
   if (game.phase === 'end') return <Ende {...props} />
   return (
     <div className="flex min-h-dvh flex-col [&>main]:min-h-0 [&>main]:grow">
@@ -73,18 +76,18 @@ function Abbruch({ onAbort }: { onAbort: () => void }) {
       {asking ? (
         <>
           <span role="alert" className="text-[15px] text-muted">
-            Spiel wirklich abbrechen? Punkte und Spielstand gehen verloren, Namen und Regeln bleiben.
+            {t('Spiel wirklich abbrechen? Punkte und Spielstand gehen verloren, Namen und Regeln bleiben.', 'Really quit the game? Points and progress will be lost, names and rules stay.', 'Vraiment arrêter la partie ? Les points et la progression seront perdus, les noms et les règles restent.', '¿Seguro que quieres terminar la partida? Se perderán los puntos y el progreso; los nombres y las reglas se conservan.')}
           </span>
           <Button variant="white" className={small} onClick={onAbort}>
-            Ja, abbrechen
+            {t('Ja, abbrechen', 'Yes, quit', 'Oui, arrêter', 'Sí, terminar')}
           </Button>
           <Button className={small} onClick={() => setAsking(false)}>
-            Weiterspielen
+            {t('Weiterspielen', 'Keep playing', 'Continuer à jouer', 'Seguir jugando')}
           </Button>
         </>
       ) : (
         <Button className={`${small} border-transparent text-muted`} onClick={() => setAsking(true)}>
-          Spiel abbrechen
+          {t('Spiel abbrechen', 'Quit game', 'Arrêter la partie', 'Terminar partida')}
         </Button>
       )}
     </footer>

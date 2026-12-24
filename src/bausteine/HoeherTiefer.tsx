@@ -1,3 +1,4 @@
+import { t } from '../i18n'
 import { useMemo, useState } from 'react'
 import { HT_DECKS, HT_SOURCE } from '../content/hoeherTiefer'
 import { mulberry32, shuffle, subSeed } from '../game/rng'
@@ -35,8 +36,8 @@ export function HoeherTiefer(props: DuellProps) {
     setGuess(null)
   }
   useHotkeys({
-    h: guess ? undefined : () => setGuess('higher'),
-    t: guess ? undefined : () => setGuess('lower'),
+    [t('h', 'h', 'p', 'a')]: guess ? undefined : () => setGuess('higher'),
+    [t('t', 'l', 'm', 'b')]: guess ? undefined : () => setGuess('lower'),
     ' ': guess ? advance : undefined,
   })
 
@@ -48,11 +49,11 @@ export function HoeherTiefer(props: DuellProps) {
   return (
     <DuellShell
       {...props}
-      tag="Höher oder tiefer"
-      action={<Button onClick={() => dispatch({ type: 'newContent' })}>Anderes Fragenset</Button>}
+      tag={t('Höher oder tiefer', 'Higher or lower', 'Plus ou moins', 'Más alto o más bajo')}
+      action={<Button onClick={() => dispatch({ type: 'newContent' })}>{t('Anderes Fragenset', 'Another question set', 'Autre série', 'Otra serie')}</Button>}
       resultBar={
         <div className="flex min-h-15 flex-1 flex-wrap items-center justify-center gap-x-6 gap-y-1 rounded-2xl bg-surface px-6 py-2 text-[19px] font-semibold">
-          <span className="text-muted">Richtige Antworten</span>
+          <span className="text-muted">{t('Richtige Antworten', 'Correct answers', 'Bonnes réponses', 'Aciertos')}</span>
           {names.map((name, i) => (
             <span key={i}>
               {name}: <span className="font-display text-2xl font-extrabold text-gold tabular-nums">{correct[i]}</span>
@@ -64,21 +65,25 @@ export function HoeherTiefer(props: DuellProps) {
       <div className="flex min-w-0 flex-1 flex-col gap-4">
         <div className="flex min-h-0 grow flex-wrap gap-5">
           <div className={card}>
-            <span className={eyebrow}>Bekannt</span>
-            <span className={label}>{known.label}</span>
-            <span className={`${value} text-eyebrow`}>{known.display}</span>
+            <span className={eyebrow}>{t('Bekannt', 'Known', 'Connu', 'Conocido')}</span>
+            <span className={label}>{t(...known.label)}</span>
+            <span className={`${value} text-eyebrow`}>{t(...known.display)}</span>
           </div>
           <div className={card}>
-            <span className={eyebrow}>Höher oder tiefer? · {turn} ist dran</span>
-            <span className={label}>{next.label}</span>
+            <span className={eyebrow}>
+              {t(`Höher oder tiefer? · ${turn} ist dran`, `Higher or lower? · ${turn}’s turn`, `Plus ou moins ? · Au tour de ${turn}`, `¿Más alto o más bajo? · Turno de ${turn}`)}
+            </span>
+            <span className={label}>{t(...next.label)}</span>
             {guess ? (
               <>
-                <span className={`${value} text-eyebrow`}>{next.display}</span>
+                <span className={`${value} text-eyebrow`}>{t(...next.display)}</span>
                 <span role="status" className="text-xl font-semibold">
-                  {right ? 'Richtig!' : `Falsch – das Duell ist vorbei, ${other} gewinnt.`}
+                  {right ? t('Richtig!', 'Correct!', 'Correct !', '¡Correcto!') : t(`Falsch – das Duell ist vorbei, ${other} gewinnt.`, `Wrong – the duel is over, ${other} wins.`, `Faux – le duel est fini, ${other} gagne.`, `Fallo: se acaba el duelo, gana ${other}.`)}
                 </span>
                 <button type="button" onClick={advance} className="h-14 cursor-pointer rounded-2xl bg-ink px-6 text-[19px] font-semibold text-text">
-                  Weiter – {other} {right ? 'ist dran' : 'darf klauen'}
+                  {right
+                    ? t(`Weiter – ${other} ist dran`, `Next – ${other}’s turn`, `Suite – au tour de ${other}`, `Seguir: turno de ${other}`)
+                    : t(`Weiter – ${other} darf klauen`, `Next – ${other} may steal`, `Suite – ${other} peut voler`, `Seguir: ${other} puede robar`)}
                 </button>
               </>
             ) : (
@@ -92,7 +97,7 @@ export function HoeherTiefer(props: DuellProps) {
                       onClick={() => setGuess(g)}
                       className="h-14 flex-1 cursor-pointer rounded-2xl bg-ink px-6 text-[19px] font-semibold text-text"
                     >
-                      {g === 'higher' ? 'Höher (H)' : 'Tiefer (T)'}
+                      {g === 'higher' ? t('Höher (H)', 'Higher (H)', 'Plus (P)', 'Más alto (A)') : t('Tiefer (T)', 'Lower (L)', 'Moins (M)', 'Más bajo (B)')}
                     </button>
                   ))}
                 </div>
@@ -101,16 +106,16 @@ export function HoeherTiefer(props: DuellProps) {
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
-          <span className="text-[15px] font-semibold text-muted">Fragensets:</span>
+          <span className="text-[15px] font-semibold text-muted">{t('Fragensets:', 'Question sets:', 'Séries :', 'Series:')}</span>
           {HT_DECKS.map((d, i) => (
             <span
-              key={d.name}
+              key={i}
               className={`flex h-9 items-center rounded-full px-3.5 text-[15px] font-semibold ${i === deckIndex ? 'bg-gold text-ink' : 'bg-surface text-muted'}`}
             >
-              {d.name} · {d.items.length}
+              {t(...d.name)} · {d.items.length}
             </span>
           ))}
-          <span className="ml-auto text-[13px] text-muted">{HT_SOURCE}</span>
+          <span className="ml-auto text-[13px] text-muted">{t(...HT_SOURCE)}</span>
         </div>
       </div>
     </DuellShell>

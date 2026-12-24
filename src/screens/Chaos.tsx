@@ -1,3 +1,4 @@
+import { t } from '../i18n'
 import { useEffect, useMemo } from 'react'
 import { CHAOS, CHAOS_HINWEIS } from '../content/chaos'
 import { mulberry32, shuffle, subSeed } from '../game/rng'
@@ -16,6 +17,7 @@ export function Chaos({ game, dispatch }: DuellProps) {
   const done = remaining <= 0
   const started = watch.running || watch.elapsedMs > 0
   const index = Math.floor(Math.min(watch.elapsedMs, totalMs - 1) / EVERY_MS)
+  const nextIn = formatClock(Math.ceil((EVERY_MS - (watch.elapsedMs % EVERY_MS)) / 1000) * 1000)
   const { running, stop } = watch
 
   useEffect(() => {
@@ -34,16 +36,16 @@ export function Chaos({ game, dispatch }: DuellProps) {
     <main className="flex min-h-dvh flex-col gap-6 bg-deep px-5 py-6 md:px-14 md:py-10">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <span className="text-base font-semibold tracking-[0.12em] text-muted uppercase">
-          Halbzeit · Chaos-Runde · alle gleichzeitig
+          {t('Halbzeit · Chaos-Runde · alle gleichzeitig', 'Half-time · Chaos round · everyone at once', 'Mi-temps · Tour de chaos · tous en même temps', 'Media parte · Ronda de caos · todos a la vez')}
         </span>
         <div className="flex gap-3">
           {!started && (
             <Button onClick={() => dispatch({ type: 'undo' })} className="min-h-12 rounded-full px-5 text-base">
-              Letztes Duell rückgängig
+              {t('Letztes Duell rückgängig', 'Undo last duel', 'Annuler le dernier duel', 'Deshacer el último duelo')}
             </Button>
           )}
           <Button variant={done || !started ? 'gold' : 'outline'} onClick={act} className="min-h-12 rounded-full px-5 text-base">
-            {done ? 'Weiter mit den Duellen' : running ? 'Pause' : started ? 'Weiter' : 'Chaos-Runde starten'}
+            {done ? t('Weiter mit den Duellen', 'Back to the duels', 'Reprendre les duels', 'Seguir con los duelos') : running ? t('Pause', 'Pause', 'Pause', 'Pausa') : started ? t('Weiter', 'Resume', 'Reprendre', 'Seguir') : t('Chaos-Runde starten', 'Start chaos round', 'Lancer le tour de chaos', 'Empezar la ronda de caos')}
           </Button>
         </div>
       </div>
@@ -56,8 +58,8 @@ export function Chaos({ game, dispatch }: DuellProps) {
         </div>
         <span className="mt-1.5 text-base text-muted">
           {done
-            ? 'Zeit um! Alle behalten, was sie gerade halten. Weiter geht es mit den Duellen.'
-            : `Nächstes Ereignis in ${formatClock(Math.ceil((EVERY_MS - (watch.elapsedMs % EVERY_MS)) / 1000) * 1000)}`}
+            ? t('Zeit um! Alle behalten, was sie gerade halten. Weiter geht es mit den Duellen.', 'Time’s up! Everyone keeps what they’re holding. On with the duels.', 'Temps écoulé ! Chacun garde ce qu’il tient. Les duels reprennent.', '¡Tiempo! Cada persona se queda con lo que tiene. Seguimos con los duelos.')
+            : t(`Nächstes Ereignis in ${nextIn}`, `Next event in ${nextIn}`, `Prochain événement dans ${nextIn}`, `Próximo evento en ${nextIn}`)}
         </span>
       </div>
       <div className="flex grow items-center gap-10 rounded-[28px] bg-cream px-6 py-6 md:px-12 md:py-10 text-ink">
@@ -70,21 +72,21 @@ export function Chaos({ game, dispatch }: DuellProps) {
         </div>
         <div className="flex flex-col gap-3" aria-live="polite">
           <span className="text-lg font-semibold tracking-[0.12em] text-eyebrow uppercase">
-            {started ? `Ereignis ${index + 1}` : 'Gleich geht es los'}
+            {started ? `${t('Ereignis', 'Event', 'Événement', 'Evento')} ${index + 1}` : t('Gleich geht es los', 'About to start', 'C’est bientôt parti', 'Empezamos enseguida')}
           </span>
           <h2 className="font-display text-[clamp(2.25rem,5vw,3.75rem)] leading-[1.05] font-extrabold">
-            {started ? events[index % events.length] : 'Alle halten ihr Geschenk fest!'}
+            {started ? t(...events[index % events.length]) : t('Alle halten ihr Geschenk fest!', 'Everyone hold on to your gift!', 'Tenez bien vos cadeaux !', '¡Sujetad bien vuestro regalo!')}
           </h2>
           <p className="text-lg text-ink-soft md:text-2xl">
-            {started ? CHAOS_HINWEIS : 'Jetzt wandern die Geschenke: Alle 20 Sekunden sagt die App, wer tauscht, klaut oder weitergibt. Niemand gibt sein Geschenk her, ohne ein anderes zu bekommen.'}
+            {started ? t(...CHAOS_HINWEIS) : t('Jetzt wandern die Geschenke: Alle 20 Sekunden sagt die App, wer tauscht, klaut oder weitergibt. Niemand gibt sein Geschenk her, ohne ein anderes zu bekommen.', 'Now the gifts move around: every 20 seconds the app says who swaps, steals or passes on. Nobody gives up a gift without getting another one.', 'Les cadeaux circulent : toutes les 20 secondes, l’appli dit qui échange, vole ou fait passer. Personne ne donne son cadeau sans en recevoir un autre.', 'Ahora los regalos se mueven: cada 20 segundos la app dice quién cambia, roba o pasa el suyo. Nadie entrega su regalo sin recibir otro.')}
           </p>
         </div>
       </div>
       <div className="flex min-h-9 flex-wrap items-center gap-2.5">
-        {past.length > 0 && <span className="text-[15px] font-semibold text-muted">Vorher:</span>}
+        {past.length > 0 && <span className="text-[15px] font-semibold text-muted">{t('Vorher:', 'Before:', 'Avant :', 'Antes:')}</span>}
         {past.map((i) => (
           <span key={i} className="flex min-h-9 items-center rounded-full bg-surface px-3.5 text-[15px]">
-            {events[i % events.length]}
+            {t(...events[i % events.length])}
           </span>
         ))}
       </div>

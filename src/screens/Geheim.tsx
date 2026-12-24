@@ -1,3 +1,4 @@
+import { getLang, t } from '../i18n'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { isSecretDeck, saveLocalHits, secretSequence, type SecretDeck } from '../content/geheim'
@@ -12,7 +13,7 @@ export function Geheim() {
   if (!isSecretDeck(deck) || !Number.isInteger(seed)) {
     return (
       <main className="flex min-h-dvh items-center justify-center p-6 text-center text-xl">
-        Dieser Link ist unvollständig. Scanne den QR-Code am Fernseher noch einmal.
+        {t('Dieser Link ist unvollständig. Scanne den QR-Code am Fernseher noch einmal.', 'This link is incomplete. Scan the QR code on the TV again.', 'Ce lien est incomplet. Scanne à nouveau le code QR sur la télé.', 'Este enlace está incompleto. Vuelve a escanear el código QR de la tele.')}
       </main>
     )
   }
@@ -28,6 +29,7 @@ type Props = { deck: SecretDeck; seed: number; rounds: number; local: boolean }
 function Runden({ deck, seed, rounds, local }: Props) {
   const terms = useMemo(() => secretSequence(deck, seed), [deck, seed])
   const seconds = TASKS[deck].baustein.seconds
+  const minutes = seconds / 60
   const watch = useStopwatch()
   const [index, setIndex] = useState(0)
   const [hits, setHits] = useState(0)
@@ -63,11 +65,11 @@ function Runden({ deck, seed, rounds, local }: Props) {
     <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-4.5 px-6 py-7">
       <div className="flex items-center justify-between">
         <span className="text-[13px] font-semibold tracking-widest text-muted uppercase">
-          {finished ? 'Ergebnis' : `Nur für Erklärer ${round + 1} von ${rounds}`}
+          {finished ? t('Ergebnis', 'Result', 'Résultat', 'Resultado') : t(`Nur für Erklärer ${round + 1} von ${rounds}`, `For explainer ${round + 1} of ${rounds} only`, `Réservé à la personne ${round + 1} sur ${rounds}`, `Solo para la persona ${round + 1} de ${rounds}`)}
         </span>
         {!finished && (
           <span className="flex items-baseline gap-3">
-            {started && !done && <span className="text-[15px] font-semibold">{hits} Treffer</span>}
+            {started && !done && <span className="text-[15px] font-semibold">{hits} {t('Treffer', 'correct', 'trouvés', 'aciertos')}</span>}
             <span className="font-display text-2xl font-extrabold text-gold tabular-nums">
               {formatClock(Math.ceil(Math.max(0, remaining) / 1000) * 1000)}
             </span>
@@ -77,21 +79,21 @@ function Runden({ deck, seed, rounds, local }: Props) {
 
       {finished && (
         <div className={`${card} text-center`}>
-          <span className={eyebrow}>Alle Treffer</span>
+          <span className={eyebrow}>{t('Alle Treffer', 'All scores', 'Tous les scores', 'Todos los aciertos')}</span>
           <ol className="flex flex-col gap-3">
             {results.map((result, i) => (
               <li key={i} className="flex items-baseline justify-between gap-4 text-left">
-                <span className="text-2xl font-semibold">Erklärer {i + 1}</span>
+                <span className="text-2xl font-semibold">{t('Erklärer', 'Explainer', 'Personne', 'Persona')} {i + 1}</span>
                 <span className="font-display text-6xl leading-none font-extrabold">{result}</span>
               </li>
             ))}
           </ol>
           {local ? (
             <Link to="/" className={`${bigButton} flex items-center justify-center bg-ink text-text no-underline`}>
-              Zurück zum Spiel
+              {t('Zurück zum Spiel', 'Back to the game', 'Retour au jeu', 'Volver al juego')}
             </Link>
           ) : (
-            <span className="text-[17px] leading-snug text-ink-soft">Tragt die Treffer am Fernseher ein.</span>
+            <span className="text-[17px] leading-snug text-ink-soft">{t('Tragt die Treffer am Fernseher ein.', 'Enter the scores on the TV.', 'Entrez les scores sur la télé.', 'Anotad los aciertos en la tele.')}</span>
           )}
         </div>
       )}
@@ -99,14 +101,14 @@ function Runden({ deck, seed, rounds, local }: Props) {
       {!finished && !started && (
         <>
           <div className={card}>
-            <span className={eyebrow}>{TASKS[deck].title}</span>
-            <span className="font-display text-4xl leading-none font-extrabold">Erklärer {round + 1}, bereit?</span>
+            <span className={eyebrow}>{t(...TASKS[deck].title)}</span>
+            <span className="font-display text-4xl leading-none font-extrabold">{t(`Erklärer ${round + 1}, bereit?`, `Explainer ${round + 1}, ready?`, `Personne ${round + 1}, c’est à toi ?`, `Persona ${round + 1}, ¿vamos?`)}</span>
             <p className="text-[17px] leading-snug text-ink-soft">
-              Halte das Handy so, dass niemand mitliest. Du hast {seconds / 60} Minuten, die Uhr startet mit „Los“.
+              {t(`Halte das Handy so, dass niemand mitliest. Du hast ${minutes} Minuten, die Uhr startet mit „Los“.`, `Hold the phone so nobody can peek. You have ${minutes} minutes, the clock starts when you tap “Go”.`, `Tiens le téléphone pour que personne ne lise. Tu as ${minutes} minutes, le chrono démarre avec « C’est parti ».`, `Sujeta el móvil de modo que nadie lo lea. Tienes ${minutes} minutos, el tiempo empieza con «¡Ya!».`)}
             </p>
           </div>
           <button type="button" onClick={watch.start} className={`${bigButton} bg-gold text-ink`}>
-            Los
+            {t('Los', 'Go', 'C’est parti', '¡Ya!')}
           </button>
         </>
       )}
@@ -114,13 +116,13 @@ function Runden({ deck, seed, rounds, local }: Props) {
       {!finished && started && !done && (
         <>
           <div className={card}>
-            <span className={eyebrow}>Erkläre</span>
-            <span className="font-display text-5xl leading-none font-extrabold break-words hyphens-auto" lang="de">
+            <span className={eyebrow}>{t('Erkläre', 'Explain', 'Fais deviner', 'Explica')}</span>
+            <span className="font-display text-5xl leading-none font-extrabold break-words hyphens-auto" lang={getLang()}>
               {term.term}
             </span>
             {term.forbidden && (
               <>
-                <span className={`${eyebrow} mt-2`}>Nicht sagen</span>
+                <span className={`${eyebrow} mt-2`}>{t('Nicht sagen', 'Don’t say', 'Mots interdits', 'No digas')}</span>
                 <div className="flex flex-col gap-2">
                   {term.forbidden.map((word) => (
                     <span key={word} className="flex h-11 items-center rounded-xl bg-red px-4 text-lg font-semibold text-white">
@@ -132,14 +134,14 @@ function Runden({ deck, seed, rounds, local }: Props) {
             )}
           </div>
           <button type="button" onClick={() => nextTerm(true)} className={`${bigButton} bg-green text-white`}>
-            Erraten – nächster
+            {t('Erraten – nächster', 'Got it – next', 'Trouvé – suivant', 'Acertada: siguiente')}
           </button>
           <button
             type="button"
             onClick={() => nextTerm(false)}
             className="h-13 cursor-pointer rounded-[14px] border-2 border-line text-[17px] font-semibold"
           >
-            Überspringen
+            {t('Überspringen', 'Skip', 'Passer', 'Saltar')}
           </button>
         </>
       )}
@@ -147,19 +149,19 @@ function Runden({ deck, seed, rounds, local }: Props) {
       {!finished && done && (
         <>
           <div className={`${card} items-center text-center`}>
-            <span className={eyebrow}>Zeit um!</span>
+            <span className={eyebrow}>{t('Zeit um!', 'Time’s up!', 'Temps écoulé !', '¡Tiempo!')}</span>
             <span className="font-display text-[160px] leading-none font-extrabold">{hits}</span>
-            <span className="font-display text-3xl font-extrabold">Treffer</span>
-            <span className="mt-3 text-[17px] leading-snug text-ink-soft">Halte das Handy hoch, damit alle es sehen.</span>
+            <span className="font-display text-3xl font-extrabold">{t('Treffer', 'correct', 'trouvés', 'aciertos')}</span>
+            <span className="mt-3 text-[17px] leading-snug text-ink-soft">{t('Halte das Handy hoch, damit alle es sehen.', 'Hold up the phone so everyone can see.', 'Montre le téléphone à tout le monde.', 'Levanta el móvil para que lo vean todos.')}</span>
           </div>
           <button type="button" onClick={closeRound} className={`${bigButton} bg-gold text-ink`}>
-            {round + 1 < rounds ? `Weiter – Handy an Erklärer ${round + 2}` : 'Alle Treffer zeigen'}
+            {round + 1 < rounds ? t(`Weiter – Handy an Erklärer ${round + 2}`, `Next – phone to explainer ${round + 2}`, `Suite – téléphone à la personne ${round + 2}`, `Seguir: móvil a la persona ${round + 2}`) : t('Alle Treffer zeigen', 'Show all scores', 'Voir tous les scores', 'Ver todos los aciertos')}
           </button>
         </>
       )}
 
       <span className="text-center text-[13px] leading-snug text-muted">
-        {local ? 'Niemand außer dem Erklärer schaut aufs Handy' : 'Über den QR-Code geöffnet · läuft danach offline'}
+        {local ? t('Niemand außer dem Erklärer schaut aufs Handy', 'Only the explainer looks at the phone', 'Seule la personne qui fait deviner regarde le téléphone', 'Solo mira el móvil quien explica') : t('Über den QR-Code geöffnet · läuft danach offline', 'Opened via QR code · works offline from here', 'Ouvert par code QR · fonctionne ensuite hors ligne', 'Abierto con el código QR · después funciona sin conexión')}
       </span>
     </main>
   )

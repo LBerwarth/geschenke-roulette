@@ -1,3 +1,4 @@
+import { t } from '../i18n'
 import { useEffect } from 'react'
 import { Button } from '../ui/Button'
 import { DuellShell, type DuellProps } from '../ui/DuellShell'
@@ -25,14 +26,14 @@ export function Timer({ seconds, countUp, ...props }: Props) {
   return (
     <DuellShell
       {...props}
-      tag={countUp ? 'Timer für die Zuschauer' : 'Timer'}
-      action={<Button onClick={act}>{running ? 'Stopp' : fresh ? 'Start' : 'Zurücksetzen'}</Button>}
+      tag={countUp ? t('Timer für die Zuschauer', 'Timer for the audience', 'Minuteur pour le public', 'Tiempo para el público') : t('Timer', 'Timer', 'Minuteur', 'Temporizador')}
+      action={<Button onClick={act}>{running ? t('Stopp', 'Stop', 'Stop', 'Parar') : fresh ? t('Start', 'Start', 'Démarrer', 'Empezar') : t('Zurücksetzen', 'Reset', 'Remettre à zéro', 'Poner a cero')}</Button>}
     >
       <div
         className={`flex w-full flex-col items-center justify-center gap-2.5 rounded-[28px] p-7 text-center ${done ? 'bg-red text-white' : 'bg-surface'}`}
       >
         <span className={`text-[17px] font-semibold ${done ? '' : 'text-muted'}`}>
-          {countUp ? 'Nur die Zuschauer schauen hin' : done ? 'Zeit um!' : 'Restzeit'}
+          {countUp ? t('Nur die Zuschauer schauen hin', 'Audience eyes only', 'Seul le public regarde', 'Solo mira el público') : done ? t('Zeit um!', 'Time’s up!', 'Temps écoulé !', '¡Tiempo!') : t('Restzeit', 'Time left', 'Temps restant', 'Tiempo restante')}
         </span>
         <span
           aria-live="off"
@@ -40,7 +41,7 @@ export function Timer({ seconds, countUp, ...props }: Props) {
         >
           {formatClock(countUp ? watch.elapsedMs : Math.ceil(Math.max(0, remaining) / 1000) * 1000)}
         </span>
-        {countUp && <span className="text-[17px] font-semibold text-muted">Ziel: {seconds} Sekunden</span>}
+        {countUp && <span className="text-[17px] font-semibold text-muted">{t(`Ziel: ${seconds} Sekunden`, `Target: ${seconds} seconds`, `Objectif : ${seconds} secondes`, `Objetivo: ${seconds} segundos`)}</span>}
       </div>
     </DuellShell>
   )
