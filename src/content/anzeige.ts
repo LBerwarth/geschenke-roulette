@@ -623,9 +623,9 @@ export const SCHAETZFRAGEN: Text[] = [
     '¿Cuántas plantas hay en esta habitación?',
   ],
   [
-    'Wie viele Türen hat die Wohnung, Schranktüren nicht mitgezählt?',
-    'How many doors does this home have, not counting cupboard doors?',
-    'Combien de portes a le logement, sans compter celles des placards ?',
+    'Wie viele Türen hat das Haus, Schranktüren nicht mitgezählt?',
+    'How many doors does the house have, not counting cupboard doors?',
+    'Combien de portes a la maison, sans compter celles des placards ?',
     '¿Cuántas puertas tiene la casa, sin contar las de los armarios?',
   ],
   [
