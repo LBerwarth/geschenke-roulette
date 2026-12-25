@@ -10,7 +10,8 @@ export const CATEGORY_LABEL: Record<Category, Text> = {
 
 export type Baustein =
   | { kind: 'anzeige' }
-  | { kind: 'timer'; seconds: number; countUp?: boolean }
+  | { kind: 'timer'; seconds: number }
+  | { kind: 'zeitgefuehl'; targets: number[] }
   | { kind: 'stoppuhr' }
   | { kind: 'startsignal'; rounds: number }
   | { kind: 'handy'; seconds: number; players: number }
@@ -90,12 +91,12 @@ export const TASKS = {
     category: 'schaetzen',
     title: ['Zeitgefühl', 'Sense of time', 'La notion du temps', 'Sentido del tiempo'],
     rules: [
-      'Beide stehen mit dem Rücken zum Fernseher. Der Timer läuft für alle anderen sichtbar. Wer glaubt, dass 30 Sekunden um sind, ruft „Stopp“. Wer näher an 30 ist, gewinnt.',
-      'Both stand with their backs to the TV. The timer runs where everyone else can see it. Shout “Stop” when you think 30 seconds are up. Whoever is closer to 30 wins.',
-      'Les deux tournent le dos à la télé. Le chrono défile, visible pour tous les autres. Crie « Stop » quand tu penses que 30 secondes sont passées. Qui est le plus près de 30 gagne.',
-      'Las dos personas se ponen de espaldas a la tele. El resto ve correr el tiempo. Grita «Stop» cuando creas que han pasado 30 segundos. Gana quien más se acerque a 30.',
+      'Merkt euch die Zielzeit und dreht dem Fernseher den Rücken zu. Der Timer läuft für alle anderen sichtbar. Wer glaubt, dass die Zielzeit erreicht ist, ruft „Stopp“. Wer näher dran ist, gewinnt.',
+      'Remember the target time and turn your backs to the TV. The timer runs where everyone else can see it. Shout “Stop” when you think the target time is reached. Whoever is closer wins.',
+      'Retenez le temps à atteindre et tournez le dos à la télé. Le chrono défile, visible pour tous les autres. Crie « Stop » quand tu penses que ce temps est écoulé. Qui est le plus près gagne.',
+      'Recordad el tiempo objetivo y poneos de espaldas a la tele. El resto ve correr el tiempo. Grita «Stop» cuando creas que se ha cumplido. Gana quien más se acerque.',
     ],
-    baustein: { kind: 'timer', seconds: 30, countUp: true },
+    baustein: { kind: 'zeitgefuehl', targets: [12, 17, 20, 23, 28, 30, 35, 42, 45, 60] },
   },
   gewicht: {
     category: 'schaetzen',

@@ -1,8 +1,9 @@
 import { getLang, t } from '../i18n'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useEffectEvent, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { isSecretDeck, saveLocalHits, secretSequence, type SecretDeck } from '../content/geheim'
 import { TASKS } from '../content/tasks'
+import { sendLive } from '../game/live'
 import { beep, formatClock, useStopwatch } from '../ui/useStopwatch'
 
 export function Geheim() {
@@ -37,7 +38,8 @@ function Runden({ deck, seed, rounds, local }: Props) {
   const round = results.length
   const finished = round >= rounds
   const remaining = seconds * 1000 - watch.elapsedMs
-  const done = remaining <= 0
+  const [ended, setEnded] = useState(false)
+  const done = ended || remaining <= 0
   const started = watch.running || watch.elapsedMs > 0
   const { running, stop } = watch
 
@@ -48,16 +50,37 @@ function Runden({ deck, seed, rounds, local }: Props) {
     navigator.vibrate?.(400)
   }, [done, running, stop])
 
+  const share = useEffectEvent(() =>
+    sendLive(seed, { scores: finished ? results : [...results, hits], round, running, elapsed: watch.elapsedMs }),
+  )
+  const sharing = !local && (started || round > 0)
+  useEffect(() => {
+    if (!sharing) return
+    share()
+    if (!running) return
+    const id = setInterval(() => share(), 5000)
+    return () => clearInterval(id)
+  }, [sharing, running, round, hits])
+
   const term = terms[index % terms.length]
   const nextTerm = (hit: boolean) => {
     if (hit) setHits(hits + 1)
     setIndex(index + 1)
+  }
+  const endEarly = () => {
+    watch.stop()
+    setEnded(true)
+  }
+  const resume = () => {
+    setEnded(false)
+    watch.start()
   }
   const closeRound = () => {
     if (local) saveLocalHits(seed, [...results, hits])
     setResults([...results, hits])
     setHits(0)
     setIndex(index + 1)
+    setEnded(false)
     watch.reset()
   }
 
@@ -70,7 +93,7 @@ function Runden({ deck, seed, rounds, local }: Props) {
         {!finished && (
           <span className="flex items-baseline gap-3">
             {started && !done && <span className="text-[15px] font-semibold">{hits} {t('Treffer', 'correct', 'trouvés', 'aciertos')}</span>}
-            <span className="font-display text-2xl font-extrabold text-gold tabular-nums">
+            <span className="font-display text-5xl leading-none font-extrabold text-gold tabular-nums">
               {formatClock(Math.ceil(Math.max(0, remaining) / 1000) * 1000)}
             </span>
           </span>
@@ -93,7 +116,7 @@ function Runden({ deck, seed, rounds, local }: Props) {
               {t('Zurück zum Spiel', 'Back to the game', 'Retour au jeu', 'Volver al juego')}
             </Link>
           ) : (
-            <span className="text-[17px] leading-snug text-ink-soft">{t('Tragt die Treffer am Fernseher ein.', 'Enter the scores on the TV.', 'Entrez les scores sur la télé.', 'Anotad los aciertos en la tele.')}</span>
+            <span className="text-[17px] leading-snug text-ink-soft">{t('Die Treffer stehen auch am Fernseher. Falls nicht, tragt sie dort ein.', 'The scores also show on the TV. If not, enter them there.', 'Les scores s’affichent aussi sur la télé. Sinon, entrez-les là-bas.', 'Los aciertos salen también en la tele. Si no, anotadlos allí.')}</span>
           )}
         </div>
       )}
@@ -143,25 +166,33 @@ function Runden({ deck, seed, rounds, local }: Props) {
           >
             {t('Überspringen', 'Skip', 'Passer', 'Saltar')}
           </button>
+          <button type="button" onClick={endEarly} className="min-h-11 cursor-pointer text-[15px] font-semibold text-muted underline">
+            {round + 1 < rounds ? t('Vorzeitig beenden – neuer Spieler', 'End early – new player', 'Terminer – personne suivante', 'Terminar ya: siguiente persona') : t('Vorzeitig beenden', 'End early', 'Terminer', 'Terminar ya')}
+          </button>
         </>
       )}
 
       {!finished && done && (
         <>
           <div className={`${card} items-center text-center`}>
-            <span className={eyebrow}>{t('Zeit um!', 'Time’s up!', 'Temps écoulé !', '¡Tiempo!')}</span>
+            <span className={eyebrow}>{ended ? t('Runde beendet', 'Round over', 'Tour terminé', 'Ronda terminada') : t('Zeit um!', 'Time’s up!', 'Temps écoulé !', '¡Tiempo!')}</span>
             <span className="font-display text-[160px] leading-none font-extrabold">{hits}</span>
             <span className="font-display text-3xl font-extrabold">{t('Treffer', 'correct', 'trouvés', 'aciertos')}</span>
             <span className="mt-3 text-[17px] leading-snug text-ink-soft">{t('Halte das Handy hoch, damit alle es sehen.', 'Hold up the phone so everyone can see.', 'Montre le téléphone à tout le monde.', 'Levanta el móvil para que lo vean todos.')}</span>
           </div>
           <button type="button" onClick={closeRound} className={`${bigButton} bg-gold text-ink`}>
-            {round + 1 < rounds ? t(`Weiter – Handy an Erklärer ${round + 2}`, `Next – phone to explainer ${round + 2}`, `Suite – téléphone à la personne ${round + 2}`, `Seguir: móvil a la persona ${round + 2}`) : t('Alle Treffer zeigen', 'Show all scores', 'Voir tous les scores', 'Ver todos los aciertos')}
+            {round + 1 < rounds ? t(`Neuer Spieler: Handy an Nr. ${round + 2}`, `New player: phone to no. ${round + 2}`, `Personne suivante : n° ${round + 2}`, `Siguiente persona: n.º ${round + 2}`) : t('Alle Treffer zeigen', 'Show all scores', 'Voir tous les scores', 'Ver todos los aciertos')}
           </button>
+          {ended && (
+            <button type="button" onClick={resume} className="h-13 cursor-pointer rounded-[14px] border-2 border-line text-[17px] font-semibold">
+              {t('Doch weiterspielen', 'Keep playing after all', 'Continuer ce tour', 'Seguir con esta ronda')}
+            </button>
+          )}
         </>
       )}
 
       <span className="text-center text-[13px] leading-snug text-muted">
-        {local ? t('Niemand außer dem Erklärer schaut aufs Handy', 'Only the explainer looks at the phone', 'Seule la personne qui fait deviner regarde le téléphone', 'Solo mira el móvil quien explica') : t('Über den QR-Code geöffnet · läuft danach offline', 'Opened via QR code · works offline from here', 'Ouvert par code QR · fonctionne ensuite hors ligne', 'Abierto con el código QR · después funciona sin conexión')}
+        {local ? t('Niemand außer dem Erklärer schaut aufs Handy', 'Only the explainer looks at the phone', 'Seule la personne qui fait deviner regarde le téléphone', 'Solo mira el móvil quien explica') : t('Zeit und Treffer erscheinen live am Fernseher', 'Time and score show live on the TV', 'Temps et score en direct sur la télé', 'Tiempo y aciertos en directo en la tele')}
       </span>
     </main>
   )

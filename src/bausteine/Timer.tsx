@@ -41,7 +41,7 @@ export function Timer({ seconds, countUp, ...props }: Props) {
         >
           {formatClock(countUp ? watch.elapsedMs : Math.ceil(Math.max(0, remaining) / 1000) * 1000)}
         </span>
-        {countUp && <span className="text-[17px] font-semibold text-muted">{t(`Ziel: ${seconds} Sekunden`, `Target: ${seconds} seconds`, `Objectif : ${seconds} secondes`, `Objetivo: ${seconds} segundos`)}</span>}
+        {countUp && <span className="font-display text-4xl font-extrabold">{t(`Ziel: ${seconds} Sekunden`, `Target: ${seconds} seconds`, `Objectif : ${seconds} secondes`, `Objetivo: ${seconds} segundos`)}</span>}
       </div>
     </DuellShell>
   )

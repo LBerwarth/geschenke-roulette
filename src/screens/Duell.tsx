@@ -15,7 +15,9 @@ export function Duell(props: DuellProps) {
     case 'anzeige':
       return <Anzeige key={key} {...props} />
     case 'timer':
-      return <Timer key={key} {...props} seconds={baustein.seconds} countUp={baustein.countUp} />
+      return <Timer key={key} {...props} seconds={baustein.seconds} />
+    case 'zeitgefuehl':
+      return <Timer key={key} {...props} seconds={baustein.targets[duel.contentIndex % baustein.targets.length]} countUp />
     case 'stoppuhr':
       return <Stoppuhr key={key} {...props} />
     case 'startsignal':

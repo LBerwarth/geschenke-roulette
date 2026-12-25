@@ -1,10 +1,12 @@
 import { getLang, t } from '../i18n'
 import { useState } from 'react'
 import { readLocalHits } from '../content/geheim'
+import { useLive } from '../game/live'
 import { subSeed } from '../game/rng'
 import { Button } from '../ui/Button'
 import { DuellShell, duelNames, type DuellProps } from '../ui/DuellShell'
 import { QrCode } from '../ui/QrCode'
+import { formatClock } from '../ui/useStopwatch'
 
 const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname)
 
@@ -16,6 +18,11 @@ export function HandyRunde({ seconds, ...props }: DuellProps & { seconds: number
     const saved = readLocalHits(seed)
     return names.map((_, i) => saved[i] ?? 0)
   })
+
+  const rounds = names.length
+  const live = useLive(seed, rounds, (scores) => setHits((old) => old.map((_, i) => scores[i] ?? 0)))
+  const playing = live && live.round < rounds
+  const ticking = playing && live.running && live.elapsed < seconds * 1000
 
   const url = `${location.origin}/geheim?deck=${duel.taskId}&seed=${seed}&n=${names.length}&lang=${getLang()}`
   const best = Math.max(...hits)
@@ -32,8 +39,10 @@ export function HandyRunde({ seconds, ...props }: DuellProps & { seconds: number
       {...props}
       tag={t('Begriff nur am Handy', 'Word on the phone only', 'Mot sur le téléphone', 'Palabra solo en el móvil')}
       resultBar={
-        <Button variant="gold" className="flex-1" disabled={best === 0} onClick={() => dispatch({ type: 'result', winners })}>
-          {best === 0
+        <Button variant="gold" className="flex-1" disabled={best === 0 || !!ticking} onClick={() => dispatch({ type: 'result', winners })}>
+          {ticking
+            ? t(`Runde ${live.round + 1} von ${rounds} läuft`, `Round ${live.round + 1} of ${rounds} in progress`, `Tour ${live.round + 1} sur ${rounds} en cours`, `Ronda ${live.round + 1} de ${rounds} en juego`)
+            : best === 0
             ? t('Erst die Treffer vom Handy eintragen', 'First enter the scores from the phone', 'Entre d’abord les scores du téléphone', 'Primero anota los aciertos del móvil')
             : winners.length > 1
               ? t(`Eintragen: ${winnerNames} gewinnen`, `Enter: ${winnerNames} win`, `Valider : ${winnerNames} gagnent`, `Anotar: ganan ${winnerNames}`)
@@ -45,12 +54,23 @@ export function HandyRunde({ seconds, ...props }: DuellProps & { seconds: number
         <span className="text-base font-semibold tracking-[0.12em] text-gold uppercase">
           {t(`Ratet mit! · ${minutes} Minuten pro Person`, `Guess along! · ${minutes} minutes per person`, `À vous de deviner ! · ${minutes} minutes par personne`, `¡Adivinad! · ${minutes} minutos por persona`)}
         </span>
-        <p className="text-lg leading-snug text-muted">
-          {t('Das Handy zählt Zeit und Treffer selbst und wird reihum weitergegeben. Am Ende zeigt es alle Treffer – hier eintragen.', 'The phone keeps time and score itself and gets passed around. At the end it shows all scores – enter them here.', 'Le téléphone compte le temps et les points tout seul et passe de main en main. À la fin, il affiche tous les scores : entre-les ici.', 'El móvil cuenta el tiempo y los aciertos y va pasando de mano en mano. Al final muestra todos los aciertos: anótalos aquí.')}
-        </p>
+        {playing ? (
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
+            <span className="text-2xl font-semibold">
+              {t(`${names[live.round]} erklärt`, `${names[live.round]} explains`, `${names[live.round]} fait deviner`, `Explica ${names[live.round]}`)}
+            </span>
+            <span className="font-display text-[clamp(4rem,9vw,7rem)] leading-none font-extrabold text-gold tabular-nums">
+              {formatClock(Math.ceil(Math.max(0, seconds * 1000 - live.elapsed) / 1000) * 1000)}
+            </span>
+          </div>
+        ) : (
+          <p className="text-lg leading-snug text-muted">
+            {t('Das Handy zählt Zeit und Treffer und wird reihum weitergegeben. Beides erscheint live hier. Ohne Internet am Ende von Hand eintragen.', 'The phone keeps time and score and gets passed around. Both show up here live. Without internet, enter the scores by hand at the end.', 'Le téléphone compte le temps et les points et passe de main en main. Tout s’affiche ici en direct. Sans Internet, entre les scores à la main à la fin.', 'El móvil cuenta el tiempo y los aciertos y va pasando de mano en mano. Todo sale aquí en directo. Sin internet, anota los aciertos a mano al final.')}
+          </p>
+        )}
         <ol className="flex flex-col gap-2">
           {names.map((name, i) => (
-            <li key={i} className="flex items-center gap-2 rounded-2xl bg-bg px-3 py-1.5 md:gap-4 md:px-5">
+            <li key={i} className={`flex items-center gap-2 rounded-2xl border-2 bg-bg px-3 py-1.5 md:gap-4 md:px-5 ${playing && live.round === i ? 'border-gold' : 'border-transparent'}`}>
               <span className="w-8 font-display text-2xl font-extrabold text-gold">{i + 1}.</span>
               <span className="grow text-2xl font-semibold">{name}</span>
               <button type="button" aria-label={t(`Treffer ${name} verringern`, `Decrease score for ${name}`, `Diminuer le score de ${name}`, `Restar un acierto a ${name}`)} onClick={() => setHit(i, hits[i] - 1)} className={stepper}>
@@ -72,7 +92,7 @@ export function HandyRunde({ seconds, ...props }: DuellProps & { seconds: number
           ))}
         </ol>
       </div>
-      <div className="flex w-full flex-col md:w-72 md:shrink-0 items-center justify-center gap-2.5 rounded-[28px] bg-cream p-5 text-center text-ink">
+      <div className="flex w-full flex-col max-md:order-first md:w-72 md:shrink-0 items-center justify-center gap-2.5 rounded-[28px] bg-cream p-5 text-center text-ink">
         <span className="text-base font-semibold tracking-[0.12em] text-eyebrow uppercase">{t('Ein Handy für alle', 'One phone for everyone', 'Un téléphone pour tous', 'Un móvil para todos')}</span>
         <QrCode value={url} className="w-full max-w-52 rounded-xl" />
         <span className="text-[15px] leading-snug text-ink-soft">
@@ -80,9 +100,9 @@ export function HandyRunde({ seconds, ...props }: DuellProps & { seconds: number
         </span>
         <a
           href={`${url}&local=1`}
-          className="flex min-h-12 items-center rounded-full bg-ink px-5 text-base font-semibold text-text no-underline"
+          className="flex min-h-12 items-center rounded-full bg-ink px-5 text-base font-semibold text-text no-underline max-md:order-first"
         >
-          {t('Kein zweites Handy? Hier öffnen', 'No second phone? Open here', 'Pas d’autre téléphone ? Ouvrir ici', '¿No hay otro móvil? Ábrelo aquí')}
+          {t('Auf diesem Gerät spielen', 'Play on this device', 'Jouer sur cet appareil', 'Jugar en este dispositivo')}
         </a>
         {isLocal && (
           <span className="text-[13px] leading-snug text-eyebrow">
