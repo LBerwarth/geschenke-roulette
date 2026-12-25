@@ -51,7 +51,7 @@ const CODES = Object.keys(LANGS) as Lang[]
 
 test.each(CODES)('Handy und Organisator erzeugen aus dem Startwert dieselbe Begriffsfolge (%s)', (lang) => {
   expect(secretSequence('tabu', 1, lang).every((t) => t.forbidden?.length === 3 && t.forbidden.every(Boolean))).toBe(true)
-  for (const [deck, size] of [['tabu', 136], ['silbe', 48]] as const) {
+  for (const [deck, size] of [['tabu', 150], ['silbe', 53]] as const) {
     const terms = secretSequence(deck, 2024, lang)
     expect(terms).toEqual(secretSequence(deck, 2024, lang))
     expect(terms).not.toEqual(secretSequence(deck, 2025, lang))
@@ -61,7 +61,7 @@ test.each(CODES)('Handy und Organisator erzeugen aus dem Startwert dieselbe Begr
 
 test.each(CODES)('Wortlisten sind vollständig und spielbar (%s)', (lang) => {
   const lists = [PINGPONG_KATEGORIEN, WORTKETTE_STARTWOERTER, RUECKWAERTS_WOERTER]
-  expect(lists.map((list) => new Set(list[lang]).size)).toEqual([42, 40, 40])
+  expect(lists.map((list) => new Set(list[lang]).size)).toEqual([47, 45, 45])
   for (const word of RUECKWAERTS_WOERTER[lang]) expect(word).toMatch(/^[A-Za-z]+$/)
   for (const word of WORTKETTE_STARTWOERTER[lang]) expect(word).toMatch(/[a-z]$/)
 })

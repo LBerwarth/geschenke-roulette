@@ -11,33 +11,43 @@ const FALSE: Text = ['Erfunden!', 'Made up!', 'Faux !', '¡Inventado!']
 const AUSSAGEN: [isTrue: boolean, claim: Text, why: Text][] = [
   [
     true,
-    ['Sagt ein Schwabe „Fuß“, meint er das ganze Bein.', 'When Swabians say “foot”, they mean the whole leg.', 'Quand un Souabe dit « pied », il parle de toute la jambe.', 'Cuando un suabo dice «pie», se refiere a toda la pierna.'],
-    ['Der „Fuaß“ reicht bis zur Hüfte.', 'The “Fuaß” goes all the way up to the hip.', 'Le « Fuaß » monte jusqu’à la hanche.', 'El «Fuaß» llega hasta la cadera.'],
+    ['Der Takt von „Stayin’ Alive“ passt zur Herzdruckmassage.', 'The beat of “Stayin’ Alive” is right for chest compressions.', 'Le rythme de « Stayin’ Alive » convient au massage cardiaque.', 'El ritmo de «Stayin’ Alive» sirve para el masaje cardíaco.'],
+    ['Empfohlen sind 100 bis 120 Mal Drücken pro Minute.', '100 to 120 compressions a minute are recommended.', 'On recommande 100 à 120 compressions par minute.', 'Se recomiendan de 100 a 120 compresiones por minuto.'],
   ],
   [
     true,
-    ['Das Nationaltier von Schottland ist das Einhorn.', 'Scotland’s national animal is the unicorn.', 'L’animal national de l’Écosse est la licorne.', 'El animal nacional de Escocia es el unicornio.'],
-    ['Es ist schon lange ein Wappentier.', 'It has long been a heraldic animal there.', 'Elle y est un animal héraldique depuis longtemps.', 'Es un animal heráldico desde hace siglos.'],
+    ['Das erste Luftkissenboot baute ein Österreicher.', 'The first air cushion boat was built by an Austrian.', 'Le premier bateau à coussin d’air a été construit par un Autrichien.', 'El primer barco con colchón de aire lo construyó un austriaco.'],
+    ['Dagobert Müller von Thomamühl, 1915.', 'Dagobert Müller von Thomamühl, in 1915.', 'Dagobert Müller von Thomamühl, en 1915.', 'Dagobert Müller von Thomamühl, en 1915.'],
   ],
   [
     false,
-    ['Erdbeeren sind botanisch gesehen Beeren.', 'Botanically, strawberries are berries.', 'En botanique, les fraises sont des baies.', 'En botánica, las fresas son bayas.'],
-    ['Bananen dagegen schon.', 'Bananas are, though.', 'Les bananes, en revanche, oui.', 'Los plátanos, en cambio, sí.'],
+    ['Laut Bibel kamen genau drei Könige zur Krippe.', 'According to the Bible, exactly three kings came to the manger.', 'Selon la Bible, exactement trois rois sont venus à la crèche.', 'Según la Biblia, al pesebre llegaron exactamente tres reyes.'],
+    ['Es ist von Weisen die Rede, eine Zahl steht dort nicht.', 'It speaks of wise men and gives no number.', 'Elle parle de mages, sans donner de nombre.', 'Habla de magos y no dice cuántos eran.'],
   ],
   [
     true,
-    ['Bienen haben fünf Augen.', 'Bees have five eyes.', 'Les abeilles ont cinq yeux.', 'Las abejas tienen cinco ojos.'],
-    ['Zwei große und drei kleine auf der Stirn.', 'Two big ones and three small ones on the forehead.', 'Deux grands et trois petits sur le front.', 'Dos grandes y tres pequeños en la frente.'],
+    ['Das erste Krippenspiel mit echten Menschen und Tieren organisierte Franz von Assisi.', 'Francis of Assisi organised the first living nativity scene.', 'François d’Assise a organisé la première crèche vivante.', 'San Francisco de Asís organizó el primer belén viviente.'],
+    ['1223 im italienischen Greccio.', 'In 1223, in the Italian town of Greccio.', 'En 1223, à Greccio, en Italie.', 'En 1223, en Greccio (Italia).'],
   ],
   [
     true,
-    ['Florence Nightingale war nicht nur Krankenpflegerin, sondern auch Statistikerin.', 'Florence Nightingale was not only a nurse but also a statistician.', 'Florence Nightingale était infirmière, mais aussi statisticienne.', 'Florence Nightingale no solo fue enfermera, sino también estadística.'],
-    ['Sie machte eine besondere Form des Kreisdiagramms berühmt.', 'She made a special kind of pie chart famous.', 'Elle a rendu célèbre une forme particulière de diagramme circulaire.', 'Hizo famoso un tipo especial de gráfico circular.'],
+    ['Nur zwei der vier Evangelien erzählen von der Geburt Jesu.', 'Only two of the four Gospels tell of the birth of Jesus.', 'Seuls deux des quatre Évangiles racontent la naissance de Jésus.', 'Solo dos de los cuatro Evangelios cuentan el nacimiento de Jesús.'],
+    ['Matthäus und Lukas.', 'Matthew and Luke.', 'Matthieu et Luc.', 'Mateo y Lucas.'],
+  ],
+  [
+    true,
+    ['„C+M+B“ an der Haustür ist ein Segen und nicht nur Caspar, Melchior und Balthasar.', '“C+M+B” chalked on a door is a blessing, not just the names of the three kings.', '« C+M+B » écrit sur une porte est une bénédiction, pas seulement les noms des rois mages.', '«C+M+B» escrito en una puerta es una bendición, no solo los nombres de los Reyes Magos.'],
+    ['„Christus mansionem benedicat“: Christus segne dieses Haus.', '“Christus mansionem benedicat”: may Christ bless this house.', '« Christus mansionem benedicat » : que le Christ bénisse cette maison.', '«Christus mansionem benedicat»: Cristo bendiga esta casa.'],
   ],
   [
     false,
-    ['Ananas wachsen auf Bäumen.', 'Pineapples grow on trees.', 'Les ananas poussent sur des arbres.', 'Las piñas crecen en árboles.'],
-    ['Sie wachsen an einer Staude, knapp über dem Boden.', 'They grow on a low plant close to the ground.', 'Ils poussent sur une plante basse, près du sol.', 'Crecen en una planta baja, cerca del suelo.'],
+    ['Weihnachten ist das wichtigste Fest im Christentum.', 'Christmas is the most important festival in Christianity.', 'Noël est la fête la plus importante du christianisme.', 'La Navidad es la fiesta más importante del cristianismo.'],
+    ['Das ist Ostern.', 'That’s Easter.', 'C’est Pâques.', 'Es la Pascua.'],
+  ],
+  [
+    false,
+    ['Ein Blitz schlägt nie zweimal am selben Ort ein.', 'Lightning never strikes the same place twice.', 'La foudre ne frappe jamais deux fois au même endroit.', 'Un rayo nunca cae dos veces en el mismo sitio.'],
+    ['Hohe Gebäude trifft es jedes Jahr mehrfach.', 'Tall buildings get hit several times a year.', 'Les grands bâtiments sont touchés plusieurs fois par an.', 'A los edificios altos les caen varios al año.'],
   ],
   [
     false,
@@ -46,213 +56,13 @@ const AUSSAGEN: [isTrue: boolean, claim: Text, why: Text][] = [
   ],
   [
     false,
-    ['Der Turm des Freiburger Münsters ist höher als der Kölner Dom.', 'The tower of Freiburg Minster is taller than Cologne Cathedral.', 'La tour de la cathédrale de Fribourg-en-Brisgau est plus haute que la cathédrale de Cologne.', 'La torre de la catedral de Friburgo es más alta que la catedral de Colonia.'],
-    ['116 Meter gegen 157 Meter.', '116 metres against 157 metres.', '116 mètres contre 157 mètres.', '116 metros frente a 157 metros.'],
-  ],
-  [
-    false,
-    ['Der niedrigste Wert auf der Glasgow-Koma-Skala ist 0.', 'The lowest score on the Glasgow Coma Scale is 0.', 'Le score le plus bas de l’échelle de Glasgow est 0.', 'La puntuación más baja de la escala de Glasgow es 0.'],
-    ['Sie geht von 3 bis 15.', 'It runs from 3 to 15.', 'Elle va de 3 à 15.', 'Va de 3 a 15.'],
-  ],
-  [
-    false,
-    ['Schweine kühlen sich ab, indem sie schwitzen.', 'Pigs cool down by sweating.', 'Les cochons se rafraîchissent en transpirant.', 'Los cerdos se refrescan sudando.'],
-    ['Sie schwitzen kaum, deshalb suhlen sie sich im Schlamm.', 'They barely sweat, which is why they wallow in mud.', 'Ils ne transpirent presque pas, d’où les bains de boue.', 'Apenas sudan, por eso se revuelcan en el barro.'],
-  ],
-  [
-    true,
-    ['Die längste Vene des Körpers verläuft im Bein.', 'The longest vein in the body runs through the leg.', 'La plus longue veine du corps se trouve dans la jambe.', 'La vena más larga del cuerpo está en la pierna.'],
-    ['Es ist die große Rosenvene.', 'It’s the great saphenous vein.', 'C’est la grande veine saphène.', 'Es la vena safena mayor.'],
-  ],
-  [
-    false,
-    ['Ein Blitz schlägt nie zweimal am selben Ort ein.', 'Lightning never strikes the same place twice.', 'La foudre ne frappe jamais deux fois au même endroit.', 'Un rayo nunca cae dos veces en el mismo sitio.'],
-    ['Hohe Gebäude trifft es jedes Jahr mehrfach.', 'Tall buildings get hit several times a year.', 'Les grands bâtiments sont touchés plusieurs fois par an.', 'A los edificios altos les caen varios al año.'],
-  ],
-  [
-    true,
-    ['Erdnüsse reifen unter der Erde.', 'Peanuts ripen underground.', 'Les cacahuètes mûrissent sous terre.', 'Los cacahuetes maduran bajo tierra.'],
-    ['Nach der Blüte wächst der Stiel in den Boden.', 'After flowering, the stalk grows down into the soil.', 'Après la floraison, la tige s’enfonce dans le sol.', 'Tras la floración, el tallo se mete en la tierra.'],
-  ],
-  [
-    true,
-    ['In Island gibt es keine öffentliche Eisenbahn.', 'Iceland has no public railway.', 'Il n’y a pas de chemin de fer public en Islande.', 'En Islandia no hay ferrocarril público.'],
-    ['Man fährt Auto, Bus oder fliegt.', 'People drive, take the bus or fly.', 'On prend la voiture, le bus ou l’avion.', 'Se viaja en coche, en autobús o en avión.'],
-  ],
-  [
-    true,
-    ['In Zürich wird jedes Frühjahr eine Figur voller Knallkörper verbrannt.', 'Every spring, Zurich burns a figure stuffed with firecrackers.', 'Chaque printemps, Zurich brûle un bonhomme rempli de pétards.', 'Cada primavera, en Zúrich queman un muñeco lleno de petardos.'],
-    ['Der Böögg steht für den Winter.', 'The Böögg stands for winter.', 'Le Böögg représente l’hiver.', 'El Böögg representa el invierno.'],
-  ],
-  [
-    false,
-    ['„Spätzle“ heißt wörtlich „kleiner Schatz“.', '“Spätzle” literally means “little treasure”.', '« Spätzle » veut dire mot à mot « petit trésor ».', '«Spätzle» significa literalmente «tesorito».'],
-    ['Es heißt „kleiner Spatz“.', 'It means “little sparrow”.', 'Cela veut dire « petit moineau ».', 'Significa «gorrioncito».'],
-  ],
-  [
-    true,
-    ['Wombats machen würfelförmige Haufen.', 'Wombats produce cube-shaped poo.', 'Les wombats font des crottes en forme de cube.', 'Los wombats hacen cacas en forma de cubo.'],
-    ['So rollen sie nicht weg.', 'That way it doesn’t roll away.', 'Comme ça, elles ne roulent pas.', 'Así no ruedan.'],
-  ],
-  [
-    false,
-    ['Männer bekommen häufiger Krampfadern als Frauen.', 'Men get varicose veins more often than women.', 'Les hommes ont plus souvent des varices que les femmes.', 'Los hombres tienen varices con más frecuencia que las mujeres.'],
-    ['Frauen trifft es etwa doppelt so oft.', 'Women get them about twice as often.', 'Les femmes en ont environ deux fois plus souvent.', 'Las mujeres las tienen más o menos el doble.'],
-  ],
-  [
-    true,
-    ['Toulouse heißt wegen seiner Ziegel „die rosarote Stadt“.', 'Toulouse is called “the pink city” because of its bricks.', 'Toulouse est appelée « la ville rose » à cause de ses briques.', 'A Toulouse la llaman «la ciudad rosa» por sus ladrillos.'],
-    ['Auf Französisch „la ville rose“.', 'In French, “la ville rose”.', 'La brique de terre cuite y est le matériau traditionnel.', 'En francés, «la ville rose».'],
-  ],
-  [
-    true,
-    ['Kölnisch Wasser hat ein Italiener erfunden.', 'Eau de Cologne was invented by an Italian.', 'L’eau de Cologne a été inventée par un Italien.', 'El agua de Colonia la inventó un italiano.'],
-    ['Johann Maria Farina, 1709 in Köln.', 'Giovanni Maria Farina, in Cologne in 1709.', 'Jean Marie Farina, à Cologne en 1709.', 'Juan María Farina, en Colonia en 1709.'],
-  ],
-  [
-    true,
-    ['Oktopusse haben drei Herzen.', 'Octopuses have three hearts.', 'Les pieuvres ont trois cœurs.', 'Los pulpos tienen tres corazones.'],
-    ['Zwei für die Kiemen, eins für den Rest.', 'Two for the gills, one for the rest.', 'Deux pour les branchies, un pour le reste.', 'Dos para las branquias, uno para el resto.'],
-  ],
-  [
-    false,
-    ['Bei gesunden Menschen liegt die Sauerstoffsättigung bei etwa 80 Prozent.', 'In healthy people, oxygen saturation is around 80 percent.', 'Chez une personne en bonne santé, la saturation en oxygène est d’environ 80 pour cent.', 'En personas sanas, la saturación de oxígeno ronda el 80 por ciento.'],
-    ['Normal sind 95 bis 99 Prozent.', '95 to 99 percent is normal.', 'La normale se situe entre 95 et 99 pour cent.', 'Lo normal es entre el 95 y el 99 por ciento.'],
-  ],
-  [
-    true,
-    ['Kompressionsstrümpfe drücken am Knöchel am stärksten.', 'Compression stockings are tightest at the ankle.', 'Les bas de contention serrent le plus à la cheville.', 'Las medias de compresión aprietan más en el tobillo.'],
-    ['Nach oben hin lässt der Druck nach.', 'The pressure eases further up.', 'La pression diminue vers le haut.', 'La presión disminuye hacia arriba.'],
-  ],
-  [
-    true,
-    ['Das Kloster Wald im Landkreis Sigmaringen gründete ein Ritter für seine Schwestern.', 'Wald Abbey near Sigmaringen was founded by a knight for his sisters.', 'L’abbaye de Wald, près de Sigmaringen, a été fondée par un chevalier pour ses sœurs.', 'La abadía de Wald, cerca de Sigmaringen, la fundó un caballero para sus hermanas.'],
-    ['Burkard von Weckenstein, im Jahr 1212.', 'Burkard von Weckenstein, in 1212.', 'Burkard von Weckenstein, en 1212.', 'Burkard von Weckenstein, en 1212.'],
-  ],
-  [
-    true,
-    ['„Jingle Bells“ war eins der ersten Lieder, die im Weltall gespielt wurden.', '“Jingle Bells” was one of the first songs played in space.', '« Jingle Bells » est l’une des premières chansons jouées dans l’espace.', '«Jingle Bells» fue una de las primeras canciones tocadas en el espacio.'],
-    ['1965 auf Mundharmonika und Glöckchen in Gemini 6.', 'In 1965 on harmonica and bells aboard Gemini 6.', 'En 1965, à l’harmonica et aux grelots, dans Gemini 6.', 'En 1965, con armónica y cascabeles, en la Gemini 6.'],
-  ],
-  [
-    true,
-    ['Der Kölner Dom wurde erst nach über 600 Jahren fertig.', 'It took more than 600 years to finish Cologne Cathedral.', 'Il a fallu plus de 600 ans pour achever la cathédrale de Cologne.', 'Se tardó más de 600 años en terminar la catedral de Colonia.'],
-    ['Baubeginn 1248, fertig 1880.', 'Started in 1248, finished in 1880.', 'Début en 1248, fin en 1880.', 'Empezada en 1248, terminada en 1880.'],
+    ['Kölsch wird traditionell im Halbliterglas serviert.', 'Kölsch beer is traditionally served in half-litre glasses.', 'La bière Kölsch se sert traditionnellement dans des verres d’un demi-litre.', 'La cerveza Kölsch se sirve tradicionalmente en vasos de medio litro.'],
+    ['Das schlanke Glas fasst nur 0,2 Liter.', 'The slim glass holds just 0.2 litres.', 'Le verre fin ne contient que 0,2 litre.', 'El vaso estrecho solo tiene 0,2 litros.'],
   ],
   [
     true,
     ['Der Eiffelturm ist im Sommer höher als im Winter.', 'The Eiffel Tower is taller in summer than in winter.', 'La tour Eiffel est plus haute en été qu’en hiver.', 'La Torre Eiffel es más alta en verano que en invierno.'],
     ['Das Metall dehnt sich bei Wärme aus.', 'The metal expands in the heat.', 'Le métal se dilate à la chaleur.', 'El metal se dilata con el calor.'],
-  ],
-  [
-    false,
-    ['Fledermäuse sind blind.', 'Bats are blind.', 'Les chauves-souris sont aveugles.', 'Los murciélagos son ciegos.'],
-    ['Alle Arten können sehen.', 'All species can see.', 'Toutes les espèces voient.', 'Todas las especies ven.'],
-  ],
-  [
-    false,
-    ['Den roten Mantel des Weihnachtsmanns hat Coca-Cola erfunden.', 'Coca-Cola invented Santa’s red suit.', 'Coca-Cola a inventé le manteau rouge du Père Noël.', 'Coca-Cola inventó el traje rojo de Papá Noel.'],
-    ['Er trug schon vorher Rot, Coca-Cola machte es nur bekannter.', 'He wore red before that, Coca-Cola just made it more famous.', 'Il portait déjà du rouge avant, Coca-Cola l’a seulement popularisé.', 'Ya vestía de rojo antes; Coca-Cola solo lo popularizó.'],
-  ],
-  [
-    true,
-    ['Auf Schwäbisch heißt Marmelade „Gsälz“.', 'In the Swabian dialect, jam is called “Gsälz”.', 'En souabe, la confiture s’appelle « Gsälz ».', 'En suabo, la mermelada se llama «Gsälz».'],
-    ['Erdbeermarmelade ist „Bräschdlengsgsälz“.', 'Strawberry jam is “Bräschdlengsgsälz”.', 'La confiture de fraises, c’est « Bräschdlengsgsälz ».', 'La de fresa es «Bräschdlengsgsälz».'],
-  ],
-  [
-    false,
-    ['Die Concorde startete in Paris zu ihrem ersten Flug.', 'Concorde took off on its first flight from Paris.', 'Le Concorde a décollé de Paris pour son premier vol.', 'El Concorde despegó de París en su primer vuelo.'],
-    ['Es war in Toulouse, am 2. März 1969.', 'It was Toulouse, on 2 March 1969.', 'C’était à Toulouse, le 2 mars 1969.', 'Fue en Toulouse, el 2 de marzo de 1969.'],
-  ],
-  [
-    false,
-    ['Vogel Strauß steckt bei Gefahr den Kopf in den Sand.', 'Ostriches bury their heads in the sand when in danger.', 'En cas de danger, l’autruche met la tête dans le sable.', 'El avestruz esconde la cabeza en la arena ante el peligro.'],
-    ['Er legt sich flach hin oder rennt weg.', 'They lie down flat or run away.', 'Elle se couche à plat ou s’enfuit.', 'Se tumba en el suelo o huye.'],
-  ],
-  [
-    false,
-    ['Menschen nutzen nur zehn Prozent ihres Gehirns.', 'Humans only use ten percent of their brain.', 'L’être humain n’utilise que dix pour cent de son cerveau.', 'Solo usamos el diez por ciento del cerebro.'],
-    ['Wir nutzen praktisch alles.', 'We use virtually all of it.', 'On utilise presque tout.', 'Lo usamos prácticamente todo.'],
-  ],
-  [
-    true,
-    ['Der Takt von „Stayin’ Alive“ passt zur Herzdruckmassage.', 'The beat of “Stayin’ Alive” is right for chest compressions.', 'Le rythme de « Stayin’ Alive » convient au massage cardiaque.', 'El ritmo de «Stayin’ Alive» sirve para el masaje cardíaco.'],
-    ['Empfohlen sind 100 bis 120 Mal Drücken pro Minute.', '100 to 120 compressions a minute are recommended.', 'On recommande 100 à 120 compressions par minute.', 'Se recomiendan de 100 a 120 compresiones por minuto.'],
-  ],
-  [
-    false,
-    ['Das Blut in den Venen ist blau.', 'The blood in your veins is blue.', 'Le sang dans les veines est bleu.', 'La sangre de las venas es azul.'],
-    ['Es ist dunkelrot, nur durch die Haut wirkt es blau.', 'It’s dark red and only looks blue through the skin.', 'Il est rouge foncé et ne paraît bleu qu’à travers la peau.', 'Es rojo oscuro y solo parece azul a través de la piel.'],
-  ],
-  [
-    true,
-    ['Wer in Freiburg ins Bächle tritt, muss der Sage nach jemanden aus Freiburg heiraten.', 'Legend says that if you step into one of Freiburg’s little street streams, you’ll marry someone from Freiburg.', 'Selon la légende, qui met le pied dans un petit canal de Fribourg-en-Brisgau épousera quelqu’un de la ville.', 'Según la leyenda, quien pisa un canalillo de Friburgo se casará con alguien de la ciudad.'],
-    ['Also gut aufpassen, wo ihr hintretet.', 'So watch your step.', 'Alors, regardez où vous marchez.', 'Así que cuidado con dónde pisáis.'],
-  ],
-  [
-    true,
-    ['Das größte Turmzifferblatt Europas hängt in Zürich.', 'Europe’s largest church clock face is in Zurich.', 'Le plus grand cadran de clocher d’Europe se trouve à Zurich.', 'La esfera de reloj de torre más grande de Europa está en Zúrich.'],
-    ['An der Kirche St. Peter, mit 8,64 Metern Durchmesser.', 'On St Peter’s church, 8.64 metres across.', 'Sur l’église Saint-Pierre, avec 8,64 mètres de diamètre.', 'En la iglesia de San Pedro, con 8,64 metros de diámetro.'],
-  ],
-  [
-    true,
-    ['Haie gab es schon vor den ersten Bäumen.', 'Sharks existed before the first trees.', 'Les requins existaient avant les premiers arbres.', 'Los tiburones existían antes que los primeros árboles.'],
-    ['Ihre Vorfahren sind über 400 Millionen Jahre alt.', 'Their ancestors go back more than 400 million years.', 'Leurs ancêtres ont plus de 400 millions d’années.', 'Sus antepasados tienen más de 400 millones de años.'],
-  ],
-  [
-    false,
-    ['Die Gemeinde Wald im Landkreis Sigmaringen liegt über 1000 Meter hoch.', 'The village of Wald near Sigmaringen lies more than 1,000 metres above sea level.', 'La commune de Wald, près de Sigmaringen, se trouve à plus de 1 000 mètres d’altitude.', 'El municipio de Wald, cerca de Sigmaringen, está a más de 1000 metros de altitud.'],
-    ['Es sind 657 Meter.', 'It’s 657 metres.', 'C’est 657 mètres.', 'Son 657 metros.'],
-  ],
-  [
-    true,
-    ['Kleopatra lebte näher an der Mondlandung als am Bau der Cheops-Pyramide.', 'Cleopatra lived closer to the Moon landing than to the building of the Great Pyramid.', 'Cléopâtre a vécu plus près des premiers pas sur la Lune que de la construction de la pyramide de Khéops.', 'Cleopatra vivió más cerca de la llegada a la Luna que de la construcción de la Gran Pirámide.'],
-    ['Die Pyramide war zu ihrer Zeit schon rund 2500 Jahre alt.', 'The pyramid was already about 2,500 years old in her day.', 'À son époque, la pyramide avait déjà environ 2 500 ans.', 'En su época, la pirámide ya tenía unos 2500 años.'],
-  ],
-  [
-    true,
-    ['Karotten waren früher oft lila.', 'Carrots often used to be purple.', 'Autrefois, les carottes étaient souvent violettes.', 'Antes, las zanahorias solían ser moradas.'],
-    ['Im 10. Jahrhundert waren sie in Europa und Asien violett.', 'In the 10th century they were purple in Europe and Asia.', 'Au Xe siècle, elles étaient violettes en Europe et en Asie.', 'En el siglo X eran moradas en Europa y Asia.'],
-  ],
-  [
-    false,
-    ['Goldfische haben ein Gedächtnis von nur drei Sekunden.', 'Goldfish have a memory of only three seconds.', 'Les poissons rouges n’ont que trois secondes de mémoire.', 'Los peces de colores solo tienen tres segundos de memoria.'],
-    ['Sie erinnern sich über Monate.', 'They remember things for months.', 'Ils se souviennent pendant des mois.', 'Recuerdan cosas durante meses.'],
-  ],
-  [
-    true,
-    ['Weltweit wird mehr Zuckerrohr geerntet als Weizen und Reis zusammen.', 'The world harvests more sugar cane than wheat and rice combined.', 'On récolte dans le monde plus de canne à sucre que de blé et de riz réunis.', 'En el mundo se cosecha más caña de azúcar que trigo y arroz juntos.'],
-    ['2024 waren es 1,9 Milliarden Tonnen.', 'In 2024 it was 1.9 billion tonnes.', 'En 2024, c’était 1,9 milliard de tonnes.', 'En 2024 fueron 1900 millones de toneladas.'],
-  ],
-  [
-    false,
-    ['Die Sahara ist die größte Wüste der Erde.', 'The Sahara is the largest desert on Earth.', 'Le Sahara est le plus grand désert du monde.', 'El Sáhara es el desierto más grande del mundo.'],
-    ['Die Antarktis ist größer, auch sie gilt als Wüste.', 'Antarctica is bigger, and it counts as a desert too.', 'L’Antarctique est plus grand, et c’est aussi un désert.', 'La Antártida es mayor y también cuenta como desierto.'],
-  ],
-  [
-    false,
-    ['„Grombira“ sind auf Schwäbisch Birnen.', 'In Swabian, “Grombira” are pears.', 'En souabe, les « Grombira » sont des poires.', 'En suabo, las «Grombira» son peras.'],
-    ['Es sind Kartoffeln, wörtlich Grundbirnen.', 'They are potatoes, literally “ground pears”.', 'Ce sont des pommes de terre, mot à mot « poires de terre ».', 'Son patatas, literalmente «peras de tierra».'],
-  ],
-  [
-    false,
-    ['Zürich ist die Hauptstadt der Schweiz.', 'Zurich is the capital of Switzerland.', 'Zurich est la capitale de la Suisse.', 'Zúrich es la capital de Suiza.'],
-    ['Regiert wird in Bern, Zürich ist nur die größte Stadt.', 'The government sits in Bern, Zurich is just the largest city.', 'Le gouvernement siège à Berne, Zurich est seulement la plus grande ville.', 'El Gobierno está en Berna; Zúrich solo es la ciudad más grande.'],
-  ],
-  [
-    false,
-    ['Kölsch wird traditionell im Halbliterglas serviert.', 'Kölsch beer is traditionally served in half-litre glasses.', 'La bière Kölsch se sert traditionnellement dans des verres d’un demi-litre.', 'La cerveza Kölsch se sirve tradicionalmente en vasos de medio litro.'],
-    ['Das schlanke Glas fasst nur 0,2 Liter.', 'The slim glass holds just 0.2 litres.', 'Le verre fin ne contient que 0,2 litre.', 'El vaso estrecho solo tiene 0,2 litros.'],
-  ],
-  [
-    false,
-    ['Braune Eier sind gesünder als weiße.', 'Brown eggs are healthier than white ones.', 'Les œufs bruns sont meilleurs pour la santé que les blancs.', 'Los huevos morenos son más sanos que los blancos.'],
-    ['Die Schalenfarbe macht beim Nährwert keinen Unterschied.', 'Shell colour makes no difference to nutrition.', 'La couleur de la coquille ne change rien à la valeur nutritive.', 'El color de la cáscara no cambia el valor nutritivo.'],
-  ],
-  [
-    true,
-    ['An den Ohrläppchen eines Huhns erkennt man oft, welche Farbe seine Eier haben.', 'A hen’s earlobes often tell you the colour of its eggs.', 'Les lobes d’oreille d’une poule révèlent souvent la couleur de ses œufs.', 'Los lóbulos de una gallina suelen indicar el color de sus huevos.'],
-    ['Rot heißt meist braune Eier, weiß meist weiße.', 'Red usually means brown eggs, white usually white ones.', 'Rouges : souvent des œufs bruns. Blancs : souvent des œufs blancs.', 'Rojos: casi siempre huevos morenos. Blancos: casi siempre blancos.'],
   ],
   [
     true,
@@ -261,18 +71,48 @@ const AUSSAGEN: [isTrue: boolean, claim: Text, why: Text][] = [
   ],
   [
     false,
-    ['Kartoffeln stammen ursprünglich aus Irland.', 'Potatoes originally come from Ireland.', 'Les pommes de terre viennent à l’origine d’Irlande.', 'Las patatas son originarias de Irlanda.'],
-    ['Sie kommen aus Südamerika, aus der Gegend um Peru.', 'They come from South America, from around Peru.', 'Elles viennent d’Amérique du Sud, de la région du Pérou.', 'Vienen de Sudamérica, de la zona de Perú.'],
-  ],
-  [
-    false,
-    ['Honig verdirbt nach einem Jahr.', 'Honey goes bad after a year.', 'Le miel se périme au bout d’un an.', 'La miel se estropea al cabo de un año.'],
-    ['Richtig gelagert hält er praktisch ewig.', 'Stored properly, it keeps practically forever.', 'Bien conservé, il se garde presque indéfiniment.', 'Bien guardada, dura prácticamente para siempre.'],
+    ['Vogel Strauß steckt bei Gefahr den Kopf in den Sand.', 'Ostriches bury their heads in the sand when in danger.', 'En cas de danger, l’autruche met la tête dans le sable.', 'El avestruz esconde la cabeza en la arena ante el peligro.'],
+    ['Er legt sich flach hin oder rennt weg.', 'They lie down flat or run away.', 'Elle se couche à plat ou s’enfuit.', 'Se tumba en el suelo o huye.'],
   ],
   [
     true,
-    ['Der größte Teil unseres Blutes steckt in den Venen.', 'Most of our blood is in the veins.', 'La plus grande partie de notre sang se trouve dans les veines.', 'La mayor parte de nuestra sangre está en las venas.'],
-    ['Es sind fast 70 Prozent.', 'It’s almost 70 percent.', 'C’est presque 70 pour cent.', 'Es casi el 70 por ciento.'],
+    ['Im Kölner Dom sollen die Gebeine der Heiligen Drei Könige liegen.', 'The bones of the three kings are said to lie in Cologne Cathedral.', 'Les ossements des Rois mages se trouveraient dans la cathédrale de Cologne.', 'Se dice que los restos de los Reyes Magos están en la catedral de Colonia.'],
+    ['Sie kamen 1164 aus Mailand nach Köln.', 'They came to Cologne from Milan in 1164.', 'Ils sont arrivés de Milan en 1164.', 'Llegaron de Milán en 1164.'],
+  ],
+  [
+    false,
+    ['Goldfische haben ein Gedächtnis von nur drei Sekunden.', 'Goldfish have a memory of only three seconds.', 'Les poissons rouges n’ont que trois secondes de mémoire.', 'Los peces de colores solo tienen tres segundos de memoria.'],
+    ['Sie erinnern sich über Monate.', 'They remember things for months.', 'Ils se souviennent pendant des mois.', 'Recuerdan cosas durante meses.'],
+  ],
+  [
+    true,
+    ['„Jingle Bells“ war eins der ersten Lieder, die im Weltall gespielt wurden.', '“Jingle Bells” was one of the first songs played in space.', '« Jingle Bells » est l’une des premières chansons jouées dans l’espace.', '«Jingle Bells» fue una de las primeras canciones tocadas en el espacio.'],
+    ['1965 auf Mundharmonika und Glöckchen in Gemini 6.', 'In 1965 on harmonica and bells aboard Gemini 6.', 'En 1965, à l’harmonica et aux grelots, dans Gemini 6.', 'En 1965, con armónica y cascabeles, en la Gemini 6.'],
+  ],
+  [
+    true,
+    ['„Bethlehem“ heißt übersetzt „Haus des Brotes“.', '“Bethlehem” means “house of bread”.', '« Bethléem » signifie « maison du pain ».', '«Belén» significa «casa del pan».'],
+    ['So lautet der Name auf Hebräisch.', 'That’s the name in Hebrew.', 'C’est le sens du nom en hébreu.', 'Es lo que significa el nombre en hebreo.'],
+  ],
+  [
+    true,
+    ['Mit Luftkissenfähren konnte man sein Auto über den Ärmelkanal mitnehmen.', 'Hovercraft ferries used to carry cars across the English Channel.', 'Des aéroglisseurs transportaient des voitures à travers la Manche.', 'Los aerodeslizadores llevaban coches a través del canal de la Mancha.'],
+    ['Auf die größten passten bis zu 60 Autos.', 'The largest ones held up to 60 cars.', 'Les plus grands embarquaient jusqu’à 60 voitures.', 'En los más grandes cabían hasta 60 coches.'],
+  ],
+  [
+    true,
+    ['Karotten waren früher oft lila.', 'Carrots often used to be purple.', 'Autrefois, les carottes étaient souvent violettes.', 'Antes, las zanahorias solían ser moradas.'],
+    ['Im 10. Jahrhundert waren sie in Europa und Asien violett.', 'In the 10th century they were purple in Europe and Asia.', 'Au Xe siècle, elles étaient violettes en Europe et en Asie.', 'En el siglo X eran moradas en Europa y Asia.'],
+  ],
+  [
+    false,
+    ['„Spätzle“ heißt wörtlich „kleiner Schatz“.', '“Spätzle” literally means “little treasure”.', '« Spätzle » veut dire mot à mot « petit trésor ».', '«Spätzle» significa literalmente «tesorito».'],
+    ['Es heißt „kleiner Spatz“.', 'It means “little sparrow”.', 'Cela veut dire « petit moineau ».', 'Significa «gorrioncito».'],
+  ],
+  [
+    false,
+    ['Die Concorde startete in Paris zu ihrem ersten Flug.', 'Concorde took off on its first flight from Paris.', 'Le Concorde a décollé de Paris pour son premier vol.', 'El Concorde despegó de París en su primer vuelo.'],
+    ['Es war in Toulouse, am 2. März 1969.', 'It was Toulouse, on 2 March 1969.', 'C’était à Toulouse, le 2 mars 1969.', 'Fue en Toulouse, el 2 de marzo de 1969.'],
   ],
   [
     false,
@@ -281,8 +121,48 @@ const AUSSAGEN: [isTrue: boolean, claim: Text, why: Text][] = [
   ],
   [
     true,
-    ['Rentier Rudolph wurde für die Werbung eines Kaufhauses erfunden.', 'Rudolph the reindeer was invented to promote a department store.', 'Le renne Rudolph a été inventé pour la publicité d’un grand magasin.', 'El reno Rudolph se inventó para la publicidad de unos grandes almacenes.'],
-    ['1939 für Montgomery Ward in den USA.', 'In 1939 for Montgomery Ward in the USA.', 'En 1939 pour Montgomery Ward, aux États-Unis.', 'En 1939 para Montgomery Ward, en EE. UU.'],
+    ['Kölnisch Wasser hat ein Italiener erfunden.', 'Eau de Cologne was invented by an Italian.', 'L’eau de Cologne a été inventée par un Italien.', 'El agua de Colonia la inventó un italiano.'],
+    ['Johann Maria Farina, 1709 in Köln.', 'Giovanni Maria Farina, in Cologne in 1709.', 'Jean Marie Farina, à Cologne en 1709.', 'Juan María Farina, en Colonia en 1709.'],
+  ],
+  [
+    false,
+    ['Kartoffeln stammen ursprünglich aus Irland.', 'Potatoes originally come from Ireland.', 'Les pommes de terre viennent à l’origine d’Irlande.', 'Las patatas son originarias de Irlanda.'],
+    ['Sie kommen aus Südamerika, aus der Gegend um Peru.', 'They come from South America, from around Peru.', 'Elles viennent d’Amérique du Sud, de la région du Pérou.', 'Vienen de Sudamérica, de la zona de Perú.'],
+  ],
+  [
+    false,
+    ['Erdbeeren sind botanisch gesehen Beeren.', 'Botanically, strawberries are berries.', 'En botanique, les fraises sont des baies.', 'En botánica, las fresas son bayas.'],
+    ['Bananen dagegen schon.', 'Bananas are, though.', 'Les bananes, en revanche, oui.', 'Los plátanos, en cambio, sí.'],
+  ],
+  [
+    true,
+    ['Wombats machen würfelförmige Haufen.', 'Wombats produce cube-shaped poo.', 'Les wombats font des crottes en forme de cube.', 'Los wombats hacen cacas en forma de cubo.'],
+    ['So rollen sie nicht weg.', 'That way it doesn’t roll away.', 'Comme ça, elles ne roulent pas.', 'Así no ruedan.'],
+  ],
+  [
+    false,
+    ['Die Gemeinde Wald im Landkreis Sigmaringen liegt über 1000 Meter hoch.', 'The village of Wald near Sigmaringen lies more than 1,000 metres above sea level.', 'La commune de Wald, près de Sigmaringen, se trouve à plus de 1 000 mètres d’altitude.', 'El municipio de Wald, cerca de Sigmaringen, está a más de 1000 metros de altitud.'],
+    ['Es sind 657 Meter.', 'It’s 657 metres.', 'C’est 657 mètres.', 'Son 657 metros.'],
+  ],
+  [
+    false,
+    ['Männer bekommen häufiger Krampfadern als Frauen.', 'Men get varicose veins more often than women.', 'Les hommes ont plus souvent des varices que les femmes.', 'Los hombres tienen varices con más frecuencia que las mujeres.'],
+    ['Frauen trifft es etwa doppelt so oft.', 'Women get them about twice as often.', 'Les femmes en ont environ deux fois plus souvent.', 'Las mujeres las tienen más o menos el doble.'],
+  ],
+  [
+    false,
+    ['Josef war laut Bibel Fischer.', 'According to the Bible, Joseph was a fisherman.', 'Selon la Bible, Joseph était pêcheur.', 'Según la Biblia, José era pescador.'],
+    ['Er war Zimmermann.', 'He was a carpenter.', 'Il était charpentier.', 'Era carpintero.'],
+  ],
+  [
+    false,
+    ['Honig verdirbt nach einem Jahr.', 'Honey goes bad after a year.', 'Le miel se périme au bout d’un an.', 'La miel se estropea al cabo de un año.'],
+    ['Richtig gelagert hält er praktisch ewig.', 'Stored properly, it keeps practically forever.', 'Bien conservé, il se garde presque indéfiniment.', 'Bien guardada, dura prácticamente para siempre.'],
+  ],
+  [
+    true,
+    ['Kompressionsstrümpfe drücken am Knöchel am stärksten.', 'Compression stockings are tightest at the ankle.', 'Les bas de contention serrent le plus à la cheville.', 'Las medias de compresión aprietan más en el tobillo.'],
+    ['Nach oben hin lässt der Druck nach.', 'The pressure eases further up.', 'La pression diminue vers le haut.', 'La presión disminuye hacia arriba.'],
   ],
   [
     true,
@@ -291,8 +171,23 @@ const AUSSAGEN: [isTrue: boolean, claim: Text, why: Text][] = [
   ],
   [
     true,
-    ['Mit Luftkissenfähren konnte man sein Auto über den Ärmelkanal mitnehmen.', 'Hovercraft ferries used to carry cars across the English Channel.', 'Des aéroglisseurs transportaient des voitures à travers la Manche.', 'Los aerodeslizadores llevaban coches a través del canal de la Mancha.'],
-    ['Auf die größten passten bis zu 60 Autos.', 'The largest ones held up to 60 cars.', 'Les plus grands embarquaient jusqu’à 60 voitures.', 'En los más grandes cabían hasta 60 coches.'],
+    ['Oktopusse haben drei Herzen.', 'Octopuses have three hearts.', 'Les pieuvres ont trois cœurs.', 'Los pulpos tienen tres corazones.'],
+    ['Zwei für die Kiemen, eins für den Rest.', 'Two for the gills, one for the rest.', 'Deux pour les branchies, un pour le reste.', 'Dos para las branquias, uno para el resto.'],
+  ],
+  [
+    false,
+    ['Der niedrigste Wert auf der Glasgow-Koma-Skala ist 0.', 'The lowest score on the Glasgow Coma Scale is 0.', 'Le score le plus bas de l’échelle de Glasgow est 0.', 'La puntuación más baja de la escala de Glasgow es 0.'],
+    ['Sie geht von 3 bis 15.', 'It runs from 3 to 15.', 'Elle va de 3 à 15.', 'Va de 3 a 15.'],
+  ],
+  [
+    true,
+    ['Haie gab es schon vor den ersten Bäumen.', 'Sharks existed before the first trees.', 'Les requins existaient avant les premiers arbres.', 'Los tiburones existían antes que los primeros árboles.'],
+    ['Ihre Vorfahren sind über 400 Millionen Jahre alt.', 'Their ancestors go back more than 400 million years.', 'Leurs ancêtres ont plus de 400 millions d’années.', 'Sus antepasados tienen más de 400 millones de años.'],
+  ],
+  [
+    false,
+    ['Der Turm des Freiburger Münsters ist höher als der Kölner Dom.', 'The tower of Freiburg Minster is taller than Cologne Cathedral.', 'La tour de la cathédrale de Fribourg-en-Brisgau est plus haute que la cathédrale de Cologne.', 'La torre de la catedral de Friburgo es más alta que la catedral de Colonia.'],
+    ['116 Meter gegen 157 Meter.', '116 metres against 157 metres.', '116 mètres contre 157 mètres.', '116 metros frente a 157 metros.'],
   ],
   [
     false,
@@ -301,13 +196,193 @@ const AUSSAGEN: [isTrue: boolean, claim: Text, why: Text][] = [
   ],
   [
     false,
+    ['Fledermäuse sind blind.', 'Bats are blind.', 'Les chauves-souris sont aveugles.', 'Los murciélagos son ciegos.'],
+    ['Alle Arten können sehen.', 'All species can see.', 'Toutes les espèces voient.', 'Todas las especies ven.'],
+  ],
+  [
+    false,
+    ['Zürich ist die Hauptstadt der Schweiz.', 'Zurich is the capital of Switzerland.', 'Zurich est la capitale de la Suisse.', 'Zúrich es la capital de Suiza.'],
+    ['Regiert wird in Bern, Zürich ist nur die größte Stadt.', 'The government sits in Bern, Zurich is just the largest city.', 'Le gouvernement siège à Berne, Zurich est seulement la plus grande ville.', 'El Gobierno está en Berna; Zúrich solo es la ciudad más grande.'],
+  ],
+  [
+    true,
+    ['In Zürich wird jedes Frühjahr eine Figur voller Knallkörper verbrannt.', 'Every spring, Zurich burns a figure stuffed with firecrackers.', 'Chaque printemps, Zurich brûle un bonhomme rempli de pétards.', 'Cada primavera, en Zúrich queman un muñeco lleno de petardos.'],
+    ['Der Böögg steht für den Winter.', 'The Böögg stands for winter.', 'Le Böögg représente l’hiver.', 'El Böögg representa el invierno.'],
+  ],
+  [
+    true,
+    ['Viele orthodoxe Christen feiern Weihnachten am 7. Januar.', 'Many Orthodox Christians celebrate Christmas on 7 January.', 'Beaucoup de chrétiens orthodoxes fêtent Noël le 7 janvier.', 'Muchos cristianos ortodoxos celebran la Navidad el 7 de enero.'],
+    ['Sie richten sich nach dem julianischen Kalender.', 'They follow the Julian calendar.', 'Ils suivent le calendrier julien.', 'Siguen el calendario juliano.'],
+  ],
+  [
+    true,
+    ['Der größte Teil unseres Blutes steckt in den Venen.', 'Most of our blood is in the veins.', 'La plus grande partie de notre sang se trouve dans les veines.', 'La mayor parte de nuestra sangre está en las venas.'],
+    ['Es sind fast 70 Prozent.', 'It’s almost 70 percent.', 'C’est presque 70 pour cent.', 'Es casi el 70 por ciento.'],
+  ],
+  [
+    false,
+    ['Der heilige Nikolaus war Bischof in Finnland.', 'Saint Nicholas was a bishop in Finland.', 'Saint Nicolas était évêque en Finlande.', 'San Nicolás fue obispo en Finlandia.'],
+    ['Er war Bischof von Myra, in der heutigen Türkei.', 'He was bishop of Myra, in what is now Turkey.', 'Il était évêque de Myre, dans l’actuelle Turquie.', 'Fue obispo de Myra, en la actual Turquía.'],
+  ],
+  [
+    false,
+    ['Ananas wachsen auf Bäumen.', 'Pineapples grow on trees.', 'Les ananas poussent sur des arbres.', 'Las piñas crecen en árboles.'],
+    ['Sie wachsen an einer Staude, knapp über dem Boden.', 'They grow on a low plant close to the ground.', 'Ils poussent sur une plante basse, près du sol.', 'Crecen en una planta baja, cerca del suelo.'],
+  ],
+  [
+    true,
+    ['Der Kölner Dom wurde erst nach über 600 Jahren fertig.', 'It took more than 600 years to finish Cologne Cathedral.', 'Il a fallu plus de 600 ans pour achever la cathédrale de Cologne.', 'Se tardó más de 600 años en terminar la catedral de Colonia.'],
+    ['Baubeginn 1248, fertig 1880.', 'Started in 1248, finished in 1880.', 'Début en 1248, fin en 1880.', 'Empezada en 1248, terminada en 1880.'],
+  ],
+  [
+    true,
+    ['Den Adventskranz führte ein Pastor in Hamburg ein.', 'The Advent wreath was introduced by a pastor in Hamburg.', 'La couronne de l’Avent a été introduite par un pasteur à Hambourg.', 'La corona de Adviento la introdujo un pastor en Hamburgo.'],
+    ['Johann Hinrich Wichern, 1839.', 'Johann Hinrich Wichern, in 1839.', 'Johann Hinrich Wichern, en 1839.', 'Johann Hinrich Wichern, en 1839.'],
+  ],
+  [
+    true,
+    ['Rentier Rudolph wurde für die Werbung eines Kaufhauses erfunden.', 'Rudolph the reindeer was invented to promote a department store.', 'Le renne Rudolph a été inventé pour la publicité d’un grand magasin.', 'El reno Rudolph se inventó para la publicidad de unos grandes almacenes.'],
+    ['1939 für Montgomery Ward in den USA.', 'In 1939 for Montgomery Ward in the USA.', 'En 1939 pour Montgomery Ward, aux États-Unis.', 'En 1939 para Montgomery Ward, en EE. UU.'],
+  ],
+  [
+    false,
+    ['Die Sahara ist die größte Wüste der Erde.', 'The Sahara is the largest desert on Earth.', 'Le Sahara est le plus grand désert du monde.', 'El Sáhara es el desierto más grande del mundo.'],
+    ['Die Antarktis ist größer, auch sie gilt als Wüste.', 'Antarctica is bigger, and it counts as a desert too.', 'L’Antarctique est plus grand, et c’est aussi un désert.', 'La Antártida es mayor y también cuenta como desierto.'],
+  ],
+  [
+    false,
+    ['Menschen nutzen nur zehn Prozent ihres Gehirns.', 'Humans only use ten percent of their brain.', 'L’être humain n’utilise que dix pour cent de son cerveau.', 'Solo usamos el diez por ciento del cerebro.'],
+    ['Wir nutzen praktisch alles.', 'We use virtually all of it.', 'On utilise presque tout.', 'Lo usamos prácticamente todo.'],
+  ],
+  [
+    true,
+    ['Florence Nightingale war nicht nur Krankenpflegerin, sondern auch Statistikerin.', 'Florence Nightingale was not only a nurse but also a statistician.', 'Florence Nightingale était infirmière, mais aussi statisticienne.', 'Florence Nightingale no solo fue enfermera, sino también estadística.'],
+    ['Sie machte eine besondere Form des Kreisdiagramms berühmt.', 'She made a special kind of pie chart famous.', 'Elle a rendu célèbre une forme particulière de diagramme circulaire.', 'Hizo famoso un tipo especial de gráfico circular.'],
+  ],
+  [
+    true,
+    ['Erdnüsse reifen unter der Erde.', 'Peanuts ripen underground.', 'Les cacahuètes mûrissent sous terre.', 'Los cacahuetes maduran bajo tierra.'],
+    ['Nach der Blüte wächst der Stiel in den Boden.', 'After flowering, the stalk grows down into the soil.', 'Après la floraison, la tige s’enfonce dans le sol.', 'Tras la floración, el tallo se mete en la tierra.'],
+  ],
+  [
+    true,
+    ['Das größte Turmzifferblatt Europas hängt in Zürich.', 'Europe’s largest church clock face is in Zurich.', 'Le plus grand cadran de clocher d’Europe se trouve à Zurich.', 'La esfera de reloj de torre más grande de Europa está en Zúrich.'],
+    ['An der Kirche St. Peter, mit 8,64 Metern Durchmesser.', 'On St Peter’s church, 8.64 metres across.', 'Sur l’église Saint-Pierre, avec 8,64 mètres de diamètre.', 'En la iglesia de San Pedro, con 8,64 metros de diámetro.'],
+  ],
+  [
+    true,
+    ['Bienen haben fünf Augen.', 'Bees have five eyes.', 'Les abeilles ont cinq yeux.', 'Las abejas tienen cinco ojos.'],
+    ['Zwei große und drei kleine auf der Stirn.', 'Two big ones and three small ones on the forehead.', 'Deux grands et trois petits sur le front.', 'Dos grandes y tres pequeños en la frente.'],
+  ],
+  [
+    true,
+    ['In Island gibt es keine öffentliche Eisenbahn.', 'Iceland has no public railway.', 'Il n’y a pas de chemin de fer public en Islande.', 'En Islandia no hay ferrocarril público.'],
+    ['Man fährt Auto, Bus oder fliegt.', 'People drive, take the bus or fly.', 'On prend la voiture, le bus ou l’avion.', 'Se viaja en coche, en autobús o en avión.'],
+  ],
+  [
+    false,
+    ['Bei gesunden Menschen liegt die Sauerstoffsättigung bei etwa 80 Prozent.', 'In healthy people, oxygen saturation is around 80 percent.', 'Chez une personne en bonne santé, la saturation en oxygène est d’environ 80 pour cent.', 'En personas sanas, la saturación de oxígeno ronda el 80 por ciento.'],
+    ['Normal sind 95 bis 99 Prozent.', '95 to 99 percent is normal.', 'La normale se situe entre 95 et 99 pour cent.', 'Lo normal es entre el 95 y el 99 por ciento.'],
+  ],
+  [
+    true,
+    ['Die längste Vene des Körpers verläuft im Bein.', 'The longest vein in the body runs through the leg.', 'La plus longue veine du corps se trouve dans la jambe.', 'La vena más larga del cuerpo está en la pierna.'],
+    ['Es ist die große Rosenvene.', 'It’s the great saphenous vein.', 'C’est la grande veine saphène.', 'Es la vena safena mayor.'],
+  ],
+  [
+    true,
+    ['Das Kloster Wald im Landkreis Sigmaringen gründete ein Ritter für seine Schwestern.', 'Wald Abbey near Sigmaringen was founded by a knight for his sisters.', 'L’abbaye de Wald, près de Sigmaringen, a été fondée par un chevalier pour ses sœurs.', 'La abadía de Wald, cerca de Sigmaringen, la fundó un caballero para sus hermanas.'],
+    ['Burkard von Weckenstein, im Jahr 1212.', 'Burkard von Weckenstein, in 1212.', 'Burkard von Weckenstein, en 1212.', 'Burkard von Weckenstein, en 1212.'],
+  ],
+  [
+    false,
+    ['Den roten Mantel des Weihnachtsmanns hat Coca-Cola erfunden.', 'Coca-Cola invented Santa’s red suit.', 'Coca-Cola a inventé le manteau rouge du Père Noël.', 'Coca-Cola inventó el traje rojo de Papá Noel.'],
+    ['Er trug schon vorher Rot, Coca-Cola machte es nur bekannter.', 'He wore red before that, Coca-Cola just made it more famous.', 'Il portait déjà du rouge avant, Coca-Cola l’a seulement popularisé.', 'Ya vestía de rojo antes; Coca-Cola solo lo popularizó.'],
+  ],
+  [
+    false,
+    ['Schweine kühlen sich ab, indem sie schwitzen.', 'Pigs cool down by sweating.', 'Les cochons se rafraîchissent en transpirant.', 'Los cerdos se refrescan sudando.'],
+    ['Sie schwitzen kaum, deshalb suhlen sie sich im Schlamm.', 'They barely sweat, which is why they wallow in mud.', 'Ils ne transpirent presque pas, d’où les bains de boue.', 'Apenas sudan, por eso se revuelcan en el barro.'],
+  ],
+  [
+    true,
+    ['Kleopatra lebte näher an der Mondlandung als am Bau der Cheops-Pyramide.', 'Cleopatra lived closer to the Moon landing than to the building of the Great Pyramid.', 'Cléopâtre a vécu plus près des premiers pas sur la Lune que de la construction de la pyramide de Khéops.', 'Cleopatra vivió más cerca de la llegada a la Luna que de la construcción de la Gran Pirámide.'],
+    ['Die Pyramide war zu ihrer Zeit schon rund 2500 Jahre alt.', 'The pyramid was already about 2,500 years old in her day.', 'À son époque, la pyramide avait déjà environ 2 500 ans.', 'En su época, la pirámide ya tenía unos 2500 años.'],
+  ],
+  [
+    true,
+    ['Weltweit wird mehr Zuckerrohr geerntet als Weizen und Reis zusammen.', 'The world harvests more sugar cane than wheat and rice combined.', 'On récolte dans le monde plus de canne à sucre que de blé et de riz réunis.', 'En el mundo se cosecha más caña de azúcar que trigo y arroz juntos.'],
+    ['2024 waren es 1,9 Milliarden Tonnen.', 'In 2024 it was 1.9 billion tonnes.', 'En 2024, c’était 1,9 milliard de tonnes.', 'En 2024 fueron 1900 millones de toneladas.'],
+  ],
+  [
+    true,
+    ['Sagt ein Schwabe „Fuß“, meint er das ganze Bein.', 'When Swabians say “foot”, they mean the whole leg.', 'Quand un Souabe dit « pied », il parle de toute la jambe.', 'Cuando un suabo dice «pie», se refiere a toda la pierna.'],
+    ['Der „Fuaß“ reicht bis zur Hüfte.', 'The “Fuaß” goes all the way up to the hip.', 'Le « Fuaß » monte jusqu’à la hanche.', 'El «Fuaß» llega hasta la cadera.'],
+  ],
+  [
+    false,
+    ['„Advent“ bedeutet „Kerzenlicht“.', '“Advent” means “candlelight”.', '« Avent » signifie « lumière des bougies ».', '«Adviento» significa «luz de las velas».'],
+    ['Es heißt „Ankunft“, vom lateinischen „adventus“.', 'It means “arrival”, from the Latin “adventus”.', 'Cela veut dire « arrivée », du latin « adventus ».', 'Significa «llegada», del latín «adventus».'],
+  ],
+  [
+    true,
+    ['Auf Schwäbisch heißt Marmelade „Gsälz“.', 'In the Swabian dialect, jam is called “Gsälz”.', 'En souabe, la confiture s’appelle « Gsälz ».', 'En suabo, la mermelada se llama «Gsälz».'],
+    ['Erdbeermarmelade ist „Bräschdlengsgsälz“.', 'Strawberry jam is “Bräschdlengsgsälz”.', 'La confiture de fraises, c’est « Bräschdlengsgsälz ».', 'La de fresa es «Bräschdlengsgsälz».'],
+  ],
+  [
+    false,
     ['Luftkissenboote können nur auf dem Wasser fahren.', 'Hovercraft can only travel on water.', 'Les aéroglisseurs ne peuvent se déplacer que sur l’eau.', 'Los aerodeslizadores solo pueden ir por el agua.'],
     ['Sie fahren auch über Land, Schlamm und Eis.', 'They also cross land, mud and ice.', 'Ils passent aussi sur la terre, la boue et la glace.', 'También van por tierra, barro y hielo.'],
   ],
   [
     true,
-    ['Das erste Luftkissenboot baute ein Österreicher.', 'The first air cushion boat was built by an Austrian.', 'Le premier bateau à coussin d’air a été construit par un Autrichien.', 'El primer barco con colchón de aire lo construyó un austriaco.'],
-    ['Dagobert Müller von Thomamühl, 1915.', 'Dagobert Müller von Thomamühl, in 1915.', 'Dagobert Müller von Thomamühl, en 1915.', 'Dagobert Müller von Thomamühl, en 1915.'],
+    ['Wer in Freiburg ins Bächle tritt, muss der Sage nach jemanden aus Freiburg heiraten.', 'Legend says that if you step into one of Freiburg’s little street streams, you’ll marry someone from Freiburg.', 'Selon la légende, qui met le pied dans un petit canal de Fribourg-en-Brisgau épousera quelqu’un de la ville.', 'Según la leyenda, quien pisa un canalillo de Friburgo se casará con alguien de la ciudad.'],
+    ['Also gut aufpassen, wo ihr hintretet.', 'So watch your step.', 'Alors, regardez où vous marchez.', 'Así que cuidado con dónde pisáis.'],
+  ],
+  [
+    false,
+    ['In der Bibel stehen Ochs und Esel an der Krippe.', 'In the Bible, an ox and a donkey stand by the manger.', 'Dans la Bible, un bœuf et un âne se tiennent près de la crèche.', 'En la Biblia, un buey y una mula están junto al pesebre.'],
+    ['In der Weihnachtsgeschichte kommen sie nicht vor, sie kamen später dazu.', 'They aren’t in the Christmas story, they were added later.', 'Ils ne figurent pas dans le récit de Noël, ils ont été ajoutés plus tard.', 'No aparecen en el relato de la Navidad; se añadieron después.'],
+  ],
+  [
+    false,
+    ['Braune Eier sind gesünder als weiße.', 'Brown eggs are healthier than white ones.', 'Les œufs bruns sont meilleurs pour la santé que les blancs.', 'Los huevos morenos son más sanos que los blancos.'],
+    ['Die Schalenfarbe macht beim Nährwert keinen Unterschied.', 'Shell colour makes no difference to nutrition.', 'La couleur de la coquille ne change rien à la valeur nutritive.', 'El color de la cáscara no cambia el valor nutritivo.'],
+  ],
+  [
+    true,
+    ['Das Nationaltier von Schottland ist das Einhorn.', 'Scotland’s national animal is the unicorn.', 'L’animal national de l’Écosse est la licorne.', 'El animal nacional de Escocia es el unicornio.'],
+    ['Es ist schon lange ein Wappentier.', 'It has long been a heraldic animal there.', 'Elle y est un animal héraldique depuis longtemps.', 'Es un animal heráldico desde hace siglos.'],
+  ],
+  [
+    true,
+    ['An den Ohrläppchen eines Huhns erkennt man oft, welche Farbe seine Eier haben.', 'A hen’s earlobes often tell you the colour of its eggs.', 'Les lobes d’oreille d’une poule révèlent souvent la couleur de ses œufs.', 'Los lóbulos de una gallina suelen indicar el color de sus huevos.'],
+    ['Rot heißt meist braune Eier, weiß meist weiße.', 'Red usually means brown eggs, white usually white ones.', 'Rouges : souvent des œufs bruns. Blancs : souvent des œufs blancs.', 'Rojos: casi siempre huevos morenos. Blancos: casi siempre blancos.'],
+  ],
+  [
+    true,
+    ['Toulouse heißt wegen seiner Ziegel „die rosarote Stadt“.', 'Toulouse is called “the pink city” because of its bricks.', 'Toulouse est appelée « la ville rose » à cause de ses briques.', 'A Toulouse la llaman «la ciudad rosa» por sus ladrillos.'],
+    ['Auf Französisch „la ville rose“.', 'In French, “la ville rose”.', 'La brique de terre cuite y est le matériau traditionnel.', 'En francés, «la ville rose».'],
+  ],
+  [
+    false,
+    ['„Grombira“ sind auf Schwäbisch Birnen.', 'In Swabian, “Grombira” are pears.', 'En souabe, les « Grombira » sont des poires.', 'En suabo, las «Grombira» son peras.'],
+    ['Es sind Kartoffeln, wörtlich Grundbirnen.', 'They are potatoes, literally “ground pears”.', 'Ce sont des pommes de terre, mot à mot « poires de terre ».', 'Son patatas, literalmente «peras de tierra».'],
+  ],
+  [
+    false,
+    ['Die Weisen brachten Gold, Weihrauch und Honig.', 'The wise men brought gold, frankincense and honey.', 'Les mages ont apporté de l’or, de l’encens et du miel.', 'Los Reyes Magos llevaron oro, incienso y miel.'],
+    ['Es war Myrrhe statt Honig.', 'It was myrrh, not honey.', 'C’était de la myrrhe, pas du miel.', 'Era mirra, no miel.'],
+  ],
+  [
+    false,
+    ['Das Blut in den Venen ist blau.', 'The blood in your veins is blue.', 'Le sang dans les veines est bleu.', 'La sangre de las venas es azul.'],
+    ['Es ist dunkelrot, nur durch die Haut wirkt es blau.', 'It’s dark red and only looks blue through the skin.', 'Il est rouge foncé et ne paraît bleu qu’à travers la peau.', 'Es rojo oscuro y solo parece azul a través de la piel.'],
+  ],
+  [
+    true,
+    ['Das genaue Geburtsdatum von Jesus steht nicht in der Bibel.', 'The Bible doesn’t say exactly when Jesus was born.', 'La Bible ne donne pas la date de naissance de Jésus.', 'La Biblia no dice la fecha exacta del nacimiento de Jesús.'],
+    ['Der 25. Dezember wurde erst später festgelegt.', '25 December was only settled on later.', 'Le 25 décembre n’a été fixé que plus tard.', 'El 25 de diciembre se fijó más tarde.'],
   ],
 ]
 
@@ -346,6 +421,11 @@ const PAARE: [a: Text, yearA: number, b: Text, yearB: number][] = [
   [['Kölnisch Wasser', 'Eau de Cologne', 'Eau de Cologne', 'Agua de Colonia'], 1709, ['Cannstatter Volksfest in Stuttgart', 'Cannstatt beer festival in Stuttgart', 'Fête de la bière de Cannstatt à Stuttgart', 'Fiesta de la cerveza de Cannstatt en Stuttgart'], 1818],
   [['Kölner Dom fertig', 'Cologne Cathedral finished', 'Cathédrale de Cologne achevée', 'Catedral de Colonia terminada'], 1880, ['Schauinslandbahn in Freiburg', 'Schauinsland cable car in Freiburg', 'Téléphérique du Schauinsland à Fribourg-en-Brisgau', 'Teleférico del Schauinsland en Friburgo'], 1930],
   [['Erstes Luftkissenboot', 'First air cushion boat', 'Premier bateau à coussin d’air', 'Primer barco con colchón de aire'], 1915, ['Motorflug der Brüder Wright', 'Wright brothers’ powered flight', 'Vol motorisé des frères Wright', 'Vuelo a motor de los hermanos Wright'], 1903],
+  [['Adventskranz', 'Advent wreath', 'Couronne de l’Avent', 'Corona de Adviento'], 1839, ['„Stille Nacht“', '“Silent Night”', '« Douce nuit »', '«Noche de paz»'], 1818],
+  [['Erste lebende Krippe', 'First living nativity scene', 'Première crèche vivante', 'Primer belén viviente'], 1223, ['Gebeine der Heiligen Drei Könige in Köln', 'Bones of the three kings in Cologne', 'Ossements des Rois mages à Cologne', 'Restos de los Reyes Magos en Colonia'], 1164],
+  [['Bachs Weihnachtsoratorium', 'Bach’s Christmas Oratorio', 'Oratorio de Noël de Bach', 'Oratorio de Navidad de Bach'], 1734, ['Händels „Messias“', 'Handel’s “Messiah”', '« Le Messie » de Haendel', '«El Mesías» de Händel'], 1741],
+  [['Luthers 95 Thesen', 'Luther’s 95 Theses', 'Les 95 thèses de Luther', 'Las 95 tesis de Lutero'], 1517, ['Gutenberg-Bibel', 'Gutenberg Bible', 'Bible de Gutenberg', 'Biblia de Gutenberg'], 1455],
+  [['„O Tannenbaum“ als Weihnachtslied', '“O Christmas Tree” as a carol', '« Mon beau sapin », version allemande', '«O Tannenbaum» como villancico'], 1824, ['„O du fröhliche“', 'German carol “O du fröhliche”', 'Chant allemand « O du fröhliche »', 'Villancico alemán «O du fröhliche»'], 1816],
 ]
 
 const ZAHLEN: [question: Text, value: number, unit: string][] = [
@@ -388,6 +468,15 @@ const ZAHLEN: [question: Text, value: number, unit: string][] = [
   [['Was ist der höchste Wert auf der Glasgow-Koma-Skala?', 'What is the highest score on the Glasgow Coma Scale?', 'Quel est le score le plus élevé de l’échelle de Glasgow ?', '¿Cuál es la puntuación más alta de la escala de Glasgow?'], 15, ''],
   [['In welchem Jahr eröffnete in Kopenhagen eine der ersten Intensivstationen der Welt?', 'In what year did one of the world’s first intensive care units open in Copenhagen?', 'En quelle année l’une des premières unités de soins intensifs du monde a-t-elle ouvert à Copenhague ?', '¿En qué año abrió en Copenhague una de las primeras unidades de cuidados intensivos del mundo?'], 1953, 'year'],
   [['Wie viele Passagiere passten auf die größte Luftkissenfähre am Ärmelkanal?', 'How many passengers fitted on the largest English Channel hovercraft?', 'Combien de passagers le plus grand aéroglisseur de la Manche pouvait-il transporter ?', '¿Cuántos pasajeros cabían en el mayor aerodeslizador del canal de la Mancha?'], 418, ''],
+  [['Wie viele Bücher hat die katholische Bibel?', 'How many books are in the Catholic Bible?', 'Combien de livres compte la Bible catholique ?', '¿Cuántos libros tiene la Biblia católica?'], 73, ''],
+  [['Wie viele Psalmen stehen in der Bibel?', 'How many psalms are there in the Bible?', 'Combien de psaumes y a-t-il dans la Bible ?', '¿Cuántos salmos hay en la Biblia?'], 150, ''],
+  [['Wie viele Bücher hat das Neue Testament?', 'How many books are in the New Testament?', 'Combien de livres compte le Nouveau Testament ?', '¿Cuántos libros tiene el Nuevo Testamento?'], 27, ''],
+  [['In wie viele Sprachen wurde „Stille Nacht“ ungefähr übersetzt?', 'Into roughly how many languages has “Silent Night” been translated?', 'En combien de langues environ « Douce nuit » a-t-elle été traduite ?', '¿A cuántos idiomas se ha traducido aproximadamente «Noche de paz»?'], 301, ''],
+  [['Wie hoch ist der Petersdom in Rom?', 'How tall is St Peter’s Basilica in Rome?', 'Quelle est la hauteur de la basilique Saint-Pierre de Rome ?', '¿Cuánto mide de alto la basílica de San Pedro de Roma?'], 137, 'm'],
+  [['In welchem Jahr gab es die erste lebende Krippe?', 'In what year was the first living nativity scene?', 'En quelle année a eu lieu la première crèche vivante ?', '¿En qué año se hizo el primer belén viviente?'], 1223, 'year'],
+  [['In welchem Jahr entstand der Adventskranz?', 'In what year was the Advent wreath invented?', 'En quelle année la couronne de l’Avent est-elle née ?', '¿En qué año nació la corona de Adviento?'], 1839, 'year'],
+  [['Wie lang ist der Dreikönigenschrein im Kölner Dom?', 'How long is the Shrine of the Three Kings in Cologne Cathedral?', 'Quelle est la longueur de la châsse des Rois mages dans la cathédrale de Cologne ?', '¿Cuánto mide de largo el relicario de los Reyes Magos de la catedral de Colonia?'], 220, 'cm'],
+  [['In welchem Jahr starb der heilige Nikolaus der Überlieferung nach?', 'In what year did Saint Nicholas die, according to tradition?', 'En quelle année saint Nicolas est-il mort, selon la tradition ?', '¿En qué año murió san Nicolás según la tradición?'], 343, 'year'],
 ]
 
 const LOCALES = ['de-DE', 'en-GB', 'fr-FR', 'es-ES']

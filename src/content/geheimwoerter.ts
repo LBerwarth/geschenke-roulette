@@ -139,7 +139,21 @@ Kloster: Nonne, Mönch, beten
 Zürich: Schweiz, See, Banken
 Toulouse: Frankreich, Airbus, rosa
 Hebamme: Geburt, Baby, schwanger
-Luftkissenboot: Wasser, schweben, Gebläse`,
+Luftkissenboot: Wasser, schweben, Gebläse
+Hirte: Schafe, Herde, Engel
+Heilige Drei Könige: Caspar, Stern, Kamel
+Weihrauch: Kirche, riechen, Myrrhe
+Bethlehem: Jesus, geboren, Stall
+Mitternachtsmesse: Kirche, Heiligabend, spät
+Krippenspiel: Kinder, Maria, Theater
+Sternsinger: Kreide, Könige, Haustür
+Adventskranz: Kerzen, vier, Tanne
+Erzengel: Gabriel, Flügel, Himmel
+Orgel: Kirche, Pfeifen, spielen
+Predigt: Pfarrer, Kirche, reden
+Bibel: Buch, Gott, lesen
+Taufe: Wasser, Baby, Pate
+Herberge: Josef, schlafen, Zimmer`,
   en: `
 Snowman: snow, carrot, winter
 Christmas tree: fir, baubles, decorate
@@ -276,7 +290,21 @@ Monastery: nun, monk, pray
 Zurich: Switzerland, lake, banks
 Toulouse: France, Airbus, pink
 Midwife: birth, baby, pregnant
-Hovercraft: water, float, fan`,
+Hovercraft: water, float, fan
+Wise men: three, star, camel
+Frankincense: church, smell, myrrh
+Bethlehem: Jesus, born, stable
+Midnight Mass: church, late, Christmas Eve
+Nativity play: children, school, Mary
+Advent wreath: candles, four, green
+Archangel: Gabriel, wings, heaven
+Organ: church, pipes, play
+Sermon: priest, church, talk
+Bible: book, God, read
+Baptism: water, baby, godparent
+Manger: baby, hay, Jesus
+Carol singers: door, songs, Christmas
+Miracle: Jesus, impossible, happen`,
   fr: `
 Bonhomme de neige: carotte, hiver, froid
 Sapin de Noël: arbre, boules, décorer
@@ -413,7 +441,21 @@ Monastère: moine, prier, religieux
 Zurich: Suisse, lac, banques
 Toulouse: Airbus, rose, rugby
 Sage-femme: naissance, bébé, enceinte
-Aéroglisseur: eau, flotter, bateau`,
+Aéroglisseur: eau, flotter, bateau
+Rois mages: trois, étoile, chameau
+Encens: église, odeur, myrrhe
+Bethléem: Jésus, naître, étable
+Messe de minuit: église, tard, réveillon
+Crèche vivante: animaux, Marie, acteurs
+Couronne de l’Avent: bougies, quatre, sapin
+Archange: Gabriel, ailes, ciel
+Orgue: église, tuyaux, jouer
+Sermon: prêtre, église, parler
+Bible: livre, Dieu, lire
+Baptême: eau, bébé, parrain
+Galette des Rois: fève, couronne, janvier
+Santon: crèche, Provence, figurine
+Miracle: Jésus, impossible, arriver`,
   es: `
 Muñeco de nieve: zanahoria, invierno, frío
 Árbol de Navidad: abeto, bolas, decorar
@@ -550,7 +592,21 @@ Monasterio: monje, rezar, monja
 Zúrich: Suiza, lago, bancos
 Toulouse: Francia, Airbus, rosa
 Matrona: parto, bebé, embarazada
-Aerodeslizador: agua, flotar, barco`,
+Aerodeslizador: agua, flotar, barco
+Portal de Belén: Jesús, estrella, pesebre
+Incienso: iglesia, oler, mirra
+Pastorcillo: ovejas, belén, ángel
+Misa del Gallo: iglesia, medianoche, Nochebuena
+Belén viviente: animales, María, actores
+Corona de Adviento: velas, cuatro, verde
+Arcángel: Gabriel, alas, cielo
+Órgano: iglesia, tubos, tocar
+Sermón: cura, iglesia, hablar
+Biblia: libro, Dios, leer
+Bautizo: agua, bebé, padrino
+Pesebre: niño, paja, Jesús
+Cabalgata: Reyes, caramelos, desfile
+Milagro: Jesús, imposible, ocurrir`,
 }
 
 export const SILBE: Record<Lang, string> = {
@@ -602,7 +658,12 @@ Melkmaschine
 Regenwurm
 Apfelbaum
 Schweinestall
-Gummistiefel`,
+Gummistiefel
+Weihnachtskrippe
+Christkind
+Kirchturm
+Heiligabend
+Schutzengel`,
   en: `
 Snowman
 Bicycle
@@ -651,7 +712,12 @@ Milking machine
 Earthworm
 Apple tree
 Pigsty
-Wellington boots`,
+Wellington boots
+Nativity scene
+Christmas Eve
+Church tower
+Guardian angel
+Camel`,
   fr: `
 Bonhomme de neige
 Vélo
@@ -700,7 +766,12 @@ Machine à traire
 Ver de terre
 Pommier
 Porcherie
-Bottes en caoutchouc`,
+Bottes en caoutchouc
+Crèche de Noël
+Veille de Noël
+Clocher
+Ange gardien
+Chameau`,
   es: `
 Muñeco de nieve
 Bicicleta
@@ -749,5 +820,10 @@ Ordeñadora
 Lombriz de tierra
 Manzano
 Pocilga
-Botas de agua`,
+Botas de agua
+Niño Jesús
+Nochebuena
+Campanario
+Ángel de la guarda
+Camello`,
 }
